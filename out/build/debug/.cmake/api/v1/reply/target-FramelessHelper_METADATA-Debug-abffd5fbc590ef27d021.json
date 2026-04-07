@@ -1,0 +1,43 @@
+{
+	"backtrace" : 2,
+	"backtraceGraph" : 
+	{
+		"commands" : 
+		[
+			"add_custom_target",
+			"setup_project"
+		],
+		"files" : 
+		[
+			"third_party/framelesshelper/cmake/utils.cmake",
+			"third_party/framelesshelper/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 1
+			},
+			{
+				"command" : 1,
+				"file" : 1,
+				"line" : 150,
+				"parent" : 0
+			},
+			{
+				"command" : 0,
+				"file" : 0,
+				"line" : 547,
+				"parent" : 1
+			}
+		]
+	},
+	"id" : "FramelessHelper_METADATA::@fc32de431650c3101968",
+	"name" : "FramelessHelper_METADATA",
+	"paths" : 
+	{
+		"build" : "third_party/framelesshelper",
+		"source" : "third_party/framelesshelper"
+	},
+	"sources" : [],
+	"type" : "UTILITY"
+}

@@ -1,0 +1,337 @@
+{
+	"BUILD_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen",
+	"CMAKE_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets",
+	"CMAKE_CURRENT_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets",
+	"CMAKE_EXECUTABLE" : "D:/vs/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/CMakeLists.txt",
+		"D:/vs/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-3.28/Modules/GNUInstallDirs.cmake"
+	],
+	"CMAKE_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock",
+	"DEP_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/deps",
+	"DEP_FILE_RULE_NAME" : "FramelessHelperWidgets_autogen/timestamp",
+	"HEADERS" : 
+	[
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/framelessdialog.h",
+			"MU",
+			"QHHEOJFW3J/moc_framelessdialog.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/framelesshelperwidgets_global.h",
+			"MU",
+			"QHHEOJFW3J/moc_framelesshelperwidgets_global.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/framelessmainwindow.h",
+			"MU",
+			"QHHEOJFW3J/moc_framelessmainwindow.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/framelesswidget.h",
+			"MU",
+			"QHHEOJFW3J/moc_framelesswidget.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/framelesswidgetshelper.h",
+			"MU",
+			"QHHEOJFW3J/moc_framelesswidgetshelper.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/framelessdialog_p.h",
+			"MU",
+			"IRFZHYRATN/moc_framelessdialog_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/framelessmainwindow_p.h",
+			"MU",
+			"IRFZHYRATN/moc_framelessmainwindow_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/framelesswidget_p.h",
+			"MU",
+			"IRFZHYRATN/moc_framelesswidget_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/framelesswidgetshelper_p.h",
+			"MU",
+			"IRFZHYRATN/moc_framelesswidgetshelper_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/standardsystembutton_p.h",
+			"MU",
+			"IRFZHYRATN/moc_standardsystembutton_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/standardtitlebar_p.h",
+			"MU",
+			"IRFZHYRATN/moc_standardtitlebar_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private/widgetssharedhelper_p.h",
+			"MU",
+			"IRFZHYRATN/moc_widgetssharedhelper_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/standardsystembutton.h",
+			"MU",
+			"QHHEOJFW3J/moc_standardsystembutton.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/standardtitlebar.h",
+			"MU",
+			"QHHEOJFW3J/moc_standardtitlebar.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessdialog.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessdialog.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessdialog_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessdialog_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesshelperwidgets_global.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesshelperwidgets_global.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessmainwindow.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessmainwindow.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessmainwindow_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessmainwindow_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidget.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesswidget.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidget_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesswidget_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidgetshelper.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesswidgetshelper.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidgetshelper_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesswidgetshelper_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardsystembutton.h",
+			"MU",
+			"EWIEGA46WW/moc_standardsystembutton.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardsystembutton_p.h",
+			"MU",
+			"EWIEGA46WW/moc_standardsystembutton_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardtitlebar.h",
+			"MU",
+			"EWIEGA46WW/moc_standardtitlebar.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardtitlebar_p.h",
+			"MU",
+			"EWIEGA46WW/moc_standardtitlebar_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/widgetssharedhelper_p.h",
+			"MU",
+			"EWIEGA46WW/moc_widgetssharedhelper_p.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/include",
+	"MOC_COMPILATION_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"FRAMELESSHELPER_WIDGETS_LIBRARY",
+		"FramelessHelperWidgets_EXPORTS",
+		"GDIPVER=0x0110",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A00000C",
+		"QT_CORE_LIB",
+		"QT_DEPRECATED_WARNINGS",
+		"QT_DEPRECATED_WARNINGS_SINCE=0x070000",
+		"QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH",
+		"QT_GUI_LIB",
+		"QT_NO_AS_CONST",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_FOREACH",
+		"QT_NO_JAVA_STYLE_ITERATORS",
+		"QT_NO_KEYWORDS",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_NO_QEXCHANGE",
+		"QT_NO_URL_CAST_FROM_STRING",
+		"QT_NO_USING_NAMESPACE",
+		"QT_USE_FAST_OPERATOR_PLUS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WARN_DEPRECATED_UP_TO=0x070000",
+		"QT_WIDGETS_LIB",
+		"STRICT",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"WINRT_LEAN_AND_MEAN",
+		"WINVER=0x0A00",
+		"_CRT_NONSTDC_NO_DEPRECATE",
+		"_CRT_NONSTDC_NO_WARNINGS",
+		"_CRT_NON_CONFORMING_SWPRINTFS",
+		"_CRT_SECURE_NO_DEPRECATE",
+		"_CRT_SECURE_NO_WARNINGS",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_SCL_SECURE_NO_DEPRECATE",
+		"_SCL_SECURE_NO_WARNINGS",
+		"_UNICODE",
+		"_USE_MATH_DEFINES",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Widgets/private",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private",
+		"D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper",
+		"D:/qt/6.10.2/msvc2022_64/include/QtWidgets",
+		"D:/qt/6.10.2/msvc2022_64/include",
+		"D:/qt/6.10.2/msvc2022_64/include/QtCore",
+		"D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
+		"D:/qt/6.10.2/msvc2022_64/include/QtGui"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS",
+		"FRAMELESSHELPER_QT_CLASS",
+		"FRAMELESSHELPER_PUBLIC_QT_CLASS",
+		"FRAMELESSHELPER_PRIVATE_QT_CLASS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : [],
+	"MOC_PREDEFS_FILE" : "",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 6,
+	"PARSE_CACHE_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "D:/qt/6.10.2/msvc2022_64/bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "D:/qt/6.10.2/msvc2022_64/bin/uic.exe",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 10,
+	"SETTINGS_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessdialog.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesshelperwidgets_global.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelessmainwindow.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidget.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/framelesswidgetshelper.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardsystembutton.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/standardtitlebar.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/widgetssharedhelper.cpp",
+			"MU",
+			null
+		]
+	],
+	"UIC_OPTIONS" : [],
+	"UIC_SEARCH_PATHS" : [],
+	"UIC_SKIP" : [],
+	"UIC_UI_FILES" : [],
+	"VERBOSITY" : 0
+}

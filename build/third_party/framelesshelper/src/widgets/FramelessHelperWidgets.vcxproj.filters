@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_Debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesswidgetshelper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\widgetssharedhelper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesshelperwidgets_global.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\standardsystembutton.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\standardtitlebar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelessdialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesswidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelessmainwindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_Release.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_MinSizeRel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesshelperwidgets_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesswidgetshelper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\standardsystembutton.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\standardtitlebar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelessdialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesswidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelessmainwindow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelesswidgetshelper_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\widgetssharedhelper_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\standardsystembutton_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\standardtitlebar_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelessdialog_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelesswidget_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelessmainwindow_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{FF845A0A-89FA-3F04-A38F-98F08053C6E9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{7FC23DF0-7C2D-383A-97BC-626513EF56E5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,624 @@
+{
+	"AUTOGEN_COMMAND_LINE_LENGTH_MAX" : 32000,
+	"BUILD_DIR" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen",
+	"CMAKE_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core",
+	"CMAKE_CURRENT_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core",
+	"CMAKE_EXECUTABLE" : "D:/Aseprite/dependencies/cmake/bin/cmake.exe",
+	"CMAKE_LIST_FILES" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/CMakeLists.txt",
+		"D:/qt/6.10.2/msvc2022_64/lib/cmake/Qt6Core/Qt6CoreConfigureFileTemplate.in",
+		"D:/Aseprite/dependencies/cmake/share/cmake-3.30/Modules/GNUInstallDirs.cmake"
+	],
+	"CMAKE_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock",
+	"CROSS_CONFIG" : false,
+	"DEP_FILE" : "",
+	"DEP_FILE_RULE_NAME" : "",
+	"HEADERS" : 
+	[
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/chromepalette.h",
+			"MU",
+			"JIEIMMA3VM/moc_chromepalette.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/framelesshelper_win.h",
+			"MU",
+			"JIEIMMA3VM/moc_framelesshelper_win.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/framelesshelper_windows.h",
+			"MU",
+			"JIEIMMA3VM/moc_framelesshelper_windows.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/framelesshelpercore_global.h",
+			"MU",
+			"JIEIMMA3VM/moc_framelesshelpercore_global.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/framelessmanager.h",
+			"MU",
+			"JIEIMMA3VM/moc_framelessmanager.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/micamaterial.h",
+			"MU",
+			"JIEIMMA3VM/moc_micamaterial.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/chromepalette_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_chromepalette_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/framelessconfig_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_framelessconfig_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/framelesshelpercore_global_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_framelesshelpercore_global_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/framelessmanager_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_framelessmanager_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/micamaterial_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_micamaterial_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/registrykey_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_registrykey_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/scopeguard_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_scopeguard_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/sysapiloader_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_sysapiloader_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/versionnumber_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_versionnumber_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/windowborderpainter_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_windowborderpainter_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private/winverhelper_p.h",
+			"MU",
+			"QQAVTXLI4L/moc_winverhelper_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/utils.h",
+			"MU",
+			"JIEIMMA3VM/moc_utils.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/windowborderpainter.h",
+			"MU",
+			"JIEIMMA3VM/moc_windowborderpainter.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/chromepalette.h",
+			"MU",
+			"EWIEGA46WW/moc_chromepalette.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/chromepalette_p.h",
+			"MU",
+			"EWIEGA46WW/moc_chromepalette_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelessconfig_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessconfig_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelesshelper_win.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesshelper_win.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelesshelpercore_global.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesshelpercore_global.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelesshelpercore_global_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelesshelpercore_global_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelessmanager.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessmanager.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelessmanager_p.h",
+			"MU",
+			"EWIEGA46WW/moc_framelessmanager_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/micamaterial.h",
+			"MU",
+			"EWIEGA46WW/moc_micamaterial.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/micamaterial_p.h",
+			"MU",
+			"EWIEGA46WW/moc_micamaterial_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/registrykey_p.h",
+			"MU",
+			"EWIEGA46WW/moc_registrykey_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/sysapiloader_p.h",
+			"MU",
+			"EWIEGA46WW/moc_sysapiloader_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/utils.h",
+			"MU",
+			"EWIEGA46WW/moc_utils.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/windowborderpainter.h",
+			"MU",
+			"EWIEGA46WW/moc_windowborderpainter.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/windowborderpainter_p.h",
+			"MU",
+			"EWIEGA46WW/moc_windowborderpainter_p.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/winverhelper_p.h",
+			"MU",
+			"EWIEGA46WW/moc_winverhelper_p.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/include",
+	"INCLUDE_DIR_Debug" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/include_Debug",
+	"INCLUDE_DIR_MinSizeRel" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/include_MinSizeRel",
+	"INCLUDE_DIR_RelWithDebInfo" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/include_RelWithDebInfo",
+	"INCLUDE_DIR_Release" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/include_Release",
+	"MOC_COMPILATION_FILE" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/mocs_compilation.cpp",
+	"MOC_COMPILATION_FILE_Debug" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/mocs_compilation_Debug.cpp",
+	"MOC_COMPILATION_FILE_MinSizeRel" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/mocs_compilation_MinSizeRel.cpp",
+	"MOC_COMPILATION_FILE_RelWithDebInfo" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/mocs_compilation_RelWithDebInfo.cpp",
+	"MOC_COMPILATION_FILE_Release" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/mocs_compilation_Release.cpp",
+	"MOC_DEFINITIONS" : [],
+	"MOC_DEFINITIONS_Debug" : 
+	[
+		"FRAMELESSHELPER_CORE_LIBRARY",
+		"FRAMELESSHELPER_CORE_NO_PRIVATE",
+		"FramelessHelperCore_EXPORTS",
+		"GDIPVER=0x0110",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A00000C",
+		"QT_CORE_LIB",
+		"QT_DEPRECATED_WARNINGS",
+		"QT_DEPRECATED_WARNINGS_SINCE=0x070000",
+		"QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH",
+		"QT_GUI_LIB",
+		"QT_NO_AS_CONST",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_FOREACH",
+		"QT_NO_JAVA_STYLE_ITERATORS",
+		"QT_NO_KEYWORDS",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_NO_QEXCHANGE",
+		"QT_NO_URL_CAST_FROM_STRING",
+		"QT_NO_USING_NAMESPACE",
+		"QT_USE_FAST_OPERATOR_PLUS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WARN_DEPRECATED_UP_TO=0x070000",
+		"STRICT",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"WINRT_LEAN_AND_MEAN",
+		"WINVER=0x0A00",
+		"_CRT_NONSTDC_NO_DEPRECATE",
+		"_CRT_NONSTDC_NO_WARNINGS",
+		"_CRT_NON_CONFORMING_SWPRINTFS",
+		"_CRT_SECURE_NO_DEPRECATE",
+		"_CRT_SECURE_NO_WARNINGS",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_SCL_SECURE_NO_DEPRECATE",
+		"_SCL_SECURE_NO_WARNINGS",
+		"_UNICODE",
+		"_USE_MATH_DEFINES",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEFINITIONS_MinSizeRel" : 
+	[
+		"FRAMELESSHELPER_CORE_LIBRARY",
+		"FRAMELESSHELPER_CORE_NO_PRIVATE",
+		"FramelessHelperCore_EXPORTS",
+		"GDIPVER=0x0110",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A00000C",
+		"QT_CORE_LIB",
+		"QT_DEPRECATED_WARNINGS",
+		"QT_DEPRECATED_WARNINGS_SINCE=0x070000",
+		"QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH",
+		"QT_GUI_LIB",
+		"QT_NO_AS_CONST",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_DEBUG",
+		"QT_NO_FOREACH",
+		"QT_NO_JAVA_STYLE_ITERATORS",
+		"QT_NO_KEYWORDS",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_NO_QEXCHANGE",
+		"QT_NO_URL_CAST_FROM_STRING",
+		"QT_NO_USING_NAMESPACE",
+		"QT_USE_FAST_OPERATOR_PLUS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WARN_DEPRECATED_UP_TO=0x070000",
+		"STRICT",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"WINRT_LEAN_AND_MEAN",
+		"WINVER=0x0A00",
+		"_CRT_NONSTDC_NO_DEPRECATE",
+		"_CRT_NONSTDC_NO_WARNINGS",
+		"_CRT_NON_CONFORMING_SWPRINTFS",
+		"_CRT_SECURE_NO_DEPRECATE",
+		"_CRT_SECURE_NO_WARNINGS",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_SCL_SECURE_NO_DEPRECATE",
+		"_SCL_SECURE_NO_WARNINGS",
+		"_UNICODE",
+		"_USE_MATH_DEFINES",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEFINITIONS_RelWithDebInfo" : 
+	[
+		"FRAMELESSHELPER_CORE_LIBRARY",
+		"FRAMELESSHELPER_CORE_NO_PRIVATE",
+		"FramelessHelperCore_EXPORTS",
+		"GDIPVER=0x0110",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A00000C",
+		"QT_CORE_LIB",
+		"QT_DEPRECATED_WARNINGS",
+		"QT_DEPRECATED_WARNINGS_SINCE=0x070000",
+		"QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH",
+		"QT_GUI_LIB",
+		"QT_NO_AS_CONST",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_DEBUG",
+		"QT_NO_FOREACH",
+		"QT_NO_JAVA_STYLE_ITERATORS",
+		"QT_NO_KEYWORDS",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_NO_QEXCHANGE",
+		"QT_NO_URL_CAST_FROM_STRING",
+		"QT_NO_USING_NAMESPACE",
+		"QT_USE_FAST_OPERATOR_PLUS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WARN_DEPRECATED_UP_TO=0x070000",
+		"STRICT",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"WINRT_LEAN_AND_MEAN",
+		"WINVER=0x0A00",
+		"_CRT_NONSTDC_NO_DEPRECATE",
+		"_CRT_NONSTDC_NO_WARNINGS",
+		"_CRT_NON_CONFORMING_SWPRINTFS",
+		"_CRT_SECURE_NO_DEPRECATE",
+		"_CRT_SECURE_NO_WARNINGS",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_SCL_SECURE_NO_DEPRECATE",
+		"_SCL_SECURE_NO_WARNINGS",
+		"_UNICODE",
+		"_USE_MATH_DEFINES",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEFINITIONS_Release" : 
+	[
+		"FRAMELESSHELPER_CORE_LIBRARY",
+		"FRAMELESSHELPER_CORE_NO_PRIVATE",
+		"FramelessHelperCore_EXPORTS",
+		"GDIPVER=0x0110",
+		"NOMINMAX",
+		"NTDDI_VERSION=0x0A00000C",
+		"QT_CORE_LIB",
+		"QT_DEPRECATED_WARNINGS",
+		"QT_DEPRECATED_WARNINGS_SINCE=0x070000",
+		"QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH",
+		"QT_GUI_LIB",
+		"QT_NO_AS_CONST",
+		"QT_NO_CAST_FROM_ASCII",
+		"QT_NO_CAST_FROM_BYTEARRAY",
+		"QT_NO_CAST_TO_ASCII",
+		"QT_NO_CONTEXTLESS_CONNECT",
+		"QT_NO_DEBUG",
+		"QT_NO_FOREACH",
+		"QT_NO_JAVA_STYLE_ITERATORS",
+		"QT_NO_KEYWORDS",
+		"QT_NO_NARROWING_CONVERSIONS_IN_CONNECT",
+		"QT_NO_QEXCHANGE",
+		"QT_NO_URL_CAST_FROM_STRING",
+		"QT_NO_USING_NAMESPACE",
+		"QT_USE_FAST_OPERATOR_PLUS",
+		"QT_USE_QSTRINGBUILDER",
+		"QT_WARN_DEPRECATED_UP_TO=0x070000",
+		"STRICT",
+		"UNICODE",
+		"WIN32",
+		"WIN32_LEAN_AND_MEAN",
+		"WIN64",
+		"WINRT_LEAN_AND_MEAN",
+		"WINVER=0x0A00",
+		"_CRT_NONSTDC_NO_DEPRECATE",
+		"_CRT_NONSTDC_NO_WARNINGS",
+		"_CRT_NON_CONFORMING_SWPRINTFS",
+		"_CRT_SECURE_NO_DEPRECATE",
+		"_CRT_SECURE_NO_WARNINGS",
+		"_ENABLE_EXTENDED_ALIGNED_STORAGE",
+		"_SCL_SECURE_NO_DEPRECATE",
+		"_SCL_SECURE_NO_WARNINGS",
+		"_UNICODE",
+		"_USE_MATH_DEFINES",
+		"_WIN32_IE=0x0A00",
+		"_WIN32_WINNT=0x0A00",
+		"_WIN64"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : [],
+	"MOC_INCLUDES_Debug" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private",
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper",
+		"D:/qt/6.10.2/msvc2022_64/include/QtCore",
+		"D:/qt/6.10.2/msvc2022_64/include",
+		"D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
+		"D:/qt/6.10.2/msvc2022_64/include/QtGui"
+	],
+	"MOC_INCLUDES_MinSizeRel" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private",
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper",
+		"D:/qt/6.10.2/msvc2022_64/include/QtCore",
+		"D:/qt/6.10.2/msvc2022_64/include",
+		"D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
+		"D:/qt/6.10.2/msvc2022_64/include/QtGui"
+	],
+	"MOC_INCLUDES_RelWithDebInfo" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private",
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper",
+		"D:/qt/6.10.2/msvc2022_64/include/QtCore",
+		"D:/qt/6.10.2/msvc2022_64/include",
+		"D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
+		"D:/qt/6.10.2/msvc2022_64/include/QtGui"
+	],
+	"MOC_INCLUDES_Release" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core",
+		"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/include/FramelessHelper/Core/private",
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper",
+		"D:/qt/6.10.2/msvc2022_64/include/QtCore",
+		"D:/qt/6.10.2/msvc2022_64/include",
+		"D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc",
+		"D:/qt/6.10.2/msvc2022_64/include/QtGui"
+	],
+	"MOC_MACRO_NAMES" : 
+	[
+		"Q_OBJECT",
+		"Q_GADGET",
+		"Q_NAMESPACE",
+		"Q_NAMESPACE_EXPORT",
+		"Q_GADGET_EXPORT",
+		"Q_ENUM_NS",
+		"FRAMELESSHELPER_QT_CLASS",
+		"FRAMELESSHELPER_PUBLIC_QT_CLASS",
+		"FRAMELESSHELPER_PRIVATE_QT_CLASS"
+	],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : [],
+	"MOC_PREDEFS_FILE" : "",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/.qt/rcc/qrc_framelesshelpercore.cpp"
+	],
+	"MULTI_CONFIG" : true,
+	"PARALLEL" : 6,
+	"PARSE_CACHE_FILE" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/ParseCache.txt",
+	"PARSE_CACHE_FILE_Debug" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/ParseCache_Debug.txt",
+	"PARSE_CACHE_FILE_MinSizeRel" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/ParseCache_MinSizeRel.txt",
+	"PARSE_CACHE_FILE_RelWithDebInfo" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/ParseCache_RelWithDebInfo.txt",
+	"PARSE_CACHE_FILE_Release" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/ParseCache_Release.txt",
+	"QT_MOC_EXECUTABLE" : "",
+	"QT_MOC_EXECUTABLE_Debug" : "D:/qt/6.10.2/msvc2022_64/bin/moc.exe",
+	"QT_MOC_EXECUTABLE_MinSizeRel" : "D:/qt/6.10.2/msvc2022_64/bin/moc.exe",
+	"QT_MOC_EXECUTABLE_RelWithDebInfo" : "D:/qt/6.10.2/msvc2022_64/bin/moc.exe",
+	"QT_MOC_EXECUTABLE_Release" : "D:/qt/6.10.2/msvc2022_64/bin/moc.exe",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_UIC_EXECUTABLE_Debug" : "D:/qt/6.10.2/msvc2022_64/bin/uic.exe",
+	"QT_UIC_EXECUTABLE_MinSizeRel" : "D:/qt/6.10.2/msvc2022_64/bin/uic.exe",
+	"QT_UIC_EXECUTABLE_RelWithDebInfo" : "D:/qt/6.10.2/msvc2022_64/bin/uic.exe",
+	"QT_UIC_EXECUTABLE_Release" : "D:/qt/6.10.2/msvc2022_64/bin/uic.exe",
+	"QT_VERSION_MAJOR" : 6,
+	"QT_VERSION_MINOR" : 10,
+	"SETTINGS_FILE" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/AutogenUsed.txt",
+	"SETTINGS_FILE_Debug" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/AutogenUsed_Debug.txt",
+	"SETTINGS_FILE_MinSizeRel" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/AutogenUsed_MinSizeRel.txt",
+	"SETTINGS_FILE_RelWithDebInfo" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/AutogenUsed_RelWithDebInfo.txt",
+	"SETTINGS_FILE_Release" : "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.dir/AutogenUsed_Release.txt",
+	"SOURCES" : 
+	[
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/chromepalette.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelessconfig.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelesshelper_win.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelesshelpercore_global.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/framelessmanager.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/micamaterial.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/platformsupport_win.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/registrykey.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/sysapiloader.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/utils.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/utils_win.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/windowborderpainter.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/winverhelper.cpp",
+			"MU",
+			null
+		]
+	],
+	"UIC_OPTIONS" : [],
+	"UIC_SEARCH_PATHS" : [],
+	"UIC_SKIP" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/.qt/rcc/qrc_framelesshelpercore.cpp"
+	],
+	"UIC_UI_FILES" : [],
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

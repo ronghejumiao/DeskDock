@@ -1,0 +1,10 @@
+^D:\VSFILES\EDGEDOCK\DESKDOCK\BUILD\CMAKEFILES\225EAEE2BC05895D4D076527D5326012\GENERATE.STAMP.RULE
+setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file D:/vsfiles/EdgeDock/DeskDock/build/DeskDock.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

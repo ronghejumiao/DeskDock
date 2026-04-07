@@ -1,0 +1,71 @@
+{
+	"backtrace" : 0,
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : 
+		[
+			"third_party/framelesshelper/src/core/CMakeLists.txt"
+		],
+		"nodes" : 
+		[
+			{
+				"file" : 0
+			}
+		]
+	},
+	"dependencies" : 
+	[
+		{
+			"id" : "FramelessHelperCore_autogen_timestamp_deps::@e339f0c0d8dc95401086"
+		}
+	],
+	"id" : "FramelessHelperCore_autogen::@e339f0c0d8dc95401086",
+	"isGeneratorProvided" : true,
+	"name" : "FramelessHelperCore_autogen",
+	"paths" : 
+	{
+		"build" : "third_party/framelesshelper/src/core",
+		"source" : "third_party/framelesshelper/src/core"
+	},
+	"sourceGroups" : 
+	[
+		{
+			"name" : "",
+			"sourceIndexes" : 
+			[
+				0
+			]
+		},
+		{
+			"name" : "CMake Rules",
+			"sourceIndexes" : 
+			[
+				1,
+				2
+			]
+		}
+	],
+	"sources" : 
+	[
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "out/build/debug/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "out/build/debug/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_autogen.rule",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 0,
+			"isGenerated" : true,
+			"path" : "out/build/debug/third_party/framelesshelper/src/core/FramelessHelperCore_autogen/timestamp.rule",
+			"sourceGroupIndex" : 1
+		}
+	],
+	"type" : "UTILITY"
+}

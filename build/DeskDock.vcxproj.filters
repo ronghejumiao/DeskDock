@@ -1,0 +1,263 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\mocs_compilation_Debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\DeskDock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ButtonContainerWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ButtonOverlayController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ConfigurationMaskWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ConfigurationWindowDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\SettingsWindowDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\AppDatabase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\ContainerItemRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\DockContainerRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\LaunchItemRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\UsageStatisticRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\UserSettingRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\WidgetRepository.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\ConfigurationService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\ContainerManagerService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DockContainerService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DrawingService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DesktopService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\LaunchItemService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\WindowPositionService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\Win32Helper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\ShellLinkResolver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\UwpAppsEnumerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\2IU4ZT7SFU_Debug\qrc_DeskDock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\mocs_compilation_Release.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\2IU4ZT7SFU_Release\qrc_DeskDock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\mocs_compilation_MinSizeRel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\2IU4ZT7SFU_MinSizeRel\qrc_DeskDock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\2IU4ZT7SFU_RelWithDebInfo\qrc_DeskDock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\DeskDock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ButtonContainerWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ButtonOverlayController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ConfigurationMaskWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ConfigurationWindowDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\SettingsWindowDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\AppDatabase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\ContainerItemRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\DockContainerRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\LaunchItemRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\UsageStatisticRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\UserSettingRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Data\WidgetRepository.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\ContainerItem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\DockContainer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\LaunchCandidate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\LaunchItem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\UsageStatistic.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\UserSetting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Models\Widget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\ConfigurationService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\ContainerManagerService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DockContainerService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DrawingService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DesktopService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\LaunchItemService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\WindowPositionService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\Win32Helper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\ShellLinkResolver.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\UwpAppsEnumerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_Debug\DeskDock\ui_DeskDock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_Release\DeskDock\ui_DeskDock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_MinSizeRel\DeskDock\ui_DeskDock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_RelWithDebInfo\DeskDock\ui_DeskDock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\build\CMakeFiles\e220dedb5c5c099e7b0e94e8a420046e\autouic_(CONFIG).stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\build\CMakeFiles\e93763a00189550c3b57a9c9e1be9eee\qrc_DeskDock.cpp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\DeskDock.ui" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\DeskDock.qrc" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\autouic_Debug.stamp" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\autouic_Release.stamp" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\autouic_MinSizeRel.stamp" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\autouic_RelWithDebInfo.stamp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F5639EF4-2C32-3964-8162-E693D69B0238}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{FF845A0A-89FA-3F04-A38F-98F08053C6E9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{7FC23DF0-7C2D-383A-97BC-626513EF56E5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

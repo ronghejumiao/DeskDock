@@ -1,0 +1,25 @@
+{
+	"BUILD_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/DeskDock_autogen",
+	"CMAKE_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug",
+	"CMAKE_CURRENT_BINARY_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug",
+	"CMAKE_CURRENT_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock",
+	"CMAKE_SOURCE_DIR" : "D:/vsfiles/EdgeDock/DeskDock",
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/DeskDock_autogen/include",
+	"INPUTS" : 
+	[
+		"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Resources/Icons/settings.svg",
+		"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Resources/Icons/edit.svg",
+		"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Resources/Icons/exit.svg"
+	],
+	"LOCK_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/CMakeFiles/DeskDock_autogen.dir/AutoRcc_DeskDock_2IU4ZT7SFU_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "DeskDock" ],
+	"OUTPUT_CHECKSUM" : "2IU4ZT7SFU",
+	"OUTPUT_NAME" : "qrc_DeskDock.cpp",
+	"RCC_EXECUTABLE" : "D:/qt/6.10.2/msvc2022_64/bin/rcc.exe",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug/CMakeFiles/DeskDock_autogen.dir/AutoRcc_DeskDock_2IU4ZT7SFU_Used.txt",
+	"SOURCE" : "D:/vsfiles/EdgeDock/DeskDock/DeskDock/DeskDock.qrc",
+	"VERBOSITY" : 0
+}

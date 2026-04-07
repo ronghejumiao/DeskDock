@@ -1,0 +1,20 @@
+^D:\VSFILES\EDGEDOCK\DESKDOCK\BUILD\CMAKEFILES\C1D6592CD512E8A7CC187767677719FD\QRC_FRAMELESSHELPERCORE.CPP.RULE
+setlocal
+D:\qt\6.10.2\msvc2022_64\bin\rcc.exe --output D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/.qt/rcc/qrc_framelesshelpercore.cpp --name framelesshelpercore D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/.qt/rcc/framelesshelpercore.qrc --no-zstd
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^D:\VSFILES\EDGEDOCK\DESKDOCK\THIRD_PARTY\FRAMELESSHELPER\SRC\CORE\CMAKELISTS.TXT
+setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

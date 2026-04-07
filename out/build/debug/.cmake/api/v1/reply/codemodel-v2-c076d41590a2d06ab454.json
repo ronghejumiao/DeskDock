@@ -1,0 +1,234 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"childIndexes" : 
+					[
+						1
+					],
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"build" : "third_party/framelesshelper",
+					"childIndexes" : 
+					[
+						2
+					],
+					"jsonFile" : "directory-third_party.framelesshelper-Debug-bb004791498f095c4e73.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 0,
+					"projectIndex" : 1,
+					"source" : "third_party/framelesshelper",
+					"targetIndexes" : 
+					[
+						10
+					]
+				},
+				{
+					"build" : "third_party/framelesshelper/src",
+					"childIndexes" : 
+					[
+						3,
+						4
+					],
+					"jsonFile" : "directory-third_party.framelesshelper.src-Debug-0a8acbe62edadd6ab39f.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 1,
+					"source" : "third_party/framelesshelper/src"
+				},
+				{
+					"build" : "third_party/framelesshelper/src/core",
+					"jsonFile" : "directory-third_party.framelesshelper.src.core-Debug-7a8b118c773ffc338bbc.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 1,
+					"source" : "third_party/framelesshelper/src/core",
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5,
+						6
+					]
+				},
+				{
+					"build" : "third_party/framelesshelper/src/widgets",
+					"jsonFile" : "directory-third_party.framelesshelper.src.widgets-Debug-94e99997918ed696e547.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"parentIndex" : 2,
+					"projectIndex" : 1,
+					"source" : "third_party/framelesshelper/src/widgets",
+					"targetIndexes" : 
+					[
+						7,
+						8,
+						9
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"childIndexes" : 
+					[
+						1
+					],
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "DeskDock",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				},
+				{
+					"directoryIndexes" : 
+					[
+						1,
+						2,
+						3,
+						4
+					],
+					"name" : "FramelessHelper",
+					"parentIndex" : 0,
+					"targetIndexes" : 
+					[
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "DeskDock::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-DeskDock-Debug-578e570bfa05d12cef70.json",
+					"name" : "DeskDock",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "DeskDock_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-DeskDock_autogen-Debug-ac11fcadf8658d1c1c7d.json",
+					"name" : "DeskDock_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "DeskDock_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-DeskDock_autogen_timestamp_deps-Debug-f8dc2b386bba328fd0cc.json",
+					"name" : "DeskDock_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "FramelessHelperCore::@e339f0c0d8dc95401086",
+					"jsonFile" : "target-FramelessHelperCore-Debug-e939e7db1013f06a870a.json",
+					"name" : "FramelessHelperCore",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "FramelessHelperCore_autogen::@e339f0c0d8dc95401086",
+					"jsonFile" : "target-FramelessHelperCore_autogen-Debug-c7421cf5a3f4eaa46ea1.json",
+					"name" : "FramelessHelperCore_autogen",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "FramelessHelperCore_autogen_timestamp_deps::@e339f0c0d8dc95401086",
+					"jsonFile" : "target-FramelessHelperCore_autogen_timestamp_deps-Debug-dd2383a9327ca72959b8.json",
+					"name" : "FramelessHelperCore_autogen_timestamp_deps",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 3,
+					"id" : "FramelessHelperCore_other_files::@e339f0c0d8dc95401086",
+					"jsonFile" : "target-FramelessHelperCore_other_files-Debug-205be982d4c5b9ca88ac.json",
+					"name" : "FramelessHelperCore_other_files",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "FramelessHelperWidgets::@e35252b70ce84590c90a",
+					"jsonFile" : "target-FramelessHelperWidgets-Debug-921d865f6bb157f38962.json",
+					"name" : "FramelessHelperWidgets",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "FramelessHelperWidgets_autogen::@e35252b70ce84590c90a",
+					"jsonFile" : "target-FramelessHelperWidgets_autogen-Debug-b9a29bd4753b08fe0dab.json",
+					"name" : "FramelessHelperWidgets_autogen",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 4,
+					"id" : "FramelessHelperWidgets_autogen_timestamp_deps::@e35252b70ce84590c90a",
+					"jsonFile" : "target-FramelessHelperWidgets_autogen_timestamp_deps-Debug-ff80ab4f4c0bc703dab1.json",
+					"name" : "FramelessHelperWidgets_autogen_timestamp_deps",
+					"projectIndex" : 1
+				},
+				{
+					"directoryIndex" : 1,
+					"id" : "FramelessHelper_METADATA::@fc32de431650c3101968",
+					"jsonFile" : "target-FramelessHelper_METADATA-Debug-abffd5fbc590ef27d021.json",
+					"name" : "FramelessHelper_METADATA",
+					"projectIndex" : 1
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "D:/vsfiles/EdgeDock/DeskDock/out/build/debug",
+		"source" : "D:/vsfiles/EdgeDock/DeskDock"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

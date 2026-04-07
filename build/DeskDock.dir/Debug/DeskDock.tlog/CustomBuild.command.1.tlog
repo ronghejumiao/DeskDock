@@ -1,0 +1,36 @@
+^D:\VSFILES\EDGEDOCK\DESKDOCK\BUILD\CMAKEFILES\E220DEDB5C5C099E7B0E94E8A420046E\AUTOUIC_(CONFIG).STAMP.RULE
+setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^D:\VSFILES\EDGEDOCK\DESKDOCK\BUILD\CMAKEFILES\E93763A00189550C3B57A9C9E1BE9EEE\QRC_DESKDOCK.CPP.RULE
+setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -E cmake_autorcc D:/vsfiles/EdgeDock/DeskDock/build/CMakeFiles/DeskDock_autogen.dir/AutoRcc_DeskDock_2IU4ZT7SFU_Info.json Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^D:\VSFILES\EDGEDOCK\DESKDOCK\CMAKELISTS.TXT
+setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

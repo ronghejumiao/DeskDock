@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\resources\images\noise.png">
+      <Filter>Resources</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\.qt\rcc\framelesshelpercore.qrc" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\resources\fonts\iconfont.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{A2597430-8686-3B98-A0C0-EA537A14808B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

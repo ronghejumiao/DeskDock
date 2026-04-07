@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore_autogen\mocs_compilation_Debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\framelessmanager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\framelessconfig.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\sysapiloader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\framelesshelpercore_global.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\registrykey.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\utils_win.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\winverhelper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\platformsupport_win.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\framelesshelper_win.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\chromepalette.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\micamaterial.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\windowborderpainter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\.qt\rcc\qrc_framelesshelpercore.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore_autogen\mocs_compilation_Release.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore_autogen\mocs_compilation_MinSizeRel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\framelesshelpercore_global.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\framelessmanager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\framelesshelper_windows.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\framelesshelper_win.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\chromepalette.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\micamaterial.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\windowborderpainter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\framelessmanager_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\framelessconfig_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\sysapiloader_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\framelesshelpercore_global_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\versionnumber_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\scopeguard_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\registrykey_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\winverhelper_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\chromepalette_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\micamaterial_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Core\private\windowborderpainter_p.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\build\CMakeFiles\c1d6592cd512e8a7cc187767677719fd\qrc_framelesshelpercore.cpp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\framelesshelper.version" />
+    <None Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\framelesshelper.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F5639EF4-2C32-3964-8162-E693D69B0238}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{FF845A0A-89FA-3F04-A38F-98F08053C6E9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{7FC23DF0-7C2D-383A-97BC-626513EF56E5}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

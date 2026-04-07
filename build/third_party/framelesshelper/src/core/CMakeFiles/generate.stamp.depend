@@ -1,0 +1,4 @@
+# CMake generation dependency list for this directory.
+D:/Aseprite/dependencies/cmake/share/cmake-3.30/Modules/GNUInstallDirs.cmake
+D:/qt/6.10.2/msvc2022_64/lib/cmake/Qt6Core/Qt6CoreConfigureFileTemplate.in
+D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/CMakeLists.txt

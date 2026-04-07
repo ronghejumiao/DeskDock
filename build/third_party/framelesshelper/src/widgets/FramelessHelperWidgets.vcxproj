@@ -1,0 +1,542 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D5071A60-2444-34FE-B23C-BEE295AF7FC9}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.22621.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>FramelessHelperWidgets</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\bin\debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">FramelessHelperWidgets.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">FramelessHelperWidgets64d</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\bin\release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">FramelessHelperWidgets.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">FramelessHelperWidgets64</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'"></LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\bin\minsizerel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">FramelessHelperWidgets.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">FramelessHelperWidgets64</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\bin\relwithdebinfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">FramelessHelperWidgets.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">FramelessHelperWidgets64</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/include_Debug" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "D:/qt/6.10.2/msvc2022_64/include" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtCore" /external:I "D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtGui" /utf-8 /bigobj /FS /utf-8 /Zf /d2FH4 /ZH:SHA_256 /await:strict /options:strict /Zc:auto /Zc:implicitNoexcept /Zc:noexceptTypes /Zc:referenceBinding /Zc:sizedDealloc /Zc:strictStrings /Zc:throwingNew /Zc:trigraphs /Zc:threadSafeInit /Zc:ternary /Zc:alignedNew /Zc:externConstexpr /Zc:__cplusplus /Zc:char8_t /Zc:externC /Zc:hiddenFriend /Zc:tlsGuards /Zc:lambda /Zc:zeroSizeArrayNew /Zc:static_assert /Zc:__STDC__ /Zc:enumTypes /Zc:gotoScope /Zc:nrvo /Zc:templateScope /Zc:checkGwOdr -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SDLCheck>false</SDLCheck>
+      <SupportJustMyCode>true</SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <UseStandardPreprocessor>true</UseStandardPreprocessor>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR="Debug";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR=\"Debug\";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_Debug;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -c65001</AdditionalOptions>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_Debug;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC and UIC for target FramelessHelperWidgets</Message>
+      <Command>setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -E cmake_autogen D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/AutogenInfo.json Debug
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\qt\6.10.2\msvc2022_64\lib\Qt6Widgetsd.lib;..\..\lib\debug\FramelessHelperCore64d.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Guid.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Cored.lib;mpr.lib;userenv.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /HIGHENTROPYVA</AdditionalOptions>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/lib/debug/FramelessHelperWidgets64d.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <ProgramDataBaseFile>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/bin/debug/FramelessHelperWidgets64d.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/include_Release" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "D:/qt/6.10.2/msvc2022_64/include" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtCore" /external:I "D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtGui" /utf-8 /Ob3 /bigobj /FS /utf-8 /Gw /d2FH4 /await:strict /options:strict /guard:cf- /Zc:auto /Zc:implicitNoexcept /Zc:noexceptTypes /Zc:referenceBinding /Zc:sizedDealloc /Zc:strictStrings /Zc:throwingNew /Zc:trigraphs /Zc:threadSafeInit /Zc:ternary /Zc:alignedNew /Zc:externConstexpr /Zc:__cplusplus /Zc:char8_t /Zc:externC /Zc:hiddenFriend /Zc:tlsGuards /Zc:lambda /Zc:zeroSizeArrayNew /Zc:static_assert /Zc:__STDC__ /Zc:enumTypes /Zc:gotoScope /Zc:nrvo /Zc:templateScope /Zc:checkGwOdr -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <EnableFiberSafeOptimizations>true</EnableFiberSafeOptimizations>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <GuardEHContMetadata>false</GuardEHContMetadata>
+      <IntelJCCErratum>true</IntelJCCErratum>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData>true</RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SDLCheck>false</SDLCheck>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <UseStandardPreprocessor>true</UseStandardPreprocessor>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR="Release";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR=\"Release\";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_Release;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -c65001</AdditionalOptions>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_Release;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC and UIC for target FramelessHelperWidgets</Message>
+      <Command>setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -E cmake_autogen D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/AutogenInfo.json Release
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\qt\6.10.2\msvc2022_64\lib\Qt6Widgets.lib;..\..\lib\release\FramelessHelperCore64.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Gui.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /OPT:LBR /HIGHENTROPYVA /GUARD:NO</AdditionalOptions>
+      <CETCompat>false</CETCompat>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/lib/release/FramelessHelperWidgets64.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ProgramDataBaseFile>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/bin/release/FramelessHelperWidgets64.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/include_MinSizeRel" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "D:/qt/6.10.2/msvc2022_64/include" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtCore" /external:I "D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtGui" /utf-8 /bigobj /FS /utf-8 /d2FH4 /await:strict /options:strict /Zc:auto /Zc:implicitNoexcept /Zc:noexceptTypes /Zc:referenceBinding /Zc:sizedDealloc /Zc:strictStrings /Zc:throwingNew /Zc:trigraphs /Zc:threadSafeInit /Zc:ternary /Zc:alignedNew /Zc:externConstexpr /Zc:__cplusplus /Zc:char8_t /Zc:externC /Zc:hiddenFriend /Zc:tlsGuards /Zc:lambda /Zc:zeroSizeArrayNew /Zc:static_assert /Zc:__STDC__ /Zc:enumTypes /Zc:gotoScope /Zc:nrvo /Zc:templateScope /Zc:checkGwOdr -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SDLCheck>false</SDLCheck>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <UseStandardPreprocessor>true</UseStandardPreprocessor>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR="MinSizeRel";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR=\"MinSizeRel\";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_MinSizeRel;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -c65001</AdditionalOptions>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_MinSizeRel;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC and UIC for target FramelessHelperWidgets</Message>
+      <Command>setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -E cmake_autogen D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/AutogenInfo.json MinSizeRel
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\qt\6.10.2\msvc2022_64\lib\Qt6Widgets.lib;..\..\lib\minsizerel\FramelessHelperCore64.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Gui.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /HIGHENTROPYVA</AdditionalOptions>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/lib/minsizerel/FramelessHelperWidgets64.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <ProgramDataBaseFile>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/bin/minsizerel/FramelessHelperWidgets64.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /external:I "D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/FramelessHelperWidgets_autogen/include_RelWithDebInfo" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtWidgets" /external:I "D:/qt/6.10.2/msvc2022_64/include" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtCore" /external:I "D:/qt/6.10.2/msvc2022_64/mkspecs/win32-msvc" /external:I "D:/qt/6.10.2/msvc2022_64/include/QtGui" /utf-8 /bigobj /FS /utf-8 /Zf /d2FH4 /ZH:SHA_256 /await:strict /options:strict /Zc:auto /Zc:implicitNoexcept /Zc:noexceptTypes /Zc:referenceBinding /Zc:sizedDealloc /Zc:strictStrings /Zc:throwingNew /Zc:trigraphs /Zc:threadSafeInit /Zc:ternary /Zc:alignedNew /Zc:externConstexpr /Zc:__cplusplus /Zc:char8_t /Zc:externC /Zc:hiddenFriend /Zc:tlsGuards /Zc:lambda /Zc:zeroSizeArrayNew /Zc:static_assert /Zc:__STDC__ /Zc:enumTypes /Zc:gotoScope /Zc:nrvo /Zc:templateScope /Zc:checkGwOdr -Zc:__cplusplus -utf-8</AdditionalOptions>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnforceTypeConversionRules>true</EnforceTypeConversionRules>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <ForceConformanceInForLoopScope>true</ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SDLCheck>false</SDLCheck>
+      <SupportJustMyCode>true</SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType>true</TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <UseStandardPreprocessor>true</UseStandardPreprocessor>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR="RelWithDebInfo";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;FRAMELESSHELPER_WIDGETS_LIBRARY;QT_NO_CAST_TO_ASCII;QT_NO_CAST_FROM_ASCII;QT_NO_CAST_FROM_BYTEARRAY;QT_NO_URL_CAST_FROM_STRING;QT_NO_NARROWING_CONVERSIONS_IN_CONNECT;QT_NO_FOREACH;QT_NO_JAVA_STYLE_ITERATORS;QT_NO_AS_CONST;QT_NO_QEXCHANGE;QT_NO_USING_NAMESPACE;QT_NO_CONTEXTLESS_CONNECT;QT_EXPLICIT_QFILE_CONSTRUCTION_FROM_PATH;QT_USE_QSTRINGBUILDER;QT_USE_FAST_OPERATOR_PLUS;QT_DEPRECATED_WARNINGS;QT_DEPRECATED_WARNINGS_SINCE=0x070000;QT_WARN_DEPRECATED_UP_TO=0x070000;QT_NO_KEYWORDS;WINVER=0x0A00;_WIN32_WINNT=0x0A00;_WIN32_IE=0x0A00;NTDDI_VERSION=0x0A00000C;GDIPVER=0x0110;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;_SCL_SECURE_NO_WARNINGS;_SCL_SECURE_NO_DEPRECATE;_ENABLE_EXTENDED_ALIGNED_STORAGE;_USE_MATH_DEFINES;NOMINMAX;UNICODE;_UNICODE;STRICT;WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;QT_WIDGETS_LIB;QT_CORE_LIB;QT_NO_DEBUG;WIN64;_WIN64;QT_GUI_LIB;CMAKE_INTDIR=\"RelWithDebInfo\";FramelessHelperWidgets_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_RelWithDebInfo;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>%(AdditionalOptions) -c65001</AdditionalOptions>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\..\..\include\FramelessHelper\Widgets\private;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\..\..;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core;D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\core\..\..\include\FramelessHelper\Core\private;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper;D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\include_RelWithDebInfo;D:\qt\6.10.2\msvc2022_64\include\QtWidgets;D:\qt\6.10.2\msvc2022_64\include;D:\qt\6.10.2\msvc2022_64\include\QtCore;D:\qt\6.10.2\msvc2022_64\mkspecs\win32-msvc;D:\qt\6.10.2\msvc2022_64\include\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <PreBuildEvent>
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message>Automatic MOC and UIC for target FramelessHelperWidgets</Message>
+      <Command>setlocal
+cd D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets
+if %errorlevel% neq 0 goto :cmEnd
+D:
+if %errorlevel% neq 0 goto :cmEnd
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -E cmake_autogen D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets_autogen.dir/AutogenInfo.json RelWithDebInfo
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+    </PreBuildEvent>
+    <Link>
+      <AdditionalDependencies>D:\qt\6.10.2\msvc2022_64\lib\Qt6Widgets.lib;..\..\lib\relwithdebinfo\FramelessHelperCore64.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Gui.lib;D:\qt\6.10.2\msvc2022_64\lib\Qt6Core.lib;mpr.lib;userenv.lib;d3d11.lib;dxgi.lib;dxguid.lib;d3d12.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64 /HIGHENTROPYVA</AdditionalOptions>
+      <DataExecutionPrevention>true</DataExecutionPrevention>
+      <FixedBaseAddress>false</FixedBaseAddress>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/lib/relwithdebinfo/FramelessHelperWidgets64.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <ProgramDataBaseFile>D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/bin/relwithdebinfo/FramelessHelperWidgets64.pdb</ProgramDataBaseFile>
+      <RandomizedBaseAddress>true</RandomizedBaseAddress>
+      <SubSystem>Console</SubSystem>
+      <TreatLinkerWarningAsErrors>true</TreatLinkerWarningAsErrors>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\Aseprite\dependencies\cmake\share\cmake-3.30\Modules\GNUInstallDirs.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\Aseprite\dependencies\cmake\share\cmake-3.30\Modules\GNUInstallDirs.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\Aseprite\dependencies\cmake\share\cmake-3.30\Modules\GNUInstallDirs.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/widgets/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+D:\Aseprite\dependencies\cmake\bin\cmake.exe -SD:/vsfiles/EdgeDock/DeskDock -BD:/vsfiles/EdgeDock/DeskDock/build --check-stamp-file D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\Aseprite\dependencies\cmake\share\cmake-3.30\Modules\GNUInstallDirs.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_Debug.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesshelperwidgets_global.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesswidgetshelper.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\standardsystembutton.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\standardtitlebar.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelessdialog.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelesswidget.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\framelessmainwindow.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelesswidgetshelper_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\widgetssharedhelper_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\standardsystembutton_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\standardtitlebar_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelessdialog_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelesswidget_p.h" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\include\FramelessHelper\Widgets\private\framelessmainwindow_p.h" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesswidgetshelper.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\widgetssharedhelper.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesshelperwidgets_global.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\standardsystembutton.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\standardtitlebar.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelessdialog.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelesswidget.cpp" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper\src\widgets\framelessmainwindow.cpp" />
+    <ResourceCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets.rc" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_Release.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_MinSizeRel.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\widgets\FramelessHelperWidgets_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="D:\vsfiles\EdgeDock\DeskDock\build\ZERO_CHECK.vcxproj">
+      <Project>{B53A53D7-B5C1-3811-A1E4-A68033412BC8}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="D:\vsfiles\EdgeDock\DeskDock\build\third_party\framelesshelper\src\core\FramelessHelperCore.vcxproj">
+      <Project>{3285E729-17C7-3214-967B-28E7F3DAC38B}</Project>
+      <Name>FramelessHelperCore</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

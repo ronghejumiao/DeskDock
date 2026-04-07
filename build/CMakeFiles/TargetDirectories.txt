@@ -1,0 +1,8 @@
+D:/vsfiles/EdgeDock/DeskDock/build/CMakeFiles/DeskDock.dir
+D:/vsfiles/EdgeDock/DeskDock/build/CMakeFiles/ALL_BUILD.dir
+D:/vsfiles/EdgeDock/DeskDock/build/CMakeFiles/ZERO_CHECK.dir
+D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/CMakeFiles/FramelessHelper_METADATA.dir
+D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/CMakeFiles/ALL_BUILD.dir
+D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore.dir
+D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/core/CMakeFiles/FramelessHelperCore_other_files.dir
+D:/vsfiles/EdgeDock/DeskDock/build/third_party/framelesshelper/src/widgets/CMakeFiles/FramelessHelperWidgets.dir

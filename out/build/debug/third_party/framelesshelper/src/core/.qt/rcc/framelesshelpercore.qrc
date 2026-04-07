@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/org.wangwenx190.FramelessHelper">
+    <file alias="resources/fonts/iconfont.ttf">D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/resources/fonts/iconfont.ttf</file>
+    <file alias="resources/images/noise.png">D:/vsfiles/EdgeDock/DeskDock/third_party/framelesshelper/src/core/resources/images/noise.png</file>
+  </qresource>
+</RCC>
+

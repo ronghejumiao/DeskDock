@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/DeskDock">
+        <file alias="icons/addContainer.svg">Resources/Icons/addContainer.svg</file>
+        <file alias="icons/back.svg">Resources/Icons/back.svg</file>
+        <file alias="icons/edit.svg">Resources/Icons/edit.svg</file>
+        <file alias="icons/editContainer.svg">Resources/Icons/editContainer.svg</file>
+        <file alias="icons/settings.svg">Resources/Icons/settings.svg</file>
+        <file alias="icons/exit.svg">Resources/Icons/exit.svg</file>
+        <file alias="icons/pulldown.svg">Resources/Icons/pulldown.svg</file>
+        <file alias="icons/pullup.svg">Resources/Icons/pullup.svg</file>
+    </qresource>
+</RCC>
