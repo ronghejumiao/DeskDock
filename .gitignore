@@ -1,0 +1,67 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build folders
+build/
+out/
+x64/
+x86/
+Debug/
+Release/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CTestTestfile.cmake
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+
+# MSVC
+*.obj
+*.pdb
+*.idb
+*.ilk
+*.pch
+*.ipch
+*.tlog
+*.lastbuildstate
+*.recipe
+
+# Qt generated
+*_autogen/
+ui_*.h
+moc_*.cpp
+moc_*.cpp.d
+qrc_*.cpp
+*.qm
+*.rcc
+
+# Qt deployment / runtime output
+*.dll
+*.exe
+*.app
+*.lib
+*.exp
+*.manifest
+
+# Logs / temp
+*.log
+*.tmp
+*.temp
+
+# Local database / app data (if generated in repo by mistake)
+*.db
+*.sqlite
+*.sqlite3
