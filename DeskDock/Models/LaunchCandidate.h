@@ -12,6 +12,7 @@ namespace Models
         UwpAppsFolder = 2,
         RegistryAppPaths = 3,
         RegistryUninstall = 4,
+        ShellPlace = 5,
     };
 
     struct LaunchCandidate

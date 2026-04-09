@@ -580,6 +580,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\ConfigurationWindowDialog.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.cpp" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.h" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\FileDropLineEdit.cpp" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\FileDropLineEdit.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.cpp" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\SettingsWindowDialog.cpp" />
@@ -617,6 +619,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\DesktopService.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.cpp" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.h" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\TempDesktopAreaService.cpp" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\TempDesktopAreaService.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.cpp" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\LaunchItemService.cpp" />
@@ -631,6 +635,8 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\UwpAppsEnumerator.h" />
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.cpp" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.h" />
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\IconDecodeHelper.cpp" />
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\IconDecodeHelper.h" />
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_Debug\DeskDock\ui_DeskDock.h" />
     <None Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\autouic_Debug.stamp">
     </None>

@@ -1,7 +1,9 @@
 #include "Controls/ConfigurationWindowDialog.h"
+#include "Controls/FileDropLineEdit.h"
 #include "Models/LaunchCandidate.h"
 #include "Services/AppDiscoveryService.h"
 #include "Services/UserLaunchItemImportService.h"
+#include "Utils/IconDecodeHelper.h"
 
 #include <QComboBox>
 #include <QDateTime>
@@ -10,6 +12,7 @@
 #include <QFileDialog>
 #include <QFileIconProvider>
 #include <QFileInfo>
+#include <QCryptographicHash>
 #include <QFrame>
 #include <QGraphicsDropShadowEffect>
 #include <QHBoxLayout>
@@ -306,6 +309,9 @@ namespace
                 break;
             case Models::LaunchSource::UwpAppsFolder:
                 score += 0;
+                break;
+            case Models::LaunchSource::ShellPlace:
+                score += 50;
                 break;
         }
 
@@ -1251,7 +1257,7 @@ void ConfigurationWindowDialog::openSelector()
         manualTitle->setObjectName(QStringLiteral("sectionTitle"));
         content->addWidget(manualTitle);
 
-        manualInputEdit = new QLineEdit(card);
+        manualInputEdit = new FileDropLineEdit(card);
         manualInputEdit->setFrame(false);
         manualInputEdit->setTextMargins(10, 0, 10, 0);
         manualInputEdit->setPlaceholderText(QStringLiteral("输入后按回车，或使用下方按钮直接选择"));
@@ -1393,10 +1399,27 @@ void ConfigurationWindowDialog::openSelector()
 
         connect(browseFileButton, &QPushButton::clicked, this, [this]()
         {
-            const QString chosen = QFileDialog::getOpenFileName(selectorDialog, QStringLiteral("选择文件"));
-            if (!chosen.isEmpty() && manualInputEdit)
+            // Windows 原生文件对话框可能会记住上一次使用的过滤器；如果上次停留在“应用/快捷方式”，
+            // 这次看起来就会像“图片/文档都消失了”。这里显式指定默认 filter 为“所有文件”。
+            const QString allFilesFilter = QStringLiteral("所有文件 (*.*)");
+            const QString filter = allFilesFilter + QStringLiteral(";;")
+                + QStringLiteral("应用/快捷方式 (*.exe *.lnk *.bat *.cmd)") + QStringLiteral(";;")
+                + QStringLiteral("可执行文件 (*.exe)") + QStringLiteral(";;")
+                + QStringLiteral("快捷方式 (*.lnk)") + QStringLiteral(";;")
+                + QStringLiteral("图片 (*.png *.jpg *.jpeg *.bmp *.gif *.webp *.ico)");
+
+            QString selectedFilter = allFilesFilter; // Qt: 既可作为初始选中项，也会回填为最终选中项
+            const QStringList chosen = QFileDialog::getOpenFileNames(
+                selectorDialog, QStringLiteral("选择应用或文件"), QString(), filter, &selectedFilter);
+            if (chosen.isEmpty() || !manualInputEdit)
+                return;
+
+            for (const auto& p : chosen)
             {
-                manualInputEdit->setText(QDir::toNativeSeparators(chosen));
+                const QString path = QDir::toNativeSeparators(p);
+                if (path.trimmed().isEmpty())
+                    continue;
+                manualInputEdit->setText(path);
                 tryAddManualInput();
             }
         });
@@ -1415,6 +1438,12 @@ void ConfigurationWindowDialog::openSelector()
         {
             tryAddManualInput();
         });
+
+        if (manualInputEdit)
+        {
+            auto* drop = static_cast<FileDropLineEdit*>(manualInputEdit);
+            drop->setOnFileDropped([this](const QString&) { tryAddManualInput(); });
+        }
 
         connect(selectorDialog, &QDialog::rejected, this, [this]()
         {
@@ -1657,6 +1686,94 @@ void ConfigurationWindowDialog::scheduleIconFill()
     const int rows = discoveryList->count();
     discoveryIconRowIndices.reserve(rows);
 
+    auto resolveIconSource = [this](const Models::LaunchCandidate& c, QString& outCacheKey, QString& outProviderPath, QByteArray& outData) -> bool
+    {
+        outCacheKey.clear();
+        outProviderPath.clear();
+        outData.clear();
+
+        const QByteArray data = c.iconData;
+        if (!data.isEmpty())
+        {
+            const QByteArray digest = QCryptographicHash::hash(data, QCryptographicHash::Sha1).toHex();
+            outCacheKey = QStringLiteral("data:") + QString::fromLatin1(digest);
+            outData = data;
+            return true;
+        }
+
+        auto cleanPath = [](QString p) -> QString
+        {
+            p = p.trimmed();
+            if (p.size() >= 2 && p.startsWith('"') && p.endsWith('"'))
+                p = p.mid(1, p.size() - 2);
+
+            // Support "path,index" form.
+            const int comma = p.lastIndexOf(',');
+            if (comma > 0)
+            {
+                bool ok = false;
+                p.mid(comma + 1).trimmed().toInt(&ok);
+                if (ok)
+                    p = p.left(comma).trimmed();
+            }
+            return p;
+        };
+
+        QString iconPath = cleanPath(c.iconPath);
+        if (!iconPath.isEmpty())
+        {
+            QFileInfo fi(iconPath);
+            if (fi.exists())
+            {
+                const QString abs = QDir::fromNativeSeparators(fi.absoluteFilePath());
+                outCacheKey = QStringLiteral("path:") + abs.toLower();
+                outProviderPath = fi.absoluteFilePath();
+                return true;
+            }
+            // Virtual AppsFolder target (not a real file).
+            if (iconPath.startsWith(QStringLiteral("shell:AppsFolder\\"), Qt::CaseInsensitive) ||
+                iconPath.startsWith(QStringLiteral("shell:AppsFolder/"), Qt::CaseInsensitive))
+            {
+                outCacheKey = QStringLiteral("appsfolder:") + iconPath.toLower();
+                outProviderPath = iconPath;
+                return true;
+            }
+            if (iconPath.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive) ||
+                iconPath.startsWith(QStringLiteral("::{"), Qt::CaseInsensitive))
+            {
+                outCacheKey = QStringLiteral("shell:") + iconPath.toLower();
+                outProviderPath = iconPath;
+                return true;
+            }
+        }
+
+        const QString fp = cleanPath(c.filePath);
+        QFileInfo fi(fp);
+        if (fi.exists())
+        {
+            const QString abs = QDir::fromNativeSeparators(fi.absoluteFilePath());
+            outCacheKey = QStringLiteral("path:") + abs.toLower();
+            outProviderPath = fi.absoluteFilePath();
+            return true;
+        }
+        if (fp.startsWith(QStringLiteral("shell:AppsFolder\\"), Qt::CaseInsensitive) ||
+            fp.startsWith(QStringLiteral("shell:AppsFolder/"), Qt::CaseInsensitive))
+        {
+            outCacheKey = QStringLiteral("appsfolder:") + fp.toLower();
+            outProviderPath = fp;
+            return true;
+        }
+        if (fp.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive) ||
+            fp.startsWith(QStringLiteral("::{"), Qt::CaseInsensitive))
+        {
+            outCacheKey = QStringLiteral("shell:") + fp.toLower();
+            outProviderPath = fp;
+            return true;
+        }
+
+        return false;
+    };
+
     for (int row = 0; row < rows; ++row)
     {
         auto* item = discoveryList->item(row);
@@ -1671,16 +1788,12 @@ void ConfigurationWindowDialog::scheduleIconFill()
             continue;
 
         const auto& c = discoveryCandidates[candidateIndex];
-        const QString fp = c.filePath.trimmed();
-
-        if (fp.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive))
+        QString cacheKey;
+        QString providerPath;
+        QByteArray iconData;
+        if (!resolveIconSource(c, cacheKey, providerPath, iconData))
             continue;
 
-        QFileInfo fi(fp);
-        if (!fi.exists())
-            continue;
-
-        const QString cacheKey = QDir::fromNativeSeparators(fi.absoluteFilePath()).toLower();
         if (discoveryIconCache.contains(cacheKey))
         {
             item->setIcon(discoveryIconCache.value(cacheKey));
@@ -1698,7 +1811,7 @@ void ConfigurationWindowDialog::scheduleIconFill()
         discoveryIconFillTimer = new QTimer(this);
         discoveryIconFillTimer->setInterval(0);
 
-        connect(discoveryIconFillTimer, &QTimer::timeout, this, [this]()
+        connect(discoveryIconFillTimer, &QTimer::timeout, this, [this, resolveIconSource]()
         {
             if (!discoveryList)
             {
@@ -1726,11 +1839,11 @@ void ConfigurationWindowDialog::scheduleIconFill()
                     continue;
 
                 const auto& c = discoveryCandidates[candidateIndex];
-                QFileInfo fi(c.filePath.trimmed());
-                if (!fi.exists())
+                QString cacheKey;
+                QString providerPath;
+                QByteArray iconData;
+                if (!resolveIconSource(c, cacheKey, providerPath, iconData))
                     continue;
-
-                const QString cacheKey = QDir::fromNativeSeparators(fi.absoluteFilePath()).toLower();
 
                 if (discoveryIconCache.contains(cacheKey))
                 {
@@ -1741,7 +1854,60 @@ void ConfigurationWindowDialog::scheduleIconFill()
                     continue;
                 }
 
-                QIcon icon = provider.icon(fi);
+                QIcon icon;
+                if (!iconData.isEmpty())
+                {
+                    QPixmap pix;
+                    if (pix.loadFromData(iconData))
+                        icon = QIcon(pix);
+                    else
+                    {
+                        pix = Utils::decodeRasterWithWic(iconData, 64);
+                        if (!pix.isNull())
+                            icon = QIcon(pix);
+                    }
+                }
+                else if (!providerPath.isEmpty())
+                {
+                    QFileInfo fi(providerPath);
+                    if (fi.exists())
+                    {
+                        const QString suffix = fi.suffix().toLower();
+                        if (suffix == QStringLiteral("ico"))
+                        {
+                            QPixmap loaded;
+                            if (loaded.load(fi.absoluteFilePath()))
+                                icon = QIcon(loaded);
+                        }
+                        const bool isImage = (suffix == QStringLiteral("png") || suffix == QStringLiteral("jpg") || suffix == QStringLiteral("jpeg")
+                            || suffix == QStringLiteral("bmp") || suffix == QStringLiteral("gif") || suffix == QStringLiteral("webp")
+                            || suffix == QStringLiteral("tif") || suffix == QStringLiteral("tiff"));
+                        if (suffix == QStringLiteral("exe") || suffix == QStringLiteral("dll") || suffix == QStringLiteral("ico") || isImage)
+                        {
+                            QPixmap extracted = Utils::extractFileIconPixmap(fi.absoluteFilePath(), 64);
+                            if (!extracted.isNull())
+                                icon = QIcon(extracted);
+                        }
+
+                        if (icon.isNull())
+                            icon = provider.icon(fi);
+                    }
+                    else if (providerPath.startsWith(QStringLiteral("shell:AppsFolder\\"), Qt::CaseInsensitive) ||
+                             providerPath.startsWith(QStringLiteral("shell:AppsFolder/"), Qt::CaseInsensitive))
+                    {
+                        QPixmap extracted = Utils::extractAppsFolderIconPixmap(providerPath, 64);
+                        if (!extracted.isNull())
+                            icon = QIcon(extracted);
+                    }
+                    else if (providerPath.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive) ||
+                             providerPath.startsWith(QStringLiteral("::{"), Qt::CaseInsensitive))
+                    {
+                        QPixmap extracted = Utils::extractShellParsingNameIconPixmap(providerPath, 64);
+                        if (!extracted.isNull())
+                            icon = QIcon(extracted);
+                    }
+                }
+
                 if (icon.isNull())
                     icon = genericIcon;
 

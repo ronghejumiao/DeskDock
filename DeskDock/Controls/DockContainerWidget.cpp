@@ -1,19 +1,28 @@
 #include "Controls/DockContainerWidget.h"
+#include "Utils/IconDecodeHelper.h"
 #include "Utils/Win32Helper.h"
 #include <QFileIconProvider>
 #include <QFileInfo>
 #include <QContextMenuEvent>
+#include <QCryptographicHash>
 #include <QGuiApplication>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPointer>
+#include <QScrollBar>
 #include <QSet>
 #include <QSettings>
 #include <QStyle>
 #include <QPropertyAnimation>
+#include <QVariantAnimation>
+#include <QWheelEvent>
+#include <QResizeEvent>
+#include <QSignalBlocker>
 #include <QScreen>
 #include <QTimer>
 #include <QUrl>
+#include <QCursor>
 #include <cmath>
 
 namespace
@@ -31,6 +40,95 @@ namespace
     constexpr int ItemDeleteButtonSize = 18;
     constexpr int ItemCellSize = 64;
     constexpr int ItemCellSizeWithLabel = 82;
+    constexpr int ScrollBarWidthPx = 12;
+    constexpr int ScrollBarRightPaddingPx = 2;
+
+    struct GridLayout
+    {
+        QRect itemsArea;
+        int cols = 1;
+        int visibleRows = 1;
+        int totalRows = 0;
+        int totalHeightPx = 0;
+        bool scrollable = false;
+    };
+
+    GridLayout computeGridLayout(const QSize& widgetSize, int itemCount, const QSize& cellSize)
+    {
+        GridLayout g;
+        g.itemsArea = QRect(ItemPadding, ItemHeaderBottom,
+                            widgetSize.width() - ItemPadding * 2,
+                            widgetSize.height() - ItemHeaderBottom - ItemPadding);
+        if (g.itemsArea.width() <= 0 || g.itemsArea.height() <= 0)
+            return g;
+
+        auto computeInto = [&](const QRect& area)
+        {
+            g.cols = qMax(1, area.width() / qMax(1, cellSize.width()));
+            g.visibleRows = qMax(1, area.height() / qMax(1, cellSize.height()));
+            g.totalRows = (itemCount <= 0) ? 0 : ((itemCount + g.cols - 1) / g.cols);
+            g.totalHeightPx = g.totalRows * cellSize.height();
+        };
+
+        computeInto(g.itemsArea);
+        g.scrollable = (g.totalHeightPx > g.itemsArea.height());
+        if (g.scrollable)
+        {
+            QRect shrunk = g.itemsArea;
+            shrunk.setWidth(qMax(1, shrunk.width() - ScrollBarWidthPx - ScrollBarRightPaddingPx));
+            g.itemsArea = shrunk;
+            computeInto(g.itemsArea);
+            g.scrollable = (g.totalHeightPx > g.itemsArea.height());
+        }
+        return g;
+    }
+
+    int indexAtPos(const QPoint& pos, const GridLayout& g, int itemCount, const QSize& cellSize, int scrollOffsetY)
+    {
+        if (itemCount <= 0)
+            return -1;
+        if (g.itemsArea.isEmpty() || !g.itemsArea.contains(pos))
+            return -1;
+
+        const int x = pos.x();
+        const int yVirtual = pos.y() + qMax(0, scrollOffsetY);
+
+        const int col = (x - g.itemsArea.left()) / qMax(1, cellSize.width());
+        const int row = (yVirtual - g.itemsArea.top()) / qMax(1, cellSize.height());
+        const int index = row * g.cols + col;
+        if (index < 0 || index >= itemCount)
+            return -1;
+        return index;
+    }
+
+    int clampedIndexForPos(const QPoint& pos, const GridLayout& g, int itemCount, const QSize& cellSize, int scrollOffsetY)
+    {
+        if (itemCount <= 0)
+            return -1;
+        if (g.itemsArea.isEmpty())
+            return -1;
+
+        const int x = qBound(g.itemsArea.left(), pos.x(), g.itemsArea.right() - 1);
+        const int yVirtual = qBound(g.itemsArea.top(), pos.y() + qMax(0, scrollOffsetY),
+                                    g.itemsArea.top() + qMax(1, g.totalHeightPx) - 1);
+
+        const int col = (x - g.itemsArea.left()) / qMax(1, cellSize.width());
+        const int row = (yVirtual - g.itemsArea.top()) / qMax(1, cellSize.height());
+        const int index = row * g.cols + col;
+        return qBound(0, index, itemCount - 1);
+    }
+
+    QRect cellRectForIndexWithScroll(int index, const GridLayout& g, int itemCount, const QSize& cellSize, int scrollOffsetY)
+    {
+        if (itemCount <= 0 || index < 0 || index >= itemCount || g.itemsArea.isEmpty())
+            return QRect();
+
+        const int row = index / g.cols;
+        const int col = index % g.cols;
+        const int x = g.itemsArea.left() + col * cellSize.width();
+        const int y = g.itemsArea.top() + row * cellSize.height() - qMax(0, scrollOffsetY);
+        return QRect(x, y, cellSize.width(), cellSize.height());
+    }
 
     int dockHideDelayMsFromSettings()
     {
@@ -58,9 +156,41 @@ namespace
         return qRound(size);
     }
 
-    int itemCellSizeFor(bool showAnyLabels)
+    int iconSpacingXFromSettings()
     {
-        return showAnyLabels ? ItemCellSizeWithLabel : ItemCellSize;
+        QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+        bool ok = false;
+        double v = settings.value(QStringLiteral("container/icon_spacing_x"), 0.0).toDouble(&ok);
+        if (!ok || !std::isfinite(v))
+            v = 0.0;
+        v = qBound(0.0, v, 128.0);
+        return qRound(v);
+    }
+
+    int iconSpacingYFromSettings()
+    {
+        QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+        bool ok = false;
+        double v = settings.value(QStringLiteral("container/icon_spacing_y"), 0.0).toDouble(&ok);
+        if (!ok || !std::isfinite(v))
+            v = 0.0;
+        v = qBound(0.0, v, 128.0);
+        return qRound(v);
+    }
+
+    QSize itemCellSizeFor(bool showAnyLabels, int iconSize)
+    {
+        // Keep previous defaults when spacing is 0:
+        // - DefaultItemIconSize(48) -> ItemCellSize(64) => baseExtra=16
+        // - DefaultItemIconSize(48) -> ItemCellSizeWithLabel(82) => baseExtra=34
+        const int baseCell = showAnyLabels ? ItemCellSizeWithLabel : ItemCellSize;
+        const int baseExtra = qMax(0, baseCell - DefaultItemIconSize);
+        const int sx = iconSpacingXFromSettings();
+        const int sy = iconSpacingYFromSettings();
+
+        const int w = qMax(iconSize + 8, iconSize + baseExtra + sx);
+        const int h = qMax(iconSize + 8, iconSize + baseExtra + sy);
+        return QSize(w, h);
     }
 
     QRect itemDeleteButtonRect(const QRect& cellRect)
@@ -128,7 +258,7 @@ namespace
         return r;
     }
 
-    int launchIndexAt(const QPoint& pos, const QSize& widgetSize, int itemCount, int cellSize)
+    int launchIndexAt(const QPoint& pos, const QSize& widgetSize, int itemCount, const QSize& cellSize)
     {
         if (itemCount <= 0)
             return -1;
@@ -139,20 +269,20 @@ namespace
         if (!itemsArea.contains(pos))
             return -1;
 
-        const int cols = qMax(1, itemsArea.width() / cellSize);
-        const int maxRows = qMax(1, itemsArea.height() / cellSize);
+        const int cols = qMax(1, itemsArea.width() / qMax(1, cellSize.width()));
+        const int maxRows = qMax(1, itemsArea.height() / qMax(1, cellSize.height()));
         const int maxCount = cols * maxRows;
         const int count = qMin(maxCount, itemCount);
 
-        const int col = (pos.x() - itemsArea.left()) / cellSize;
-        const int row = (pos.y() - itemsArea.top()) / cellSize;
+        const int col = (pos.x() - itemsArea.left()) / qMax(1, cellSize.width());
+        const int row = (pos.y() - itemsArea.top()) / qMax(1, cellSize.height());
         const int index = row * cols + col;
         if (index < 0 || index >= count)
             return -1;
         return index;
     }
 
-    QRect cellRectForIndex(int index, const QSize& widgetSize, int itemCount, int cellSize)
+    QRect cellRectForIndex(int index, const QSize& widgetSize, int itemCount, const QSize& cellSize)
     {
         if (itemCount <= 0 || index < 0)
             return QRect();
@@ -163,8 +293,8 @@ namespace
         if (itemsArea.isEmpty())
             return QRect();
 
-        const int cols = qMax(1, itemsArea.width() / cellSize);
-        const int maxRows = qMax(1, itemsArea.height() / cellSize);
+        const int cols = qMax(1, itemsArea.width() / qMax(1, cellSize.width()));
+        const int maxRows = qMax(1, itemsArea.height() / qMax(1, cellSize.height()));
         const int maxCount = cols * maxRows;
         const int count = qMin(maxCount, itemCount);
         if (index >= count)
@@ -172,10 +302,47 @@ namespace
 
         const int row = index / cols;
         const int col = index % cols;
-        return QRect(itemsArea.left() + col * cellSize,
-                     itemsArea.top() + row * cellSize,
-                     cellSize,
-                     cellSize);
+        return QRect(itemsArea.left() + col * cellSize.width(),
+                     itemsArea.top() + row * cellSize.height(),
+                     cellSize.width(),
+                     cellSize.height());
+    }
+
+    int clampedLaunchIndexFor(const QPoint& pos, const QSize& widgetSize, int itemCount, const QSize& cellSize)
+    {
+        if (itemCount <= 0)
+            return -1;
+
+        QRect itemsArea(ItemPadding, ItemHeaderBottom,
+                        widgetSize.width() - ItemPadding * 2,
+                        widgetSize.height() - ItemHeaderBottom - ItemPadding);
+        if (itemsArea.isEmpty())
+            return -1;
+
+        const int cols = qMax(1, itemsArea.width() / qMax(1, cellSize.width()));
+        const int maxRows = qMax(1, itemsArea.height() / qMax(1, cellSize.height()));
+        const int maxCount = cols * maxRows;
+        const int count = qMin(maxCount, itemCount);
+        if (count <= 0)
+            return -1;
+
+        const int x = qBound(itemsArea.left(), pos.x(), itemsArea.right() - 1);
+        const int y = qBound(itemsArea.top(), pos.y(), itemsArea.bottom() - 1);
+
+        const int col = (x - itemsArea.left()) / qMax(1, cellSize.width());
+        const int row = (y - itemsArea.top()) / qMax(1, cellSize.height());
+        const int index = row * cols + col;
+        return qBound(0, index, count - 1);
+    }
+
+    template <typename T>
+    void moveVectorItem(QVector<T>& vec, int from, int to)
+    {
+        if (from == to || from < 0 || to < 0 || from >= vec.size() || to >= vec.size())
+            return;
+        const T v = vec[from];
+        vec.removeAt(from);
+        vec.insert(to, v);
     }
 
     bool isAppLaunchItem(const Models::LaunchItem& item)
@@ -239,12 +406,50 @@ DockContainerWidget::DockContainerWidget(QWidget* parent)
     setMouseTracking(true);
     setAttribute(Qt::WA_TranslucentBackground, true);
 
+    vScrollBar = new QScrollBar(Qt::Vertical, this);
+    vScrollBar->hide();
+    vScrollBar->setCursor(Qt::ArrowCursor);
+    vScrollBar->setStyleSheet(QStringLiteral(
+        "QScrollBar:vertical{"
+        "  background: transparent;"
+        "  width: 12px;"
+        "  margin: 0px;"
+        "}"
+        "QScrollBar::handle:vertical{"
+        "  background: rgba(255,255,255,120);"
+        "  border: 1px solid rgba(0,0,0,40);"
+        "  border-radius: 5px;"
+        "  min-height: 32px;"
+        "  margin: 2px 3px 2px 3px;"
+        "}"
+        "QScrollBar::handle:vertical:hover{"
+        "  background: rgba(255,255,255,160);"
+        "  border: 1px solid rgba(0,0,0,55);"
+        "}"
+        "QScrollBar::handle:vertical:pressed{"
+        "  background: rgba(255,255,255,190);"
+        "  border: 1px solid rgba(0,0,0,70);"
+        "}"
+        "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical{"
+        "  height: 0px;"
+        "  width: 0px;"
+        "}"
+        "QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical{"
+        "  background: transparent;"
+        "}"
+    ));
+    connect(vScrollBar, &QScrollBar::valueChanged, this, [this](int v)
+    {
+        scrollOffsetY = qMax(0, v);
+        update();
+    });
+
     dockCollapseTimer = new QTimer(this);
     dockCollapseTimer->setSingleShot(true);
     dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
     connect(dockCollapseTimer, &QTimer::timeout, this, [this]()
     {
-        if (!dockActive || editMode || hoverInside)
+        if (!dockActive || editMode || hoverInside || contextMenuOpen)
             return;
         if (!dockCollapsed)
         {
@@ -252,6 +457,48 @@ DockContainerWidget::DockContainerWidget(QWidget* parent)
             animateTo(dockCollapsedGeom);
         }
     });
+}
+
+bool DockContainerWidget::isForceExpanded() const
+{
+    return forceExpanded;
+}
+
+void DockContainerWidget::setForceExpanded(bool value)
+{
+    if (forceExpanded == value)
+        return;
+    forceExpanded = value;
+
+    if (!forceExpanded)
+    {
+        scheduleDockUpdate();
+        return;
+    }
+
+    if (dockCollapseTimer)
+        dockCollapseTimer->stop();
+
+    if (dockActive && dockCollapsed)
+    {
+        dockCollapsed = false;
+        updateDockTargets();
+        animateTo(dockExpandedGeom);
+    }
+    raise();
+}
+
+bool DockContainerWidget::isPickDestinationMode() const
+{
+    return pickDestinationMode;
+}
+
+void DockContainerWidget::setPickDestinationMode(bool value)
+{
+    if (pickDestinationMode == value)
+        return;
+    pickDestinationMode = value;
+    setForceExpanded(pickDestinationMode);
 }
 
 void DockContainerWidget::refreshDockHoverStaySetting()
@@ -271,6 +518,7 @@ void DockContainerWidget::refreshDockHoverStaySetting()
 void DockContainerWidget::refreshDisplaySettings()
 {
     iconCache.clear();
+    updateScrollBar();
 }
 
 const Models::DockContainer& DockContainerWidget::container() const
@@ -281,6 +529,7 @@ const Models::DockContainer& DockContainerWidget::container() const
 void DockContainerWidget::setContainer(const Models::DockContainer& value)
 {
     model = value;
+    updateScrollBar();
     update();
     scheduleDockUpdate();
 }
@@ -293,6 +542,22 @@ void DockContainerWidget::setLaunchItems(const QVector<Models::LaunchItem>& item
         launchItemContainerIds.clear();
     if (selectedLaunchIndex >= launchItems.size())
         selectedLaunchIndex = -1;
+    // Launch item icon sources may change (custom icon, move/copy, discovery refresh). Clear cache so UI updates immediately.
+    iconCache.clear();
+
+    // Cancel any in-progress reorder animations/state.
+    iconDragging = false;
+    iconReorderDirty = false;
+    iconDragIndex = -1;
+    iconDragItemId = QUuid();
+    itemCellVisualPos.clear();
+    for (const auto& a : itemCellAnims)
+    {
+        if (a)
+            a->stop();
+    }
+    itemCellAnims.clear();
+    updateScrollBar();
     update();
 }
 
@@ -318,12 +583,27 @@ void DockContainerWidget::setEditMode(bool value)
     }
     else
     {
+        // Leaving edit mode: cancel any in-progress icon drag/reorder animations.
+        iconDragging = false;
+        iconReorderDirty = false;
+        iconDragIndex = -1;
+        iconDragItemId = QUuid();
+        itemCellVisualPos.clear();
+        for (const auto& a : itemCellAnims)
+        {
+            if (a)
+                a->stop();
+        }
+        itemCellAnims.clear();
+        unsetCursor();
         scheduleDockUpdate();
     }
 }
 
 void DockContainerWidget::paintEvent(QPaintEvent*)
 {
+    updateScrollBar();
+
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
 
@@ -348,30 +628,44 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
     QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
     const bool showFileNames = settings.value(QStringLiteral("display/show_file_name"), true).toBool();
     const bool showAppNames = settings.value(QStringLiteral("display/show_app_name"), false).toBool();
-    const bool showAnyLabels = showFileNames || showAppNames;
+    const bool reserveLabelSpace = true;
     const int iconSize = itemIconSizeFromSettings();
-    const int cell = itemCellSizeFor(showAnyLabels);
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
 
-    QRect itemsArea(padding, headerBottom, width() - padding * 2, height() - headerBottom - padding);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const QRect itemsArea = grid.itemsArea;
     if (!itemsArea.isEmpty() && !launchItems.isEmpty())
     {
-        const int cols = qMax(1, itemsArea.width() / cell);
-        const int maxRows = qMax(1, itemsArea.height() / cell);
-        const int maxCount = cols * maxRows;
+        const int cols = qMax(1, grid.cols);
+        const int itemCount = launchItems.size();
 
-        const int count = qMin(maxCount, launchItems.size());
-        for (int i = 0; i < count; ++i)
+        const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - itemsArea.height()));
+        const int firstRow = qMax(0, scroll / qMax(1, cell.height()));
+        const int lastRow = qMax(firstRow, (scroll + itemsArea.height()) / qMax(1, cell.height()));
+        const int startIndex = qBound(0, firstRow * cols, itemCount);
+        const int endIndex = qBound(0, (lastRow + 2) * cols, itemCount); // +2 for partial row / animation slack
+
+        const bool useAnimatedCells = iconDragging && (launchItems.size() == launchItemContainerIds.size());
+
+        auto drawItemAt = [&](int i, QRect cellRect, bool isDraggingCell)
         {
-            const int row = i / cols;
-            const int col = i % cols;
-            QRect cellRect(itemsArea.left() + col * cell, itemsArea.top() + row * cell, cell, cell);
-
             const auto& item = launchItems[i];
             const bool isApp = isAppLaunchItem(item);
             const bool showName = isApp ? showAppNames : showFileNames;
             QRect textRect;
-            if (showName)
+            if (reserveLabelSpace)
                 textRect = QRect(cellRect.left() + 4, cellRect.bottom() - 20, cellRect.width() - 8, 16);
+
+            if (isDraggingCell)
+            {
+                // Subtle lifted backdrop.
+                p.save();
+                p.setPen(Qt::NoPen);
+                p.setBrush(QColor(255, 255, 255, 26));
+                QRectF bg = cellRect.adjusted(4, 4, -4, -4);
+                p.drawRoundedRect(bg, 14, 14);
+                p.restore();
+            }
 
             if (i == selectedLaunchIndex && !editMode)
             {
@@ -386,15 +680,44 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
             QPixmap pix = resolveItemIcon(item, iconSize);
             if (!pix.isNull())
             {
-                int iconX = cellRect.left() + (cell - iconSize) / 2;
-                int iconY = cellRect.top() + (cell - iconSize) / 2;
-                if (showName)
+                int iconX = cellRect.left() + (cellRect.width() - iconSize) / 2;
+                int iconY = cellRect.top() + (cellRect.height() - iconSize) / 2;
+                if (reserveLabelSpace)
                 {
                     const int iconTop = cellRect.top() + 6;
                     const int maxIconBottom = textRect.top() - 4;
                     iconY = qMin(iconTop, maxIconBottom - iconSize);
                 }
-                p.drawPixmap(QRect(QPoint(iconX, iconY), QSize(iconSize, iconSize)), pix);
+
+                // Keep original aspect ratio (thumbnails can be non-square). Fit it into the square slot.
+                QRect target(QPoint(iconX, iconY), QSize(iconSize, iconSize));
+                const QSizeF content = pix.deviceIndependentSize();
+                if (content.isValid() && content.width() > 0 && content.height() > 0)
+                {
+                    const qreal boundRatio = qreal(target.width()) / qreal(target.height());
+                    const qreal contentRatio = content.width() / content.height();
+
+                    if (!qFuzzyCompare(boundRatio, contentRatio))
+                    {
+                        int w = target.width();
+                        int h = target.height();
+                        if (contentRatio > boundRatio)
+                        {
+                            // Wider than slot: match width.
+                            h = qMax(1, int(qRound(qreal(w) / contentRatio)));
+                        }
+                        else
+                        {
+                            // Taller than slot: match height.
+                            w = qMax(1, int(qRound(qreal(h) * contentRatio)));
+                        }
+                        const int x = target.left() + (target.width() - w) / 2;
+                        const int y = target.top() + (target.height() - h) / 2;
+                        target = QRect(x, y, w, h);
+                    }
+                }
+
+                p.drawPixmap(target, pix);
             }
 
             if (showName)
@@ -409,7 +732,7 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
                 p.drawText(textRect, Qt::AlignHCenter | Qt::AlignVCenter, elided);
             }
 
-            if (editMode && i < launchItemContainerIds.size())
+            if (editMode && i < launchItemContainerIds.size() && !(useAnimatedCells && item.id == iconDragItemId))
             {
                 const QRect deleteRect = itemDeleteButtonRect(cellRect);
                 p.setBrush(QColor(239, 68, 68, 220));
@@ -424,6 +747,44 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
                 p.drawLine(deleteRect.right() - inset, deleteRect.top() + inset,
                            deleteRect.left() + inset, deleteRect.bottom() - inset);
                 p.setRenderHint(QPainter::Antialiasing, true);
+            }
+        };
+
+        for (int i = startIndex; i < endIndex; ++i)
+        {
+            const auto& item = launchItems[i];
+            if (useAnimatedCells && item.id == iconDragItemId)
+                continue;
+
+            QRect cellRect = cellRectForIndexWithScroll(i, grid, itemCount, cell, scroll);
+            if (cellRect.isNull())
+                continue;
+            if (!itemsArea.intersects(cellRect))
+                continue;
+            if (useAnimatedCells && itemCellVisualPos.contains(item.id))
+                cellRect.moveTopLeft(itemCellVisualPos.value(item.id).toPoint());
+            drawItemAt(i, cellRect, false);
+        }
+
+        if (useAnimatedCells && !iconDragItemId.isNull())
+        {
+            const int i = iconDragIndex;
+            if (i >= 0 && i < itemCount && launchItems[i].id == iconDragItemId)
+            {
+                QRect cellRect(iconDragCellPos.toPoint(), cell);
+                p.save();
+                const QPointF c = cellRect.center();
+                p.translate(c);
+                p.scale(1.08, 1.08);
+                p.translate(-c);
+
+                p.setPen(Qt::NoPen);
+                p.setBrush(QColor(0, 0, 0, 28));
+                QRectF shadow = cellRect.adjusted(8, 10, -8, -6);
+                p.drawRoundedRect(shadow, 16, 16);
+
+                drawItemAt(i, cellRect, true);
+                p.restore();
             }
         }
     }
@@ -444,14 +805,124 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
     }
 }
 
+void DockContainerWidget::wheelEvent(QWheelEvent* event)
+{
+    if (!vScrollBar || !vScrollBar->isVisible())
+    {
+        QWidget::wheelEvent(event);
+        return;
+    }
+
+    const QPoint angle = event->angleDelta();
+    const QPoint pixel = event->pixelDelta();
+    const int deltaY = !pixel.isNull() ? pixel.y() : angle.y();
+    if (deltaY == 0)
+    {
+        QWidget::wheelEvent(event);
+        return;
+    }
+
+    if (!pixel.isNull())
+    {
+        // High precision / touchpad scrolling: pixelDelta is already in pixels.
+        vScrollBar->setValue(vScrollBar->value() - deltaY);
+    }
+    else
+    {
+        // Typical wheel: angleDelta is +/-120 per notch. Scroll by one row per notch.
+        const bool reserveLabelSpace = true;
+        const int iconSize = itemIconSizeFromSettings();
+        const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+        const int step = qMax(1, cell.height());
+        const int notches = deltaY / 120;
+        vScrollBar->setValue(vScrollBar->value() - notches * step);
+    }
+    event->accept();
+}
+
+void DockContainerWidget::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    updateScrollBar();
+}
+
+void DockContainerWidget::updateScrollBar()
+{
+    if (!vScrollBar)
+        return;
+
+    const bool reserveLabelSpace = true;
+    const int iconSize = itemIconSizeFromSettings();
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+
+    const int maxScroll = qMax(0, grid.totalHeightPx - grid.itemsArea.height());
+    if (maxScroll <= 0 || launchItems.isEmpty() || grid.itemsArea.isEmpty())
+    {
+        const bool wasVisible = vScrollBar->isVisible();
+        vScrollBar->hide();
+        if (scrollOffsetY != 0)
+        {
+            scrollOffsetY = 0;
+            QSignalBlocker blocker(vScrollBar);
+            vScrollBar->setValue(0);
+        }
+        if (wasVisible)
+            update();
+        return;
+    }
+
+    vScrollBar->show();
+    vScrollBar->raise();
+
+    const int x = width() - ItemPadding - ScrollBarWidthPx;
+    const int y = ItemHeaderBottom;
+    const int h = qMax(1, height() - ItemHeaderBottom - ItemPadding);
+    vScrollBar->setGeometry(x, y, ScrollBarWidthPx, h);
+
+    QSignalBlocker blocker(vScrollBar);
+    vScrollBar->setRange(0, maxScroll);
+    vScrollBar->setPageStep(qMax(1, grid.itemsArea.height()));
+    vScrollBar->setSingleStep(qMax(1, cell.height()));
+    vScrollBar->setValue(qBound(0, scrollOffsetY, maxScroll));
+    scrollOffsetY = vScrollBar->value();
+}
+
 QPixmap DockContainerWidget::resolveItemIcon(const Models::LaunchItem& item, int size) const
 {
+    const qreal dpr = devicePixelRatioF();
+    const int sizePx = qMax(1, qRound(size * dpr));
     QString key;
     QString source = item.iconPath.trimmed();
     if (source.isEmpty())
         source = item.filePath.trimmed();
 
-    key = source.toLower() + QStringLiteral("|") + QString::number(size);
+    if (!item.iconData.isEmpty())
+    {
+        // Use embedded icon bytes first (e.g. Steam cached icon, UWP resolved icons).
+        const QByteArray digest = QCryptographicHash::hash(item.iconData, QCryptographicHash::Sha1).toHex();
+        const QString dataKey = QStringLiteral("data|") + QString::number(sizePx) + QStringLiteral("|") + QString::fromLatin1(digest);
+        if (iconCache.contains(dataKey))
+            return iconCache.value(dataKey);
+
+        QPixmap pix;
+        if (pix.loadFromData(item.iconData))
+        {
+            pix = pix.scaled(sizePx, sizePx, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            pix.setDevicePixelRatio(dpr);
+            iconCache.insert(dataKey, pix);
+            return pix;
+        }
+        pix = Utils::decodeRasterWithWic(item.iconData, sizePx);
+        if (!pix.isNull())
+        {
+            pix.setDevicePixelRatio(dpr);
+            iconCache.insert(dataKey, pix);
+            return pix;
+        }
+    }
+
+    key = source.toLower() + QStringLiteral("|") + QString::number(sizePx);
     if (iconCache.contains(key))
         return iconCache.value(key);
 
@@ -471,24 +942,70 @@ QPixmap DockContainerWidget::resolveItemIcon(const Models::LaunchItem& item, int
     QFileInfo fi(path);
     if (fi.exists())
     {
+        // For .ico files, request a pixmap sized for the current screen DPI so it doesn't get upscaled and blurry.
+        const QString suffixLower = fi.suffix().toLower();
+        if (suffixLower == QStringLiteral("ico"))
+        {
+            QIcon ico(fi.absoluteFilePath());
+            QPixmap pix = ico.pixmap(QSize(sizePx, sizePx), dpr);
+            if (!pix.isNull())
+            {
+                iconCache.insert(key, pix);
+                return pix;
+            }
+        }
+
+        // For executables and .ico files, prefer extracting the actual icon for sharpness.
+        const QString suffix = fi.suffix().toLower();
+        const bool isImage = (suffix == QStringLiteral("png") || suffix == QStringLiteral("jpg") || suffix == QStringLiteral("jpeg")
+            || suffix == QStringLiteral("bmp") || suffix == QStringLiteral("gif") || suffix == QStringLiteral("webp")
+            || suffix == QStringLiteral("tif") || suffix == QStringLiteral("tiff"));
+        if (suffix == QStringLiteral("exe") || suffix == QStringLiteral("dll") || suffix == QStringLiteral("ico") || isImage)
+        {
+            QPixmap extracted = Utils::extractFileIconPixmap(fi.absoluteFilePath(), sizePx);
+            if (!extracted.isNull())
+            {
+                extracted.setDevicePixelRatio(dpr);
+                iconCache.insert(key, extracted);
+                return extracted;
+            }
+        }
+
         QFileIconProvider provider;
         icon = provider.icon(fi);
+    }
+    else
+    {
+        // Handle virtual AppsFolder targets (e.g. Explorer: shell:AppsFolder\Microsoft.Windows.Explorer).
+        if (path.startsWith(QStringLiteral("shell:AppsFolder\\"), Qt::CaseInsensitive) ||
+            path.startsWith(QStringLiteral("shell:AppsFolder/"), Qt::CaseInsensitive))
+        {
+            QPixmap extracted = Utils::extractAppsFolderIconPixmap(path, sizePx);
+            if (!extracted.isNull())
+            {
+                extracted.setDevicePixelRatio(dpr);
+                iconCache.insert(key, extracted);
+                return extracted;
+            }
+        }
+
+        // Handle general shell parsing names (e.g. Recycle Bin: shell:RecycleBinFolder).
+        if (path.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive) ||
+            path.startsWith(QStringLiteral("::{"), Qt::CaseInsensitive))
+        {
+            QPixmap extracted = Utils::extractShellParsingNameIconPixmap(path, sizePx);
+            if (!extracted.isNull())
+            {
+                extracted.setDevicePixelRatio(dpr);
+                iconCache.insert(key, extracted);
+                return extracted;
+            }
+        }
     }
     if (icon.isNull())
         icon = style()->standardIcon(QStyle::SP_FileIcon);
 
-    QPixmap pix = icon.pixmap(size, size);
-    if (!pix.isNull())
-    {
-        const qreal dpr = pix.devicePixelRatioF();
-        const int logicalWidth = qMax(1, qRound(pix.width() / dpr));
-        const int logicalHeight = qMax(1, qRound(pix.height() / dpr));
-        if (logicalWidth != size || logicalHeight != size)
-        {
-            pix = pix.scaled(size, size, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-            pix.setDevicePixelRatio(1.0);
-        }
-    }
+    QPixmap pix = icon.pixmap(QSize(sizePx, sizePx), dpr);
     iconCache.insert(key, pix);
     return pix;
 }
@@ -544,13 +1061,22 @@ void DockContainerWidget::mousePressEvent(QMouseEvent* event)
         return;
 
     const QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
-    const bool showAnyLabels = settings.value(QStringLiteral("display/show_file_name"), true).toBool()
-        || settings.value(QStringLiteral("display/show_app_name"), false).toBool();
-    const int cell = itemCellSizeFor(showAnyLabels);
+    const bool reserveLabelSpace = true;
+    const int iconSize = itemIconSizeFromSettings();
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
 
     if (!editMode)
     {
-        const int idx = launchIndexAt(event->pos(), size(), launchItems.size(), cell);
+        if (pickDestinationMode)
+        {
+            emit containerClicked(model.id);
+            event->accept();
+            return;
+        }
+
+        const int idx = indexAtPos(event->pos(), grid, launchItems.size(), cell, scroll);
         if (idx != selectedLaunchIndex)
         {
             selectedLaunchIndex = idx;
@@ -560,16 +1086,52 @@ void DockContainerWidget::mousePressEvent(QMouseEvent* event)
         return;
     }
 
-    const int idx = launchIndexAt(event->pos(), size(), launchItems.size(), cell);
+    const int idx = indexAtPos(event->pos(), grid, launchItems.size(), cell, scroll);
     if (idx >= 0 && idx < launchItemContainerIds.size())
     {
-        const QRect cellRect = cellRectForIndex(idx, size(), launchItems.size(), cell);
+        const QRect cellRect = cellRectForIndexWithScroll(idx, grid, launchItems.size(), cell, scroll);
         if (itemDeleteButtonRect(cellRect).contains(event->pos()))
         {
             emit launchItemDeleteRequested(model.id, launchItemContainerIds[idx]);
             event->accept();
             return;
         }
+    }
+
+    // In edit mode: clicking an icon starts an in-container reorder drag (like mobile home screens).
+    // Container move/resize only happens when clicking outside the icon grid.
+    const bool canReorder = (launchItems.size() == launchItemContainerIds.size()) && idx >= 0 && idx < launchItems.size();
+    if (canReorder)
+    {
+        itemCellVisualPos.clear();
+        for (const auto& a : itemCellAnims)
+        {
+            if (a)
+                a->stop();
+        }
+        itemCellAnims.clear();
+
+        const int itemCount = launchItems.size();
+        for (int i = 0; i < itemCount; ++i)
+        {
+            const QRect r = cellRectForIndexWithScroll(i, grid, itemCount, cell, scroll);
+            if (!r.isNull())
+                itemCellVisualPos.insert(launchItems[i].id, r.topLeft());
+        }
+
+        iconDragging = true;
+        iconReorderDirty = false;
+        iconDragIndex = idx;
+        iconDragItemId = launchItems[idx].id;
+
+        const QRect dragCell = cellRectForIndexWithScroll(idx, grid, itemCount, cell, scroll);
+        iconDragCellPos = dragCell.topLeft();
+        iconDragOffset = event->pos() - dragCell.topLeft();
+
+        setCursor(Qt::ClosedHandCursor);
+        grabMouse();
+        event->accept();
+        return;
     }
 
     activeHit = hitTest(event->pos());
@@ -589,6 +1151,75 @@ void DockContainerWidget::mouseMoveEvent(QMouseEvent* event)
 {
     if (editMode && !dragging && !resizing)
         updateHoverCursor(event->pos());
+
+    if (editMode && iconDragging)
+    {
+        const bool reserveLabelSpace = true;
+        const int iconSize = itemIconSizeFromSettings();
+        const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+        const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+        const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
+
+        iconDragCellPos = QPointF(event->pos() - iconDragOffset);
+
+        const QPoint center(qRound(iconDragCellPos.x() + cell.width() / 2.0),
+                            qRound(iconDragCellPos.y() + cell.height() / 2.0));
+        const int targetIndex = clampedIndexForPos(center, grid, launchItems.size(), cell, scroll);
+        if (targetIndex >= 0 && targetIndex != iconDragIndex)
+        {
+            moveVectorItem(launchItems, iconDragIndex, targetIndex);
+            moveVectorItem(launchItemContainerIds, iconDragIndex, targetIndex);
+            iconDragIndex = targetIndex;
+            iconReorderDirty = true;
+
+            const int itemCount = launchItems.size();
+            for (int i = 0; i < itemCount; ++i)
+            {
+                const QUuid id = launchItems[i].id;
+                const QRect targetRect = cellRectForIndexWithScroll(i, grid, itemCount, cell, scroll);
+                if (targetRect.isNull())
+                    continue;
+                if (id == iconDragItemId)
+                    continue;
+
+                const QPointF target = targetRect.topLeft();
+                const QPointF start = itemCellVisualPos.value(id, target);
+                if (start == target)
+                {
+                    itemCellVisualPos[id] = target;
+                    continue;
+                }
+
+                if (itemCellAnims.contains(id) && itemCellAnims.value(id))
+                {
+                    itemCellAnims.value(id)->stop();
+                    itemCellAnims.value(id)->deleteLater();
+                }
+
+                auto* anim = new QVariantAnimation(this);
+                anim->setDuration(140);
+                anim->setEasingCurve(QEasingCurve::OutCubic);
+                anim->setStartValue(start);
+                anim->setEndValue(target);
+                connect(anim, &QVariantAnimation::valueChanged, this, [this, id](const QVariant& v)
+                {
+                    itemCellVisualPos[id] = v.toPointF();
+                    update();
+                });
+                connect(anim, &QVariantAnimation::finished, this, [this, id, anim]()
+                {
+                    itemCellAnims.remove(id);
+                    anim->deleteLater();
+                });
+                itemCellAnims[id] = anim;
+                anim->start();
+            }
+        }
+
+        update();
+        event->accept();
+        return;
+    }
 
     if (!editMode || (!dragging && !resizing))
         return;
@@ -641,6 +1272,60 @@ void DockContainerWidget::mouseReleaseEvent(QMouseEvent* event)
     if (event->button() != Qt::LeftButton)
         return;
 
+    if (editMode && iconDragging)
+    {
+        const bool reserveLabelSpace = true;
+        const int iconSize = itemIconSizeFromSettings();
+        const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+        const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+        const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
+
+        const int itemCount = launchItems.size();
+        const QRect targetRect = cellRectForIndexWithScroll(iconDragIndex, grid, itemCount, cell, scroll);
+        if (!targetRect.isNull() && !iconDragItemId.isNull())
+        {
+            const QPointF start = iconDragCellPos;
+            const QPointF target = targetRect.topLeft();
+            itemCellVisualPos[iconDragItemId] = start;
+
+            if (itemCellAnims.contains(iconDragItemId) && itemCellAnims.value(iconDragItemId))
+            {
+                itemCellAnims.value(iconDragItemId)->stop();
+                itemCellAnims.value(iconDragItemId)->deleteLater();
+            }
+
+            const QUuid dragId = iconDragItemId;
+            auto* anim = new QVariantAnimation(this);
+            anim->setDuration(160);
+            anim->setEasingCurve(QEasingCurve::OutCubic);
+            anim->setStartValue(start);
+            anim->setEndValue(target);
+            connect(anim, &QVariantAnimation::valueChanged, this, [this, dragId](const QVariant& v)
+            {
+                itemCellVisualPos[dragId] = v.toPointF();
+                update();
+            });
+            connect(anim, &QVariantAnimation::finished, this, [this, dragId, anim]()
+            {
+                itemCellAnims.remove(dragId);
+                anim->deleteLater();
+            });
+            itemCellAnims[dragId] = anim;
+            anim->start();
+        }
+
+        iconDragging = false;
+        releaseMouse();
+        setCursor(Qt::OpenHandCursor);
+
+        if (iconReorderDirty && !model.id.isNull() && launchItemContainerIds.size() == launchItems.size())
+            emit launchItemsReordered(model.id, launchItemContainerIds);
+
+        iconReorderDirty = false;
+        event->accept();
+        return;
+    }
+
     if (dragging || resizing)
     {
         dragging = false;
@@ -657,15 +1342,20 @@ void DockContainerWidget::mouseDoubleClickEvent(QMouseEvent* event)
         return;
 
     const QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
-    const bool showAnyLabels = settings.value(QStringLiteral("display/show_file_name"), true).toBool()
-        || settings.value(QStringLiteral("display/show_app_name"), false).toBool();
-    const int cell = itemCellSizeFor(showAnyLabels);
-    const int idx = launchIndexAt(event->pos(), size(), launchItems.size(), cell);
+    const bool reserveLabelSpace = true;
+    const int iconSize = itemIconSizeFromSettings();
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
+    const int idx = indexAtPos(event->pos(), grid, launchItems.size(), cell, scroll);
     if (idx >= 0 && idx < launchItems.size())
     {
         const auto& item = launchItems[idx];
-        if (!item.filePath.trimmed().isEmpty())
+        const QString fp = item.filePath.trimmed();
+        if (!fp.isEmpty())
+        {
             Win32Helper::shellOpen(item.filePath, item.arguments, item.workingDirectory);
+        }
         event->accept();
     }
 }
@@ -673,7 +1363,7 @@ void DockContainerWidget::mouseDoubleClickEvent(QMouseEvent* event)
 void DockContainerWidget::enterEvent(QEnterEvent* event)
 {
     hoverInside = true;
-    if (dockActive && !editMode)
+    if (dockActive && !editMode && !forceExpanded)
     {
         dockCollapseTimer->stop();
         if (dockCollapsed)
@@ -688,8 +1378,16 @@ void DockContainerWidget::enterEvent(QEnterEvent* event)
 
 void DockContainerWidget::leaveEvent(QEvent* event)
 {
+    if (contextMenuOpen)
+    {
+        // While a context menu is open, Qt may send leave events as the cursor moves over the menu window.
+        // Treat that as still-hovering so dock containers don't auto-collapse mid-menu.
+        QWidget::leaveEvent(event);
+        return;
+    }
+
     hoverInside = false;
-    if (dockActive && !editMode)
+    if (dockActive && !editMode && !forceExpanded)
     {
         dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
         dockCollapseTimer->start();
@@ -707,19 +1405,29 @@ void DockContainerWidget::updateHoverCursor(const QPoint& localPos)
         return;
     }
 
+    if (iconDragging)
+    {
+        setCursor(Qt::ClosedHandCursor);
+        return;
+    }
+
     const QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
-    const bool showAnyLabels = settings.value(QStringLiteral("display/show_file_name"), true).toBool()
-        || settings.value(QStringLiteral("display/show_app_name"), false).toBool();
-    const int cell = itemCellSizeFor(showAnyLabels);
-    const int idx = launchIndexAt(localPos, size(), launchItems.size(), cell);
+    const bool reserveLabelSpace = true;
+    const int iconSize = itemIconSizeFromSettings();
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
+    const int idx = indexAtPos(localPos, grid, launchItems.size(), cell, scroll);
     if (idx >= 0 && idx < launchItemContainerIds.size())
     {
-        const QRect cellRect = cellRectForIndex(idx, size(), launchItems.size(), cell);
+        const QRect cellRect = cellRectForIndexWithScroll(idx, grid, launchItems.size(), cell, scroll);
         if (itemDeleteButtonRect(cellRect).contains(localPos))
         {
             setCursor(Qt::PointingHandCursor);
             return;
         }
+        setCursor(Qt::OpenHandCursor);
+        return;
     }
 
     Hit hit = hitTest(localPos);
@@ -731,17 +1439,113 @@ void DockContainerWidget::updateHoverCursor(const QPoint& localPos)
 
 void DockContainerWidget::contextMenuEvent(QContextMenuEvent* event)
 {
-    if (!editMode)
+    if (editMode)
+    {
+        QMenu menu(this);
+        QAction* editAction = menu.addAction(QStringLiteral("编辑"));
+        QAction* deleteAction = menu.addAction(QStringLiteral("删除"));
+        QAction* selected = menu.exec(event->globalPos());
+        if (selected == editAction)
+            emit editRequested(model.id);
+        else if (selected == deleteAction)
+            emit deleteRequested(model.id);
+        return;
+    }
+
+    if (pickDestinationMode)
+        return;
+
+    const QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+    const bool reserveLabelSpace = true;
+    const int iconSize = itemIconSizeFromSettings();
+    const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
+    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
+    const int idx = indexAtPos(event->pos(), grid, launchItems.size(), cell, scroll);
+    if (idx < 0 || idx >= launchItems.size())
         return;
 
     QMenu menu(this);
-    QAction* editAction = menu.addAction(QStringLiteral("编辑"));
-    QAction* deleteAction = menu.addAction(QStringLiteral("删除"));
+    QAction* removeAction = menu.addAction(QStringLiteral("从该容器移除"));
+    QAction* moveAction = menu.addAction(QStringLiteral("移动到…"));
+    QAction* copyAction = menu.addAction(QStringLiteral("复制到…"));
+
+    QAction* customIconAction = nullptr;
+    QAction* clearCustomIconAction = nullptr;
+    const QUuid containerItemId =
+        (idx >= 0 && idx < launchItemContainerIds.size()) ? launchItemContainerIds[idx] : QUuid();
+    if (!containerItemId.isNull())
+    {
+        menu.addSeparator();
+        customIconAction = menu.addAction(QStringLiteral("自定义图标…"));
+        clearCustomIconAction = menu.addAction(QStringLiteral("清除自定义图标"));
+    }
+    // Keep dock containers expanded while the menu is open.
+    contextMenuOpen = true;
+    hoverInside = true;
+    if (dockActive && !forceExpanded && dockCollapseTimer)
+        dockCollapseTimer->stop();
+    if (dockActive && dockCollapsed)
+    {
+        dockCollapsed = false;
+        animateTo(dockExpandedGeom);
+    }
+
     QAction* selected = menu.exec(event->globalPos());
-    if (selected == editAction)
-        emit editRequested(model.id);
-    else if (selected == deleteAction)
-        emit deleteRequested(model.id);
+
+    contextMenuOpen = false;
+    // If the cursor is not over us after closing the menu, re-arm auto-collapse.
+    const QPoint local = mapFromGlobal(QCursor::pos());
+    if (!rect().contains(local))
+    {
+        hoverInside = false;
+        if (dockActive && !editMode && !forceExpanded && dockCollapseTimer)
+        {
+            dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
+            dockCollapseTimer->start();
+        }
+    }
+    if (!selected)
+        return;
+
+    if (selected == removeAction)
+    {
+        if (idx >= 0 && idx < launchItemContainerIds.size() && !launchItemContainerIds[idx].isNull())
+        {
+            emit launchItemDeleteRequested(model.id, launchItemContainerIds[idx]);
+        }
+        else
+        {
+            const QString fp = launchItems[idx].filePath.trimmed();
+            if (!fp.isEmpty())
+                emit tempLaunchItemDismissRequested(model.id, fp);
+        }
+        return;
+    }
+
+    if (customIconAction && selected == customIconAction)
+    {
+        const QString suggested = launchItems[idx].filePath.trimmed().isEmpty() ? launchItems[idx].iconPath.trimmed()
+                                                                               : launchItems[idx].filePath.trimmed();
+        emit launchItemChooseCustomIconRequested(model.id, containerItemId, suggested);
+        return;
+    }
+    if (clearCustomIconAction && selected == clearCustomIconAction)
+    {
+        emit launchItemClearCustomIconRequested(model.id, containerItemId);
+        return;
+    }
+
+    if (selected == moveAction)
+    {
+        emitTransferRequest(idx, false);
+        return;
+    }
+    if (selected == copyAction)
+    {
+        emitTransferRequest(idx, true);
+        return;
+    }
 }
 
 void DockContainerWidget::scheduleDockUpdate()
@@ -776,8 +1580,11 @@ void DockContainerWidget::applyDockIfNeeded()
 
     setGeometry(dockExpandedGeom);
     dockCollapsed = false;
-    dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
-    dockCollapseTimer->start();
+    if (!forceExpanded)
+    {
+        dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
+        dockCollapseTimer->start();
+    }
 }
 
 void DockContainerWidget::updateDockTargets()
@@ -824,4 +1631,25 @@ void DockContainerWidget::animateTo(const QRect& target)
     {
         dockAnim = nullptr;
     });
+}
+
+void DockContainerWidget::emitTransferRequest(int launchIndex, bool copy)
+{
+    if (launchIndex < 0 || launchIndex >= launchItems.size())
+        return;
+
+    const Models::LaunchItem& item = launchItems[launchIndex];
+    const QUuid containerItemId =
+        (launchIndex >= 0 && launchIndex < launchItemContainerIds.size()) ? launchItemContainerIds[launchIndex] : QUuid();
+    const QUuid launchItemId = containerItemId.isNull() ? QUuid() : item.id;
+
+    emit iconTransferRequested(
+        model.id,
+        containerItemId,
+        launchItemId,
+        item.filePath.trimmed(),
+        item.arguments.trimmed(),
+        item.workingDirectory.trimmed(),
+        item.name.trimmed(),
+        copy);
 }

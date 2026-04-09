@@ -381,6 +381,12 @@
 			null
 		],
 		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Controls/FileDropLineEdit.h",
+			"MU",
+			"Y7BCOK75O5/moc_FileDropLineEdit.cpp",
+			null
+		],
+		[
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Controls/SettingsWindowDialog.h",
 			"MU",
 			"Y7BCOK75O5/moc_SettingsWindowDialog.cpp",
@@ -519,6 +525,12 @@
 			null
 		],
 		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/TempDesktopAreaService.h",
+			"MU",
+			"FJYWHMCM3O/moc_TempDesktopAreaService.cpp",
+			null
+		],
+		[
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/UserLaunchItemImportService.h",
 			"MU",
 			"FJYWHMCM3O/moc_UserLaunchItemImportService.cpp",
@@ -528,6 +540,12 @@
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/WindowPositionService.h",
 			"MU",
 			"FJYWHMCM3O/moc_WindowPositionService.cpp",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Utils/IconDecodeHelper.h",
+			"MU",
+			"53OUH3BAZW/moc_IconDecodeHelper.cpp",
 			null
 		],
 		[
@@ -790,6 +808,11 @@
 			null
 		],
 		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Controls/FileDropLineEdit.cpp",
+			"MU",
+			null
+		],
+		[
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Controls/SettingsWindowDialog.cpp",
 			"MU",
 			null
@@ -866,12 +889,22 @@
 			null
 		],
 		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/TempDesktopAreaService.cpp",
+			"MU",
+			null
+		],
+		[
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/UserLaunchItemImportService.cpp",
 			"MU",
 			null
 		],
 		[
 			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Services/WindowPositionService.cpp",
+			"MU",
+			null
+		],
+		[
+			"D:/vsfiles/EdgeDock/DeskDock/DeskDock/Utils/IconDecodeHelper.cpp",
 			"MU",
 			null
 		],

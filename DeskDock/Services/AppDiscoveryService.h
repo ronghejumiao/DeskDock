@@ -11,6 +11,7 @@ public:
     QVector<Models::LaunchCandidate> discoverDesktopShortcuts() const;
     QVector<Models::LaunchCandidate> discoverUwpAppsFolder() const;
     QVector<Models::LaunchCandidate> discoverRegistry() const;
+    QVector<Models::LaunchCandidate> discoverShellPlaces() const;
 
 private:
     QString makeKey(const Models::LaunchCandidate& c) const;

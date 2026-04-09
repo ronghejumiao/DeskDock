@@ -65,6 +65,22 @@ cmake --build build --config Debug --parallel
 - 目录结构：`D:\vsfiles\EdgeDock\DeskDock\docs\DirectoryStructure.md`
 - 开发日志：`D:\vsfiles\EdgeDock\DeskDock\docs\DevelopmentLog.md`
 
+## 第三方依赖
+
+本项目当前包含并使用了以下第三方库：
+
+- `FluentUI`
+  - 位置：`D:\vsfiles\EdgeDock\DeskDock\third_party\FluentUI`
+  - 用途：用于界面设计参考及相关 UI 能力支持
+  - 上游项目：<https://github.com/zhuzichu520/FluentUI>
+
+- `FramelessHelper`
+  - 位置：`D:\vsfiles\EdgeDock\DeskDock\third_party\framelesshelper`
+  - 用途：用于无边框窗口相关能力
+  - 上游项目：<https://github.com/wangwenx190/framelesshelper>
+
+相关第三方项目的许可证、版权与说明文件以各自上游仓库及 `third_party/` 目录中的原始文件为准。
+
 ## 当前阶段说明
 
 当前版本已完成一轮桌面容器、配置流程、应用发现与设置项的集成，后续重点会继续放在：
@@ -72,4 +88,3 @@ cmake --build build --config Debug --parallel
 - 稳定性与生命周期一致性
 - 应用发现与启动兼容性
 - 配置窗口与交互体验打磨
-

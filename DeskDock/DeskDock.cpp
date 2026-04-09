@@ -8,10 +8,12 @@
 #include "Data/ContainerItemRepository.h"
 #include "Data/DockContainerRepository.h"
 #include "Data/LaunchItemRepository.h"
+#include "Models/ContainerItem.h"
 #include "Services/ConfigurationService.h"
 #include "Services/ContainerManagerService.h"
 #include "Services/DockContainerService.h"
 #include "Services/AppDiscoveryService.h"
+#include "Services/TempDesktopAreaService.h"
 #include "Utils/Win32Helper.h"
 #include <QMenuBar>
 #include <QStatusBar>
@@ -22,10 +24,22 @@
 #include <QWidget>
 #include <QApplication>
 #include <QGuiApplication>
+#include <QFileDialog>
 #include <QScreen>
 #include <QTimer>
 #include <QFileInfo>
+#include <QDir>
+#include <QSettings>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QSaveFile>
 #include <memory>
+
+namespace
+{
+    const QUuid kTempDesktopAreaContainerId(QStringLiteral("{0C2D2F0F-7D8D-4A8E-9B18-93C0B31A9D7A}"));
+}
 
 DeskDock::DeskDock(QWidget* parent)
     : QMainWindow(parent)
@@ -63,6 +77,8 @@ DeskDock::DeskDock(QWidget* parent)
     connect(buttonContainer, &ButtonContainerWidget::editModeChanged, this, [this](bool value)
     {
         editMode = value;
+        if (editMode)
+            cancelIconTransfer();
         if (canvas)
             canvas->setEditMode(editMode);
         if (configurationService)
@@ -82,6 +98,110 @@ DeskDock::DeskDock(QWidget* parent)
             {
                 if (canvas)
                     canvas->refreshContainerDisplay();
+                refreshTempDesktopArea();
+            });
+            connect(settingsDialog, &SettingsWindowDialog::exportLayoutRequested, this, [this]()
+            {
+                const QString chosen = QFileDialog::getSaveFileName(
+                    canvas ? static_cast<QWidget*>(canvas) : static_cast<QWidget*>(this),
+                    QStringLiteral("导出布局"),
+                    QString(),
+                    QStringLiteral("DeskDock Layout (*.deskdock.json);;JSON (*.json)"));
+                if (chosen.trimmed().isEmpty())
+                    return;
+
+                QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+
+                QJsonObject root;
+                root.insert(QStringLiteral("schemaVersion"), 1);
+                root.insert(QStringLiteral("exportedAtUtc"), QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
+
+                QJsonObject settingsObj;
+                settingsObj.insert(QStringLiteral("display/show_file_name"), settings.value(QStringLiteral("display/show_file_name"), true).toBool());
+                settingsObj.insert(QStringLiteral("display/show_app_name"), settings.value(QStringLiteral("display/show_app_name"), false).toBool());
+                settingsObj.insert(QStringLiteral("dock/hover_stay_seconds"), settings.value(QStringLiteral("dock/hover_stay_seconds"), 2.0).toDouble());
+                settingsObj.insert(QStringLiteral("container/icon_size"), settings.value(QStringLiteral("container/icon_size"), 48).toInt());
+                settingsObj.insert(QStringLiteral("container/icon_spacing_x"), settings.value(QStringLiteral("container/icon_spacing_x"), 0).toInt());
+                settingsObj.insert(QStringLiteral("container/icon_spacing_y"), settings.value(QStringLiteral("container/icon_spacing_y"), 0).toInt());
+                settingsObj.insert(QStringLiteral("temp_area/enabled"), settings.value(QStringLiteral("temp_area/enabled"), true).toBool());
+                root.insert(QStringLiteral("settings"), settingsObj);
+
+                DockContainerRepository containersRepo(AppDatabase::database());
+                ContainerItemRepository itemsRepo(AppDatabase::database());
+                LaunchItemRepository launchRepo(AppDatabase::database());
+
+                const auto containers = containersRepo.getAll();
+                QJsonArray containersArr;
+
+                for (const auto& c : containers)
+                {
+                    QJsonObject co;
+                    co.insert(QStringLiteral("id"), c.id.toString(QUuid::WithoutBraces));
+                    co.insert(QStringLiteral("name"), c.name);
+                    co.insert(QStringLiteral("description"), c.description);
+                    co.insert(QStringLiteral("x"), c.positionX);
+                    co.insert(QStringLiteral("y"), c.positionY);
+                    co.insert(QStringLiteral("width"), c.width);
+                    co.insert(QStringLiteral("height"), c.height);
+                    co.insert(QStringLiteral("mode"), int(c.mode));
+                    co.insert(QStringLiteral("zIndex"), c.zIndex);
+                    co.insert(QStringLiteral("createdAtUtc"), c.createdAt.toUTC().toString(Qt::ISODateWithMs));
+                    co.insert(QStringLiteral("updatedAtUtc"), c.updatedAt.toUTC().toString(Qt::ISODateWithMs));
+                    if (c.dockSide.has_value())
+                        co.insert(QStringLiteral("dockSide"), int(*c.dockSide));
+                    if (c.id == kTempDesktopAreaContainerId)
+                        co.insert(QStringLiteral("isTempDesktopArea"), true);
+
+                    QJsonArray itemArr;
+                    if (c.id != kTempDesktopAreaContainerId)
+                    {
+                        const auto links = itemsRepo.getByContainerId(c.id);
+                        for (const auto& link : links)
+                        {
+                            QJsonObject io;
+                            io.insert(QStringLiteral("containerItemId"), link.id.toString(QUuid::WithoutBraces));
+                            io.insert(QStringLiteral("launchItemId"), link.launchItemId.toString(QUuid::WithoutBraces));
+                            io.insert(QStringLiteral("displayOrder"), link.displayOrder);
+                            if (link.positionX.has_value())
+                                io.insert(QStringLiteral("positionX"), *link.positionX);
+                            if (link.positionY.has_value())
+                                io.insert(QStringLiteral("positionY"), *link.positionY);
+                            if (!link.customName.isEmpty())
+                                io.insert(QStringLiteral("customName"), link.customName);
+                            if (!link.customIcon.isEmpty())
+                                io.insert(QStringLiteral("customIcon"), link.customIcon);
+                            io.insert(QStringLiteral("isPinned"), link.isPinned);
+                            io.insert(QStringLiteral("createdAtUtc"), link.createdAt.toUTC().toString(Qt::ISODateWithMs));
+
+                            auto li = launchRepo.getById(link.launchItemId);
+                            if (li.has_value())
+                            {
+                                QJsonObject lo;
+                                lo.insert(QStringLiteral("id"), li->id.toString(QUuid::WithoutBraces));
+                                lo.insert(QStringLiteral("name"), li->name);
+                                lo.insert(QStringLiteral("filePath"), li->filePath);
+                                lo.insert(QStringLiteral("arguments"), li->arguments);
+                                lo.insert(QStringLiteral("workingDirectory"), li->workingDirectory);
+                                lo.insert(QStringLiteral("iconPath"), li->iconPath);
+                                lo.insert(QStringLiteral("createdAtUtc"), li->createdAt.toUTC().toString(Qt::ISODateWithMs));
+                                lo.insert(QStringLiteral("updatedAtUtc"), li->updatedAt.toUTC().toString(Qt::ISODateWithMs));
+                                io.insert(QStringLiteral("launchItem"), lo);
+                            }
+
+                            itemArr.append(io);
+                        }
+                    }
+                    co.insert(QStringLiteral("items"), itemArr);
+                    containersArr.append(co);
+                }
+
+                root.insert(QStringLiteral("containers"), containersArr);
+
+                QSaveFile out(chosen);
+                if (!out.open(QIODevice::WriteOnly))
+                    return;
+                out.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
+                out.commit();
             });
         }
         settingsDialog->show();
@@ -116,6 +236,47 @@ DeskDock::DeskDock(QWidget* parent)
     containerManagerService = new ContainerManagerService(std::move(containerService), this);
 
     configurationService = new ConfigurationService(canvas, this);
+    tempDesktopAreaService = new TempDesktopAreaService(this);
+
+    connect(tempDesktopAreaService, &TempDesktopAreaService::itemsChanged, this, [this](const QVector<Models::LaunchItem>& items)
+    {
+        if (!canvas)
+            return;
+        if (auto* w = canvas->containerWidget(kTempDesktopAreaContainerId))
+            w->setLaunchItems(items);
+    });
+
+    connect(canvas, &DesktopCanvasWidget::tempLaunchItemDismissRequested, this, [this](const QUuid& containerId, const QString& filePath)
+    {
+        if (!tempDesktopAreaService)
+            return;
+        if (containerId != kTempDesktopAreaContainerId)
+            return;
+        tempDesktopAreaService->dismissItem(filePath);
+    });
+
+    connect(
+        canvas,
+        &DesktopCanvasWidget::iconTransferRequested,
+        this,
+        [this](const QUuid& sourceContainerId,
+               const QUuid& sourceContainerItemId,
+               const QUuid& launchItemId,
+               const QString& filePath,
+               const QString& arguments,
+               const QString& workingDirectory,
+               const QString& displayName,
+               bool copy)
+        {
+            beginIconTransfer(copy, sourceContainerId, sourceContainerItemId, launchItemId, filePath, arguments, workingDirectory, displayName);
+        });
+
+    connect(canvas, &DesktopCanvasWidget::containerClicked, this, [this](const QUuid& id)
+    {
+        if (iconTransferMode == IconTransferMode::None)
+            return;
+        completeIconTransfer(id);
+    });
 
     auto candidateScore = [](const Models::LaunchCandidate& candidate) -> int
     {
@@ -141,6 +302,9 @@ DeskDock::DeskDock(QWidget* parent)
                 break;
             case Models::LaunchSource::UwpAppsFolder:
                 score += 0;
+                break;
+            case Models::LaunchSource::ShellPlace:
+                score += 35;
                 break;
         }
 
@@ -175,10 +339,56 @@ DeskDock::DeskDock(QWidget* parent)
         if (nameKey.isEmpty())
             return item;
 
+        auto isSuspiciousLoaderExe = [](const QString& absolutePath) -> bool
+        {
+            const QString base = QFileInfo(absolutePath.trimmed()).fileName().trimmed().toLower();
+            if (base.isEmpty())
+                return false;
+            if (base == QStringLiteral("neacloader.exe"))
+                return true;
+            if (base.contains(QStringLiteral("anticheat")))
+                return true;
+            if (base.endsWith(QStringLiteral("loader.exe")))
+                return true;
+            return false;
+        };
+
+        auto cleanIconPath = [](QString p) -> QString
+        {
+            p = p.trimmed();
+            if (p.size() >= 2 && p.startsWith('"') && p.endsWith('"'))
+                p = p.mid(1, p.size() - 2);
+
+            // Support "path,index" form.
+            const int comma = p.lastIndexOf(',');
+            if (comma > 0)
+            {
+                bool ok = false;
+                p.mid(comma + 1).trimmed().toInt(&ok);
+                if (ok)
+                    p = p.left(comma).trimmed();
+            }
+            return p;
+        };
+
         const bool isShellAppsFolder = item.filePath.startsWith(QStringLiteral("shell:AppsFolder\\"), Qt::CaseInsensitive);
         const bool localTargetExists = QFileInfo(item.filePath.trimmed()).exists();
         const bool missingIcon = item.iconPath.trimmed().isEmpty() && item.iconData.isEmpty();
-        if (!isShellAppsFolder && localTargetExists && !missingIcon)
+        const bool suspiciousLoader = localTargetExists && isSuspiciousLoaderExe(item.filePath);
+
+        // Treat the generic Steam icon as "missing" so we can prefer per-game artwork from Steam's librarycache.
+        const QString fpLower = item.filePath.trimmed().toLower();
+        const QString argsLower = item.arguments.trimmed().toLower();
+        const bool looksLikeSteamLaunch =
+            fpLower.startsWith(QStringLiteral("steam://")) ||
+            argsLower.contains(QStringLiteral("-applaunch")) ||
+            fpLower.endsWith(QStringLiteral("\\steam.exe")) ||
+            fpLower.endsWith(QStringLiteral("/steam.exe"));
+        const QString iconPathCleanLower = cleanIconPath(item.iconPath).toLower();
+        const bool iconIsSteamExe = !iconPathCleanLower.isEmpty() && (QFileInfo(iconPathCleanLower).fileName() == QStringLiteral("steam.exe"));
+        const bool treatSteamIconAsMissing = looksLikeSteamLaunch && item.iconData.isEmpty() && iconIsSteamExe;
+
+        if (!isShellAppsFolder && localTargetExists && !missingIcon && !treatSteamIconAsMissing && !suspiciousLoader)
             return item;
 
         ensurePreferredCandidates();
@@ -206,6 +416,11 @@ DeskDock::DeskDock(QWidget* parent)
     auto loadLaunchItemsForContainer = [normalizeLaunchItem](const QUuid& containerId) -> ContainerLaunchView
     {
         ContainerLaunchView out;
+        if (containerId == kTempDesktopAreaContainerId)
+        {
+            // Temp area should never persist app entries; it is driven by TempDesktopAreaService at runtime.
+            return out;
+        }
         ContainerItemRepository containerItemsRepo(AppDatabase::database());
         LaunchItemRepository launchRepo(AppDatabase::database());
 
@@ -222,7 +437,11 @@ DeskDock::DeskDock(QWidget* parent)
             if (!link.customName.isEmpty())
                 item.name = link.customName;
             if (!link.customIcon.isEmpty())
+            {
                 item.iconPath = link.customIcon;
+                // Custom icon should override any embedded bytes (e.g. Steam cached art).
+                item.iconData.clear();
+            }
             item = normalizeLaunchItem(std::move(item));
             out.items.push_back(std::move(item));
             out.containerItemIds.push_back(link.id);
@@ -434,6 +653,8 @@ DeskDock::DeskDock(QWidget* parent)
     {
         if (!canvas || !configurationService || configurationService->isConfiguring())
             return;
+        if (id == kTempDesktopAreaContainerId)
+            return;
         if (!containersById.contains(id))
             return;
 
@@ -450,6 +671,8 @@ DeskDock::DeskDock(QWidget* parent)
     connect(canvas, &DesktopCanvasWidget::deleteRequested, this, [this](const QUuid& id)
     {
         if (!containerManagerService || !canvas)
+            return;
+        if (id == kTempDesktopAreaContainerId)
             return;
         containerManagerService->deleteContainer(id);
         canvas->removeContainer(id);
@@ -472,19 +695,176 @@ DeskDock::DeskDock(QWidget* parent)
         }
     });
 
+    connect(canvas, &DesktopCanvasWidget::launchItemChooseCustomIconRequested, this, [this, loadLaunchItemsForContainer](const QUuid& containerId, const QUuid& containerItemId, const QString& suggestedPath)
+    {
+        if (!canvas || containerId.isNull() || containerItemId.isNull())
+            return;
+
+        QString startDir = suggestedPath.trimmed();
+        if (startDir.size() >= 2 && startDir.startsWith('"') && startDir.endsWith('"'))
+            startDir = startDir.mid(1, startDir.size() - 2);
+        if (!startDir.isEmpty())
+        {
+            QFileInfo fi(startDir);
+            if (fi.exists())
+                startDir = fi.isDir() ? fi.absoluteFilePath() : fi.absolutePath();
+        }
+
+        const QString chosen = QFileDialog::getOpenFileName(
+            canvas,
+            QStringLiteral("选择图标文件"),
+            startDir,
+            QStringLiteral("Icons (*.ico *.png *.jpg *.jpeg *.bmp *.exe *.dll);;All files (*.*)"));
+        if (chosen.trimmed().isEmpty())
+            return;
+
+        ContainerItemRepository containerItemsRepo(AppDatabase::database());
+        auto link = containerItemsRepo.getById(containerItemId);
+        if (!link.has_value())
+            return;
+
+        link->customIcon = QDir::toNativeSeparators(QFileInfo(chosen).absoluteFilePath());
+        if (!containerItemsRepo.upsert(*link))
+            return;
+
+        if (auto* w = canvas->containerWidget(containerId))
+        {
+            const auto launchView = loadLaunchItemsForContainer(containerId);
+            w->setLaunchItems(launchView.items, launchView.containerItemIds);
+        }
+    });
+
+    connect(canvas, &DesktopCanvasWidget::launchItemClearCustomIconRequested, this, [this, loadLaunchItemsForContainer](const QUuid& containerId, const QUuid& containerItemId)
+    {
+        if (!canvas || containerId.isNull() || containerItemId.isNull())
+            return;
+
+        ContainerItemRepository containerItemsRepo(AppDatabase::database());
+        auto link = containerItemsRepo.getById(containerItemId);
+        if (!link.has_value())
+            return;
+
+        if (link->customIcon.isEmpty())
+            return;
+
+        link->customIcon.clear();
+        if (!containerItemsRepo.upsert(*link))
+            return;
+
+        if (auto* w = canvas->containerWidget(containerId))
+        {
+            const auto launchView = loadLaunchItemsForContainer(containerId);
+            w->setLaunchItems(launchView.items, launchView.containerItemIds);
+        }
+    });
+
+    connect(canvas, &DesktopCanvasWidget::launchItemsReordered, this, [this](const QUuid& containerId, const QVector<QUuid>& containerItemIds)
+    {
+        if (containerId.isNull() || containerId == kTempDesktopAreaContainerId)
+            return;
+        if (containerItemIds.isEmpty())
+            return;
+
+        ContainerItemRepository repo(AppDatabase::database());
+        int order = 0;
+        for (const auto& id : containerItemIds)
+        {
+            auto link = repo.getById(id);
+            if (!link.has_value())
+                continue;
+            if (link->containerId != containerId)
+                continue;
+            link->displayOrder = order++;
+            repo.upsert(*link);
+        }
+    });
+
     if (canvas && containerManagerService)
     {
-        const auto containers = containerManagerService->loadContainers();
-        for (const auto& c : containers)
+        const auto allContainers = containerManagerService->loadContainers();
+        for (const auto& c : allContainers)
             containersById.insert(c.id, c);
-        canvas->setContainers(containers);
 
-        for (const auto& c : containers)
+        // Ensure temp desktop area container exists (persisted) when enabled.
+        QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+        const bool tempEnabled = settings.value(QStringLiteral("temp_area/enabled"), true).toBool();
+        if (tempEnabled && !containersById.contains(kTempDesktopAreaContainerId))
+        {
+            Models::DockContainer temp;
+            temp.id = kTempDesktopAreaContainerId;
+            temp.name = QStringLiteral("临时区域");
+            temp.description = QStringLiteral("运行期间新增桌面文件将自动收纳");
+            temp.mode = Models::ContainerMode::Dock;
+            temp.dockSide = Models::DockSide::Top;
+            temp.zIndex = 0;
+            temp.backgroundColor.clear();
+            temp.opacity = 1.0;
+            temp.isVisible = true;
+            temp.createdAt = QDateTime::currentDateTimeUtc();
+            temp.updatedAt = temp.createdAt;
+
+            QRect bounds(0, 0, 1920, 1080);
+            if (auto* screen = QGuiApplication::primaryScreen())
+                bounds = screen->availableGeometry();
+
+            const int w = qMin(520, qMax(360, bounds.width() / 3));
+            const int h = qMin(240, qMax(180, bounds.height() / 5));
+
+            temp.positionX = 16;
+            temp.positionY = 0;
+            temp.width = w;
+            temp.height = h;
+
+            if (containerManagerService->createOrUpdateContainer(temp))
+                containersById.insert(temp.id, temp);
+        }
+
+        QVector<Models::DockContainer> containersToShow = allContainers;
+        if (tempEnabled && containersById.contains(kTempDesktopAreaContainerId))
+        {
+            bool present = false;
+            for (const auto& c : containersToShow)
+            {
+                if (c.id == kTempDesktopAreaContainerId)
+                {
+                    present = true;
+                    break;
+                }
+            }
+            if (!present)
+                containersToShow.push_back(containersById.value(kTempDesktopAreaContainerId));
+        }
+
+        // If temp area is disabled, keep it persisted but don't show it on the canvas.
+        if (!tempEnabled)
+        {
+            QVector<Models::DockContainer> filtered;
+            filtered.reserve(containersToShow.size());
+            for (const auto& c : containersToShow)
+            {
+                if (c.id == kTempDesktopAreaContainerId)
+                    continue;
+                filtered.push_back(c);
+            }
+            containersToShow = std::move(filtered);
+        }
+
+        canvas->setContainers(containersToShow);
+
+        for (const auto& c : containersToShow)
         {
             if (auto* w = canvas->containerWidget(c.id))
             {
-                const auto launchView = loadLaunchItemsForContainer(c.id);
-                w->setLaunchItems(launchView.items, launchView.containerItemIds);
+                if (c.id == kTempDesktopAreaContainerId)
+                {
+                    // Temp items are driven by TempDesktopAreaService.
+                    w->setLaunchItems(tempDesktopAreaService ? tempDesktopAreaService->items() : QVector<Models::LaunchItem>{});
+                }
+                else
+                {
+                    const auto launchView = loadLaunchItemsForContainer(c.id);
+                    w->setLaunchItems(launchView.items, launchView.containerItemIds);
+                }
             }
         }
     }
@@ -505,9 +885,268 @@ DeskDock::DeskDock(QWidget* parent)
                     buttonOverlay->refreshOverlayForScreen();
             });
         }
+        refreshTempDesktopArea();
     });
 }
 
 DeskDock::~DeskDock()
 {
+}
+
+void DeskDock::refreshTempDesktopArea()
+{
+    if (!canvas || !tempDesktopAreaService || !containerManagerService)
+        return;
+
+    QSettings settings(QStringLiteral("EdgeDock"), QStringLiteral("DeskDock"));
+    const bool enabled = settings.value(QStringLiteral("temp_area/enabled"), true).toBool();
+
+    if (!enabled)
+    {
+        if (tempDesktopAreaService->isRunning())
+            tempDesktopAreaService->stop();
+        canvas->removeContainer(kTempDesktopAreaContainerId);
+        return;
+    }
+
+    // Ensure persisted container exists.
+    if (!containersById.contains(kTempDesktopAreaContainerId))
+    {
+        Models::DockContainer temp;
+        temp.id = kTempDesktopAreaContainerId;
+        temp.name = QStringLiteral("临时区域");
+        temp.description = QStringLiteral("运行期间新增桌面文件将自动收纳");
+        temp.mode = Models::ContainerMode::Dock;
+        temp.dockSide = Models::DockSide::Top;
+        temp.zIndex = 0;
+        temp.backgroundColor.clear();
+        temp.opacity = 1.0;
+        temp.isVisible = true;
+        temp.createdAt = QDateTime::currentDateTimeUtc();
+        temp.updatedAt = temp.createdAt;
+
+        QRect bounds(0, 0, 1920, 1080);
+        if (auto* screen = QGuiApplication::primaryScreen())
+            bounds = screen->availableGeometry();
+
+        const int w = qMin(520, qMax(360, bounds.width() / 3));
+        const int h = qMin(240, qMax(180, bounds.height() / 5));
+
+        temp.positionX = 16;
+        temp.positionY = 0;
+        temp.width = w;
+        temp.height = h;
+
+        if (containerManagerService->createOrUpdateContainer(temp))
+            containersById.insert(temp.id, temp);
+    }
+
+    // Enforce: temp area should not persist app entries.
+    ContainerItemRepository itemsRepo(AppDatabase::database());
+    itemsRepo.removeByContainerId(kTempDesktopAreaContainerId);
+
+    if (!canvas->containerWidget(kTempDesktopAreaContainerId))
+    {
+        Models::DockContainer temp = containersById.value(kTempDesktopAreaContainerId);
+        if (auto* widget = canvas->addContainer(temp))
+        {
+            widget->raise();
+            widget->setLaunchItems(tempDesktopAreaService->items());
+        }
+    }
+
+    if (!tempDesktopAreaService->isRunning())
+        tempDesktopAreaService->start();
+}
+
+void DeskDock::cancelIconTransfer()
+{
+    iconTransferMode = IconTransferMode::None;
+    iconTransferSourceContainerId = QUuid();
+    iconTransferSourceContainerItemId = QUuid();
+    iconTransferLaunchItemId = QUuid();
+    iconTransferFilePath.clear();
+    iconTransferArguments.clear();
+    iconTransferWorkingDirectory.clear();
+    iconTransferDisplayName.clear();
+
+    if (canvas)
+    {
+        canvas->setPickDestinationModeAll(false);
+        canvas->setForceExpandedAll(false);
+    }
+}
+
+void DeskDock::beginIconTransfer(bool copy,
+                                const QUuid& sourceContainerId,
+                                const QUuid& sourceContainerItemId,
+                                const QUuid& launchItemId,
+                                const QString& filePath,
+                                const QString& arguments,
+                                const QString& workingDirectory,
+                                const QString& displayName)
+{
+    if (!canvas)
+        return;
+
+    // Restart transfer if another one is already active.
+    if (iconTransferMode != IconTransferMode::None)
+        cancelIconTransfer();
+
+    iconTransferMode = copy ? IconTransferMode::Copy : IconTransferMode::Move;
+    iconTransferSourceContainerId = sourceContainerId;
+    iconTransferSourceContainerItemId = sourceContainerItemId;
+    iconTransferLaunchItemId = launchItemId;
+    iconTransferFilePath = filePath.trimmed();
+    iconTransferArguments = arguments.trimmed();
+    iconTransferWorkingDirectory = workingDirectory.trimmed();
+    iconTransferDisplayName = displayName.trimmed();
+
+    canvas->setForceExpandedAll(true);
+    canvas->setPickDestinationModeAll(true);
+}
+
+void DeskDock::completeIconTransfer(const QUuid& destinationContainerId)
+{
+    if (iconTransferMode == IconTransferMode::None)
+        return;
+
+    if (destinationContainerId.isNull())
+    {
+        cancelIconTransfer();
+        return;
+    }
+
+    if (destinationContainerId == iconTransferSourceContainerId)
+    {
+        // Treat clicking the source container as cancel.
+        cancelIconTransfer();
+        return;
+    }
+
+    if (destinationContainerId == kTempDesktopAreaContainerId)
+    {
+        cancelIconTransfer();
+        return;
+    }
+
+    // Resolve / create LaunchItem.
+    QUuid launchId = iconTransferLaunchItemId;
+    if (launchId.isNull())
+    {
+        Models::LaunchItem li;
+        li.id = QUuid::createUuid();
+        li.name = iconTransferDisplayName.isEmpty() ? QFileInfo(iconTransferFilePath).completeBaseName() : iconTransferDisplayName;
+        li.filePath = iconTransferFilePath;
+        li.arguments = iconTransferArguments;
+        li.workingDirectory = iconTransferWorkingDirectory;
+        li.iconPath.clear();
+        li.iconData.clear();
+        li.description.clear();
+        li.category.clear();
+        li.tags.clear();
+        li.launchCount = 0;
+        li.lastLaunchedAt = QDateTime();
+        li.createdAt = QDateTime::currentDateTimeUtc();
+        li.updatedAt = li.createdAt;
+
+        LaunchItemRepository launchRepo(AppDatabase::database());
+        if (!launchRepo.upsert(li))
+        {
+            cancelIconTransfer();
+            return;
+        }
+        launchId = li.id;
+    }
+
+    ContainerItemRepository containerItemsRepo(AppDatabase::database());
+
+    const auto destLinks = containerItemsRepo.getByContainerId(destinationContainerId);
+    int maxOrder = -1;
+    bool alreadyThere = false;
+    for (const auto& link : destLinks)
+    {
+        if (link.displayOrder > maxOrder)
+            maxOrder = link.displayOrder;
+        if (link.launchItemId == launchId)
+            alreadyThere = true;
+    }
+
+    bool createdLink = false;
+    if (!alreadyThere)
+    {
+        Models::ContainerItem link;
+        link.id = QUuid::createUuid();
+        link.containerId = destinationContainerId;
+        link.launchItemId = launchId;
+        link.displayOrder = maxOrder + 1;
+        link.createdAt = QDateTime::currentDateTimeUtc();
+        createdLink = containerItemsRepo.upsert(link);
+    }
+    else
+    {
+        createdLink = true;
+    }
+
+    if (!createdLink)
+    {
+        cancelIconTransfer();
+        return;
+    }
+
+    // Apply "move" (remove from source) if needed.
+    if (iconTransferMode == IconTransferMode::Move)
+    {
+        if (!iconTransferSourceContainerItemId.isNull())
+        {
+            containerItemsRepo.remove(iconTransferSourceContainerItemId);
+        }
+        else if (tempDesktopAreaService && iconTransferSourceContainerId == kTempDesktopAreaContainerId && !iconTransferFilePath.isEmpty())
+        {
+            tempDesktopAreaService->dismissItem(iconTransferFilePath);
+        }
+    }
+
+    auto refreshLaunchView = [this](const QUuid& containerId)
+    {
+        if (!canvas)
+            return;
+        auto* w = canvas->containerWidget(containerId);
+        if (!w)
+            return;
+
+        ContainerItemRepository itemsRepo(AppDatabase::database());
+        LaunchItemRepository launchRepo(AppDatabase::database());
+        const auto links = itemsRepo.getByContainerId(containerId);
+
+        QVector<Models::LaunchItem> items;
+        QVector<QUuid> containerItemIds;
+        items.reserve(links.size());
+        containerItemIds.reserve(links.size());
+
+        for (const auto& link : links)
+        {
+            auto li = launchRepo.getById(link.launchItemId);
+            if (!li.has_value())
+                continue;
+            Models::LaunchItem item = *li;
+            if (!link.customName.isEmpty())
+                item.name = link.customName;
+            if (!link.customIcon.isEmpty())
+            {
+                item.iconPath = link.customIcon;
+                item.iconData.clear();
+            }
+            items.push_back(std::move(item));
+            containerItemIds.push_back(link.id);
+        }
+
+        w->setLaunchItems(items, containerItemIds);
+    };
+
+    refreshLaunchView(destinationContainerId);
+    if (!iconTransferSourceContainerId.isNull() && iconTransferSourceContainerId != kTempDesktopAreaContainerId)
+        refreshLaunchView(iconTransferSourceContainerId);
+
+    cancelIconTransfer();
 }

@@ -32,14 +32,29 @@ public:
     void removeContainer(const QUuid& id);
     DockContainerWidget* containerWidget(const QUuid& id) const;
     void refreshContainerDisplay();
+    void setForceExpandedAll(bool value);
+    void setPickDestinationModeAll(bool value);
 
 signals:
     void newContainerDrawn(const QRect& rect);
     void containerGeometryChanged(const QUuid& id, const QRect& rect);
     void containerInteractionFinished(const QUuid& id, const QRect& rect);
+    void containerClicked(const QUuid& id);
     void editRequested(const QUuid& id);
     void deleteRequested(const QUuid& id);
     void launchItemDeleteRequested(const QUuid& containerId, const QUuid& containerItemId);
+    void tempLaunchItemDismissRequested(const QUuid& containerId, const QString& filePath);
+    void launchItemsReordered(const QUuid& containerId, const QVector<QUuid>& containerItemIds);
+    void launchItemChooseCustomIconRequested(const QUuid& containerId, const QUuid& containerItemId, const QString& suggestedPath);
+    void launchItemClearCustomIconRequested(const QUuid& containerId, const QUuid& containerItemId);
+    void iconTransferRequested(const QUuid& sourceContainerId,
+                               const QUuid& sourceContainerItemId,
+                               const QUuid& launchItemId,
+                               const QString& filePath,
+                               const QString& arguments,
+                               const QString& workingDirectory,
+                               const QString& displayName,
+                               bool copy);
 
 protected:
     void paintEvent(QPaintEvent* event) override;

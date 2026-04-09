@@ -25,6 +25,9 @@
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\FileDropLineEdit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -70,6 +73,9 @@
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\TempDesktopAreaService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -89,6 +95,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\IconDecodeHelper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\2IU4ZT7SFU_Debug\qrc_DeskDock.cpp">
@@ -130,6 +139,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DockContainerWidget.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\FileDropLineEdit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Controls\DesktopCanvasWidget.h">
@@ -198,6 +210,9 @@
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\AppDiscoveryService.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\TempDesktopAreaService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Services\UserLaunchItemImportService.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -217,6 +232,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\RegistryAppsEnumerator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\DeskDock\Utils\IconDecodeHelper.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="D:\vsfiles\EdgeDock\DeskDock\build\DeskDock_autogen\include_Debug\DeskDock\ui_DeskDock.h">

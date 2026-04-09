@@ -14,6 +14,7 @@ class ConfigurationService;
 class ContainerManagerService;
 class DesktopCanvasWidget;
 class SettingsWindowDialog;
+class TempDesktopAreaService;
 
 class DeskDock : public QMainWindow
 {
@@ -24,6 +25,18 @@ public:
     ~DeskDock();
 
 private:
+    void refreshTempDesktopArea();
+    void cancelIconTransfer();
+    void beginIconTransfer(bool copy,
+                           const QUuid& sourceContainerId,
+                           const QUuid& sourceContainerItemId,
+                           const QUuid& launchItemId,
+                           const QString& filePath,
+                           const QString& arguments,
+                           const QString& workingDirectory,
+                           const QString& displayName);
+    void completeIconTransfer(const QUuid& destinationContainerId);
+
     Ui::DeskDockClass ui;
     QWidget* desktopRoot;
     ButtonOverlayController* buttonOverlay;
@@ -32,7 +45,24 @@ private:
     ContainerManagerService* containerManagerService;
     ConfigurationService* configurationService;
     SettingsWindowDialog* settingsDialog = nullptr;
+    TempDesktopAreaService* tempDesktopAreaService = nullptr;
     bool editMode;
     QUuid configuringId;
     QHash<QUuid, Models::DockContainer> containersById;
+
+    enum class IconTransferMode
+    {
+        None,
+        Move,
+        Copy
+    };
+
+    IconTransferMode iconTransferMode = IconTransferMode::None;
+    QUuid iconTransferSourceContainerId;
+    QUuid iconTransferSourceContainerItemId;
+    QUuid iconTransferLaunchItemId;
+    QString iconTransferFilePath;
+    QString iconTransferArguments;
+    QString iconTransferWorkingDirectory;
+    QString iconTransferDisplayName;
 };

@@ -98,3 +98,9 @@ D:\qt\6.10.2\msvc2022_64\bin\windeployqt.exe .\build\Debug\DeskDock.exe
 
 直接使用“命令行构建”小节的命令即可，VSCode 只作为编辑器。
 
+## Known Issue: Debug Mode App Launch Differences
+
+When launching DeskDock via VSCode + CMake Tools **Debug**, some external apps may fail to launch even though
+they work when running `DeskDock.exe` directly. See:
+
+- `docs/VSCodeDebug_AppLaunch_Issue.md`

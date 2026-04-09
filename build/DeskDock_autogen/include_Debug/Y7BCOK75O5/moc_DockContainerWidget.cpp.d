@@ -2,6 +2,7 @@ D:/vsfiles/EdgeDock/DeskDock/build/DeskDock_autogen/include_Debug/Y7BCOK75O5/moc
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QByteArray \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QDateTime \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QHash \
+  D:/qt/6.10.2/msvc2022_64/include/QtCore/QPointer \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QString \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QUuid \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/QVector \
@@ -81,6 +82,7 @@ D:/vsfiles/EdgeDock/DeskDock/build/DeskDock_autogen/include_Debug/Y7BCOK75O5/moc
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qoverload.h \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qpair.h \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qpoint.h \
+  D:/qt/6.10.2/msvc2022_64/include/QtCore/qpointer.h \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qprocessordetection.h \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qrect.h \
   D:/qt/6.10.2/msvc2022_64/include/QtCore/qrefcount.h \

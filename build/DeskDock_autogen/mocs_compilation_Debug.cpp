@@ -10,3 +10,4 @@
 #include <FJYWHMCM3O/moc_ConfigurationService.cpp>
 #include <FJYWHMCM3O/moc_ContainerManagerService.cpp>
 #include <FJYWHMCM3O/moc_DrawingService.cpp>
+#include <FJYWHMCM3O/moc_TempDesktopAreaService.cpp>

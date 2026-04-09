@@ -1,7 +1,13 @@
 #include "Utils/Win32Helper.h"
 #include <Windows.h>
 #include <Shellapi.h>
+#include <algorithm>
+#include <map>
+#include <vector>
 #include <QFileInfo>
+#include <QDir>
+#include <QDirIterator>
+#include <QDebug>
 
 namespace
 {
@@ -14,6 +20,145 @@ namespace
     HWND gLastAttachedWorker = nullptr;
     HWND gLastAttachedHost = nullptr;
     int gEnsureWorkerFailures = 0;
+
+    struct CaseInsensitiveLess
+    {
+        bool operator()(const std::wstring& a, const std::wstring& b) const
+        {
+            const size_t na = a.size();
+            const size_t nb = b.size();
+            const size_t n = (na < nb) ? na : nb;
+            for (size_t i = 0; i < n; ++i)
+            {
+                wchar_t ca = a[i];
+                wchar_t cb = b[i];
+                if (ca >= L'A' && ca <= L'Z')
+                    ca = wchar_t(ca - L'A' + L'a');
+                if (cb >= L'A' && cb <= L'Z')
+                    cb = wchar_t(cb - L'A' + L'a');
+                if (ca < cb)
+                    return true;
+                if (ca > cb)
+                    return false;
+            }
+            return na < nb;
+        }
+    };
+
+    bool iequals(const std::wstring& a, const std::wstring& b)
+    {
+        if (a.size() != b.size())
+            return false;
+        for (size_t i = 0; i < a.size(); ++i)
+        {
+            wchar_t ca = a[i];
+            wchar_t cb = b[i];
+            if (ca >= L'A' && ca <= L'Z')
+                ca = wchar_t(ca - L'A' + L'a');
+            if (cb >= L'A' && cb <= L'Z')
+                cb = wchar_t(cb - L'A' + L'a');
+            if (ca != cb)
+                return false;
+        }
+        return true;
+    }
+
+    // VSCode debug adapters can inject duplicate environment keys differing only by case (e.g. PATH and Path).
+    // Some apps will crash immediately when enumerating environment variables. Build a sanitized env block for
+    // CreateProcessW so the launched app gets a de-duplicated environment.
+    std::vector<wchar_t> buildSanitizedEnvironmentBlock()
+    {
+        LPWCH env = GetEnvironmentStringsW();
+        if (!env)
+            return {};
+
+        std::map<std::wstring, std::wstring, CaseInsensitiveLess> vars;
+        std::wstring pathValue;
+        bool sawCanonicalPath = false;
+
+        for (LPWCH p = env; p && *p; )
+        {
+            const wchar_t* entry = p;
+            const size_t len = wcslen(entry);
+            p += len + 1;
+            if (len == 0)
+                continue;
+
+            if (entry[0] == L'=')
+            {
+                // Preserve special drive mappings like "=C:=C:\...".
+                vars[std::wstring(entry)] = std::wstring();
+                continue;
+            }
+
+            const wchar_t* eq = wcschr(entry, L'=');
+            if (!eq || eq == entry)
+                continue;
+
+            std::wstring key(entry, eq);
+            std::wstring val(eq + 1);
+
+            if (iequals(key, L"Path"))
+            {
+                // Prefer the canonical casing "Path" when present.
+                if (key == L"Path")
+                {
+                    pathValue = std::move(val);
+                    sawCanonicalPath = true;
+                }
+                else if (!sawCanonicalPath)
+                {
+                    pathValue = std::move(val);
+                }
+                continue;
+            }
+
+            vars[std::move(key)] = std::move(val);
+        }
+
+        FreeEnvironmentStringsW(env);
+
+        std::vector<std::wstring> lines;
+        lines.reserve(vars.size() + 1);
+        for (const auto& kv : vars)
+        {
+            if (!kv.first.empty() && kv.first[0] == L'=')
+            {
+                lines.push_back(kv.first);
+                continue;
+            }
+            lines.push_back(kv.first + L"=" + kv.second);
+        }
+        if (!pathValue.empty())
+            lines.push_back(std::wstring(L"Path=") + pathValue);
+
+        std::sort(lines.begin(), lines.end(), [](const std::wstring& a, const std::wstring& b)
+        {
+            CaseInsensitiveLess less;
+            const size_t ea = a.find(L'=');
+            const size_t eb = b.find(L'=');
+            const std::wstring ka = (ea == std::wstring::npos) ? a : a.substr(0, ea);
+            const std::wstring kb = (eb == std::wstring::npos) ? b : b.substr(0, eb);
+            if (less(ka, kb))
+                return true;
+            if (less(kb, ka))
+                return false;
+            return a < b;
+        });
+
+        std::vector<wchar_t> block;
+        size_t total = 1;
+        for (const auto& line : lines)
+            total += line.size() + 1;
+        block.reserve(total);
+        for (const auto& line : lines)
+        {
+            block.insert(block.end(), line.begin(), line.end());
+            block.push_back(L'\0');
+        }
+        block.push_back(L'\0');
+        return block;
+    }
 
     bool getWindowSize(HWND hwnd, int& width, int& height)
     {
@@ -620,7 +765,7 @@ bool Win32Helper::shellOpen(const wchar_t* fileOrUrl,
     {
         SHELLEXECUTEINFOW explorerSei{};
         explorerSei.cbSize = sizeof(explorerSei);
-        explorerSei.fMask = SEE_MASK_FLAG_NO_UI;
+        explorerSei.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_NOCLOSEPROCESS;
         explorerSei.hwnd = nullptr;
         explorerSei.lpVerb = verb;
         explorerSei.lpFile = L"explorer.exe";
@@ -629,12 +774,16 @@ bool Win32Helper::shellOpen(const wchar_t* fileOrUrl,
         explorerSei.nShow = showCmd;
 
         if (ShellExecuteExW(&explorerSei) != FALSE)
+        {
+            if (explorerSei.hProcess)
+                CloseHandle(explorerSei.hProcess);
             return true;
+        }
     }
 
     SHELLEXECUTEINFOW sei{};
     sei.cbSize = sizeof(sei);
-    sei.fMask = SEE_MASK_FLAG_NO_UI;
+    sei.fMask = SEE_MASK_FLAG_NO_UI | SEE_MASK_NOCLOSEPROCESS;
     sei.hwnd = nullptr;
     sei.lpVerb = verb;
     sei.lpFile = fileOrUrl;
@@ -643,7 +792,23 @@ bool Win32Helper::shellOpen(const wchar_t* fileOrUrl,
     sei.nShow = showCmd;
 
     BOOL ok = ShellExecuteExW(&sei);
-    return ok != FALSE;
+    if (ok == FALSE)
+        return false;
+
+    // Some edge cases can report success but immediately exit; treat that as a launch failure so higher
+    // layers can fall back to alternate strategies.
+    if (sei.hProcess)
+    {
+        DWORD exitCode = STILL_ACTIVE;
+        Sleep(200);
+        if (GetExitCodeProcess(sei.hProcess, &exitCode) != FALSE && exitCode != STILL_ACTIVE)
+        {
+            CloseHandle(sei.hProcess);
+            return false;
+        }
+        CloseHandle(sei.hProcess);
+    }
+    return true;
 }
 
 bool Win32Helper::shellOpen(const QString& fileOrUrl,
@@ -652,16 +817,284 @@ bool Win32Helper::shellOpen(const QString& fileOrUrl,
                             const QString& verb,
                             int showCmd)
 {
-    const std::wstring file = fileOrUrl.toStdWString();
-    const std::wstring args = parameters.toStdWString();
-    const std::wstring cwd = workingDirectory.toStdWString();
-    const std::wstring v = verb.toStdWString();
+    auto stripOuterQuotes = [](QString s) -> QString
+    {
+        s = s.trimmed();
+        if (s.size() >= 2 && s.startsWith('"') && s.endsWith('"'))
+            s = s.mid(1, s.size() - 2).trimmed();
+        return s;
+    };
 
-    return shellOpen(file.c_str(),
-                     args.empty() ? nullptr : args.c_str(),
-                     cwd.empty() ? nullptr : cwd.c_str(),
-                     v.empty() ? nullptr : v.c_str(),
-                     showCmd);
+    auto expandEnvVars = [](const std::wstring& in) -> std::wstring
+    {
+        if (in.empty())
+            return in;
+        DWORD needed = ExpandEnvironmentStringsW(in.c_str(), nullptr, 0);
+        if (needed == 0)
+            return in;
+        std::wstring out;
+        out.resize(size_t(needed));
+        DWORD written = ExpandEnvironmentStringsW(in.c_str(), out.data(), needed);
+        if (written == 0)
+            return in;
+        if (!out.empty() && out.back() == L'\0')
+            out.pop_back();
+        return out;
+    };
+
+    const std::vector<wchar_t> sanitizedEnv = buildSanitizedEnvironmentBlock();
+    LPVOID envBlock = sanitizedEnv.empty() ? nullptr : (LPVOID)sanitizedEnv.data();
+
+    auto createProcessFallback = [envBlock](const std::wstring& exe,
+                                           const std::wstring& args,
+                                           const std::wstring& cwd,
+                                           int show,
+                                           DWORD* outErr = nullptr,
+                                           DWORD* outPid = nullptr) -> bool
+    {
+        if (exe.empty())
+            return false;
+
+        std::wstring cmdLine = L"\"" + exe + L"\"";
+        if (!args.empty())
+        {
+            cmdLine += L" ";
+            cmdLine += args;
+        }
+
+        STARTUPINFOW si{};
+        si.cb = sizeof(si);
+        si.dwFlags = STARTF_USESHOWWINDOW;
+        si.wShowWindow = static_cast<WORD>(show);
+
+        PROCESS_INFORMATION pi{};
+        // CreateProcessW requires a mutable, null-terminated command line buffer.
+        // Avoid relying on std::wstring::data() being null-terminated (depends on language mode / STL).
+        std::vector<wchar_t> cmdBuf;
+        cmdBuf.reserve(cmdLine.size() + 1);
+        cmdBuf.insert(cmdBuf.end(), cmdLine.begin(), cmdLine.end());
+        cmdBuf.push_back(L'\0');
+        DWORD flags = CREATE_UNICODE_ENVIRONMENT;
+        // If the parent is running inside a Job object with restrictive limits, child GUI apps can fail to launch
+        // or be immediately terminated. Best-effort: try to break away; if not permitted, fall back.
+        flags |= CREATE_BREAKAWAY_FROM_JOB;
+
+        BOOL ok = CreateProcessW(
+            exe.c_str(),
+            cmdBuf.empty() ? nullptr : cmdBuf.data(),
+            nullptr,
+            nullptr,
+            FALSE,
+            flags,
+            envBlock,
+            (cwd.empty() ? nullptr : cwd.c_str()),
+            &si,
+            &pi);
+
+        if (ok == FALSE && GetLastError() == ERROR_ACCESS_DENIED)
+        {
+            flags &= ~CREATE_BREAKAWAY_FROM_JOB;
+            ok = CreateProcessW(
+                exe.c_str(),
+                cmdBuf.empty() ? nullptr : cmdBuf.data(),
+                nullptr,
+                nullptr,
+                FALSE,
+                flags,
+                envBlock,
+                (cwd.empty() ? nullptr : cwd.c_str()),
+                &si,
+                &pi);
+        }
+
+        if (ok == FALSE)
+        {
+            if (outErr)
+                *outErr = GetLastError();
+            return false;
+        }
+
+        if (outPid)
+            *outPid = pi.dwProcessId;
+
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+        return true;
+    };
+
+    QString cleaned = fileOrUrl.trimmed();
+    const bool isShellLike = cleaned.startsWith(QStringLiteral("shell:"), Qt::CaseInsensitive) ||
+                             cleaned.startsWith(QStringLiteral("::{"), Qt::CaseInsensitive);
+    if (!isShellLike)
+        cleaned = stripOuterQuotes(cleaned);
+
+    auto looksLikeLocalPath = [](const QString& s) -> bool
+    {
+        const QString t = s.trimmed();
+        if (t.startsWith(QStringLiteral("\\\\")))
+            return true;
+        if (t.size() >= 3 && t[1] == QLatin1Char(':') && (t[2] == QLatin1Char('\\') || t[2] == QLatin1Char('/')))
+            return true;
+        return false;
+    };
+
+    struct SquirrelResolution
+    {
+        QString realExePath;
+        QString baseDir;
+        QString updateExePath;
+        QString exeName;
+    };
+
+    auto resolveSquirrel = [](const QString& originalExePath, const QString& workingDir) -> SquirrelResolution
+    {
+        SquirrelResolution out;
+        QFileInfo orig(originalExePath);
+        if (!orig.exists() || !orig.isFile())
+            return out;
+
+        out.exeName = orig.fileName();
+
+        // Case 1: caller already has a working directory like "...\\app-3.5.7". Prefer "<cwd>\\<exeName>" if present.
+        const QString wd = workingDir.trimmed();
+        if (!wd.isEmpty())
+        {
+            QDir wdDir(wd);
+            const QString candidate = QDir::toNativeSeparators(wdDir.absoluteFilePath(out.exeName));
+            QFileInfo cfi(candidate);
+            if (cfi.exists() && cfi.isFile())
+                out.realExePath = cfi.absoluteFilePath();
+        }
+
+        // Case 2: scan siblings for "app-*" folders containing the exe; pick the most recently modified.
+        QDir baseDir(orig.absolutePath());
+        out.baseDir = baseDir.absolutePath();
+        const QString updateCandidate = QDir::toNativeSeparators(baseDir.absoluteFilePath(QStringLiteral("Update.exe")));
+        if (QFileInfo(updateCandidate).exists())
+            out.updateExePath = QFileInfo(updateCandidate).absoluteFilePath();
+
+        if (!out.realExePath.isEmpty())
+            return out;
+
+        const QStringList apps = baseDir.entryList(QStringList() << QStringLiteral("app-*"),
+                                                   QDir::Dirs | QDir::NoDotAndDotDot,
+                                                   QDir::Time);
+        for (const auto& sub : apps)
+        {
+            const QString candidate = QDir::toNativeSeparators(baseDir.absoluteFilePath(sub + QLatin1Char('\\') + out.exeName));
+            QFileInfo cfi(candidate);
+            if (cfi.exists() && cfi.isFile())
+            {
+                out.realExePath = cfi.absoluteFilePath();
+                return out;
+            }
+        }
+
+        return out;
+    };
+
+    if (!isShellLike && looksLikeLocalPath(cleaned))
+        cleaned = QDir::toNativeSeparators(cleaned);
+
+    std::wstring file = expandEnvVars(cleaned.toStdWString());
+    std::wstring args = parameters.trimmed().toStdWString();
+
+    QString cwdQ = workingDirectory.trimmed();
+    if (!cwdQ.isEmpty())
+        cwdQ = stripOuterQuotes(cwdQ);
+    if (!cwdQ.isEmpty() && looksLikeLocalPath(cwdQ))
+        cwdQ = QDir::toNativeSeparators(cwdQ);
+
+    // If caller didn't specify cwd and target is a local file, default to its directory.
+    if (cwdQ.isEmpty() && !cleaned.isEmpty() && !isShellLike)
+    {
+        QFileInfo fi(cleaned);
+        if (fi.exists() && fi.isFile())
+            cwdQ = fi.absolutePath();
+    }
+
+    std::wstring cwd = expandEnvVars(cwdQ.toStdWString());
+    const std::wstring v = verb.trimmed().toStdWString();
+
+    // Prefer direct process creation for local executables. This matches Explorer behavior more closely
+    // and avoids edge cases where ShellExecuteEx returns success but nothing is launched.
+    if (!isShellLike && !cleaned.isEmpty())
+    {
+        QFileInfo fi(cleaned);
+        const QString ext = fi.suffix().toLower();
+        if (fi.exists() && fi.isFile() && (ext == QStringLiteral("exe") || ext == QStringLiteral("com")))
+        {
+            const QString stubExePathQ = fi.absoluteFilePath();
+            QString exePathQ = stubExePathQ;
+            const SquirrelResolution sq = resolveSquirrel(stubExePathQ, cwdQ);
+            if (!sq.realExePath.isEmpty() && sq.realExePath != exePathQ)
+            {
+                exePathQ = sq.realExePath;
+            }
+
+            // If this looks like a Squirrel install, prefer launching via Update.exe, which is how its shortcuts work.
+            // This avoids cases where directly running app-<ver>\\*.exe immediately exits.
+            if (!sq.updateExePath.isEmpty() && !sq.exeName.isEmpty())
+            {
+                const QString updateQ = sq.updateExePath;
+                std::wstring updateExe = expandEnvVars(updateQ.toStdWString());
+
+                // Squirrel supports both quoted and unquoted exeName; prefer unquoted to reduce parsing edge cases.
+                std::wstring updateArgs = L"--processStart " + sq.exeName.toStdWString();
+                if (!args.empty())
+                {
+                    // Squirrel expects the raw argument string as a single value.
+                    updateArgs += L" --process-start-args \"" + args + L"\"";
+                }
+
+                const std::wstring baseCwd = expandEnvVars(QDir::toNativeSeparators(sq.baseDir).toStdWString());
+                DWORD err = 0;
+                DWORD updatePid = 0;
+                if (createProcessFallback(updateExe, updateArgs, baseCwd, showCmd, &err, &updatePid))
+                    return true;
+            }
+
+            const std::wstring exe = expandEnvVars(exePathQ.toStdWString());
+            const std::wstring cwd2 = expandEnvVars(QFileInfo(exePathQ).absolutePath().toStdWString());
+            DWORD err = 0;
+            const std::wstring primaryCwd = cwd.empty() ? cwd2 : cwd;
+            if (createProcessFallback(exe, args, primaryCwd, showCmd, &err, nullptr))
+                return true;
+
+            // Retry with the executable directory as cwd (Explorer's default), even if a different cwd was provided.
+            if (primaryCwd != cwd2)
+            {
+                err = 0;
+                if (createProcessFallback(exe, args, cwd2, showCmd, &err, nullptr))
+                    return true;
+            }
+        }
+    }
+
+    // ShellExecuteEx path for non-exe targets (URLs, folders, shell: parsing names, etc.)
+    const bool shellOk = shellOpen(file.c_str(),
+                                   args.empty() ? nullptr : args.c_str(),
+                                   cwd.empty() ? nullptr : cwd.c_str(),
+                                   v.empty() ? nullptr : v.c_str(),
+                                   showCmd);
+    if (shellOk)
+        return true;
+
+    // Diagnostic fallback: use ShellExecuteW to get a meaningful error code (<= 32).
+    if (!isShellLike)
+    {
+        HINSTANCE h = ShellExecuteW(nullptr,
+                                    v.empty() ? nullptr : v.c_str(),
+                                    file.c_str(),
+                                    args.empty() ? nullptr : args.c_str(),
+                                    cwd.empty() ? nullptr : cwd.c_str(),
+                                    showCmd);
+        const intptr_t code = reinterpret_cast<intptr_t>(h);
+        if (code > 32)
+            return true;
+    }
+
+    return false;
 }
 
 namespace Win32Helper

@@ -33,6 +33,8 @@ add_executable(DeskDock WIN32
     DeskDock/Controls/ConfigurationWindowDialog.h
     DeskDock/Controls/DockContainerWidget.cpp
     DeskDock/Controls/DockContainerWidget.h
+    DeskDock/Controls/FileDropLineEdit.cpp
+    DeskDock/Controls/FileDropLineEdit.h
     DeskDock/Controls/DesktopCanvasWidget.cpp
     DeskDock/Controls/DesktopCanvasWidget.h
     DeskDock/Controls/SettingsWindowDialog.cpp
@@ -73,6 +75,8 @@ add_executable(DeskDock WIN32
     DeskDock/Services/DesktopService.h
     DeskDock/Services/AppDiscoveryService.cpp
     DeskDock/Services/AppDiscoveryService.h
+    DeskDock/Services/TempDesktopAreaService.cpp
+    DeskDock/Services/TempDesktopAreaService.h
     DeskDock/Services/UserLaunchItemImportService.cpp
     DeskDock/Services/UserLaunchItemImportService.h
     DeskDock/Services/LaunchItemService.cpp
@@ -88,6 +92,8 @@ add_executable(DeskDock WIN32
     DeskDock/Utils/UwpAppsEnumerator.h
     DeskDock/Utils/RegistryAppsEnumerator.cpp
     DeskDock/Utils/RegistryAppsEnumerator.h
+    DeskDock/Utils/IconDecodeHelper.cpp
+    DeskDock/Utils/IconDecodeHelper.h
 )
 
 target_include_directories(DeskDock PRIVATE

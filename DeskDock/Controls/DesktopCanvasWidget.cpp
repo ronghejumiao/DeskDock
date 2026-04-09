@@ -144,9 +144,15 @@ DockContainerWidget* DesktopCanvasWidget::addContainer(const Models::DockContain
 
     connect(w, &DockContainerWidget::containerGeometryChanged, this, &DesktopCanvasWidget::containerGeometryChanged);
     connect(w, &DockContainerWidget::containerInteractionFinished, this, &DesktopCanvasWidget::containerInteractionFinished);
+    connect(w, &DockContainerWidget::containerClicked, this, &DesktopCanvasWidget::containerClicked);
     connect(w, &DockContainerWidget::editRequested, this, &DesktopCanvasWidget::editRequested);
     connect(w, &DockContainerWidget::deleteRequested, this, &DesktopCanvasWidget::deleteRequested);
     connect(w, &DockContainerWidget::launchItemDeleteRequested, this, &DesktopCanvasWidget::launchItemDeleteRequested);
+    connect(w, &DockContainerWidget::tempLaunchItemDismissRequested, this, &DesktopCanvasWidget::tempLaunchItemDismissRequested);
+    connect(w, &DockContainerWidget::launchItemsReordered, this, &DesktopCanvasWidget::launchItemsReordered);
+    connect(w, &DockContainerWidget::launchItemChooseCustomIconRequested, this, &DesktopCanvasWidget::launchItemChooseCustomIconRequested);
+    connect(w, &DockContainerWidget::launchItemClearCustomIconRequested, this, &DesktopCanvasWidget::launchItemClearCustomIconRequested);
+    connect(w, &DockContainerWidget::iconTransferRequested, this, &DesktopCanvasWidget::iconTransferRequested);
 
     return w;
 }
@@ -172,6 +178,18 @@ void DesktopCanvasWidget::refreshContainerDisplay()
         w->refreshDockHoverStaySetting();
         w->update();
     }
+}
+
+void DesktopCanvasWidget::setForceExpandedAll(bool value)
+{
+    for (auto* w : widgetsById)
+        w->setForceExpanded(value);
+}
+
+void DesktopCanvasWidget::setPickDestinationModeAll(bool value)
+{
+    for (auto* w : widgetsById)
+        w->setPickDestinationMode(value);
 }
 
 void DesktopCanvasWidget::paintEvent(QPaintEvent*)

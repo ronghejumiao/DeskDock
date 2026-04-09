@@ -7,6 +7,7 @@ class QCheckBox;
 class QDoubleSpinBox;
 class QShowEvent;
 class QLabel;
+class QPushButton;
 
 class SettingsWindowDialog : public QDialog
 {
@@ -20,6 +21,7 @@ protected:
 
 signals:
     void settingsChanged();
+    void exportLayoutRequested();
 
 private:
     void loadSettings();
@@ -28,6 +30,10 @@ private:
     QListWidget* navList = nullptr;
     QCheckBox* showFileNameCheck = nullptr;
     QCheckBox* showAppNameCheck = nullptr;
+    QCheckBox* tempDesktopAreaCheck = nullptr;
     QDoubleSpinBox* dockHoverStaySecondsSpin = nullptr;
     QDoubleSpinBox* containerIconSizeSpin = nullptr;
+    QDoubleSpinBox* containerIconSpacingXSpin = nullptr;
+    QDoubleSpinBox* containerIconSpacingYSpin = nullptr;
+    QPushButton* exportLayoutButton = nullptr;
 };

@@ -1,67 +1,126 @@
-# OS
+# ------------------------------
+# OS / file manager noise
+# ------------------------------
 .DS_Store
 Thumbs.db
 Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
 
-# IDE
+# ------------------------------
+# IDE / editor
+# ------------------------------
 .vs/
 .vscode/
+.idea/
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.opendb
+*.opensdf
+*.sdf
+*.ncb
+*.aps
 
-# Build folders
+# ------------------------------
+# CMake / build trees
+# ------------------------------
 build/
 out/
 x64/
 x86/
 Debug/
 Release/
+RelWithDebInfo/
+MinSizeRel/
 cmake-build-*/
-
-# CMake
 CMakeCache.txt
 CMakeFiles/
 CTestTestfile.cmake
+Testing/
 cmake_install.cmake
 install_manifest.txt
 compile_commands.json
+Makefile
+build.ninja
+.ninja_deps
+.ninja_log
 
-# MSVC
+# ------------------------------
+# MSVC / compiler intermediates
+# ------------------------------
 *.obj
-*.pdb
+*.o
+*.lo
 *.idb
 *.ilk
 *.pch
 *.ipch
+*.iobj
+*.ipdb
 *.tlog
 *.lastbuildstate
 *.recipe
+*.rsp
+*.tmp
+*.temp
+*.d
 
-# Qt generated
+# ------------------------------
+# Qt generated files
+# ------------------------------
+.qt/
 *_autogen/
+autogen/
 ui_*.h
 moc_*.cpp
 moc_*.cpp.d
 qrc_*.cpp
+*.qrc.depends
 *.qm
 *.rcc
+*.prl
 
-# Qt deployment / runtime output
-*.dll
+# ------------------------------
+# Binaries / link outputs
+# Keep these ignored because this repo builds local desktop executables.
+# ------------------------------
 *.exe
-*.app
+*.dll
 *.lib
 *.exp
+*.pdb
+*.app
+*.so
+*.dylib
 *.manifest
 
-# Logs / temp
+# ------------------------------
+# Logs / diagnostics
+# ------------------------------
 *.log
-*.tmp
-*.temp
+*.stackdump
+build_deskdock.log
 
-# Local database / app data (if generated in repo by mistake)
+# ------------------------------
+# Local runtime data / caches
+# ------------------------------
 *.db
 *.sqlite
 *.sqlite3
+*.cache
+*.bak
+*.orig
+
+# ------------------------------
+# Test / coverage outputs
+# ------------------------------
+coverage/
+coverage-*/
+*.gcda
+*.gcno
+*.gcov
+

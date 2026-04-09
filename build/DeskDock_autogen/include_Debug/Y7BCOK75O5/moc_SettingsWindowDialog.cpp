@@ -40,12 +40,15 @@ template <> constexpr inline auto SettingsWindowDialog::qt_create_metaobjectdata
     QtMocHelpers::StringRefStorage qt_stringData {
         "SettingsWindowDialog",
         "settingsChanged",
-        ""
+        "",
+        "exportLayoutRequested"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'settingsChanged'
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'exportLayoutRequested'
+        QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -70,11 +73,14 @@ void SettingsWindowDialog::qt_static_metacall(QObject *_o, QMetaObject::Call _c,
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->settingsChanged(); break;
+        case 1: _t->exportLayoutRequested(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (SettingsWindowDialog::*)()>(_a, &SettingsWindowDialog::settingsChanged, 0))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (SettingsWindowDialog::*)()>(_a, &SettingsWindowDialog::exportLayoutRequested, 1))
             return;
     }
 }
@@ -98,14 +104,14 @@ int SettingsWindowDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 1)
+        if (_id < 2)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 1;
+        _id -= 2;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 1)
+        if (_id < 2)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 1;
+        _id -= 2;
     }
     return _id;
 }
@@ -114,5 +120,11 @@ int SettingsWindowDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 void SettingsWindowDialog::settingsChanged()
 {
     QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
+}
+
+// SIGNAL 1
+void SettingsWindowDialog::exportLayoutRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
 }
 QT_WARNING_POP
