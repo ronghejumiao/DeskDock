@@ -15,6 +15,11 @@ class ContainerManagerService;
 class DesktopCanvasWidget;
 class SettingsWindowDialog;
 class TempDesktopAreaService;
+class WidgetPickerDialog;
+class QDialog;
+class WidgetContainerEditDialog;
+class ConfigurationMaskWidget;
+class NowPlayingPartsPanelDialog;
 
 class DeskDock : public QMainWindow
 {
@@ -26,6 +31,9 @@ public:
 
 private:
     void refreshTempDesktopArea();
+    void openNowPlayingPartsEditor(const QUuid& containerId);
+    void beginWidgetAddFlow(const QString& widgetTypeId);
+    void endWidgetAddFlow();
     void cancelIconTransfer();
     void beginIconTransfer(bool copy,
                            const QUuid& sourceContainerId,
@@ -45,10 +53,17 @@ private:
     ContainerManagerService* containerManagerService;
     ConfigurationService* configurationService;
     SettingsWindowDialog* settingsDialog = nullptr;
+    WidgetPickerDialog* widgetPickerDialog = nullptr;
+    WidgetContainerEditDialog* widgetContainerEditDialog = nullptr;
     TempDesktopAreaService* tempDesktopAreaService = nullptr;
     bool editMode;
     QUuid configuringId;
     QHash<QUuid, Models::DockContainer> containersById;
+    QString pendingWidgetAddTypeId;
+    ConfigurationMaskWidget* partsEditorMask = nullptr;
+    NowPlayingPartsPanelDialog* partsEditorPanel = nullptr;
+    QUuid partsEditorContainerId;
+    QString partsEditorOriginalJson;
 
     enum class IconTransferMode
     {

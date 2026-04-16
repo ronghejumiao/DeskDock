@@ -39,6 +39,31 @@ add_executable(DeskDock WIN32
     DeskDock/Controls/DesktopCanvasWidget.h
     DeskDock/Controls/SettingsWindowDialog.cpp
     DeskDock/Controls/SettingsWindowDialog.h
+    DeskDock/Controls/WidgetPickerDialog.cpp
+    DeskDock/Controls/WidgetPickerDialog.h
+    DeskDock/Controls/WidgetContainerEditDialog.cpp
+    DeskDock/Controls/WidgetContainerEditDialog.h
+    DeskDock/Controls/NowPlayingPartsPanelDialog.cpp
+    DeskDock/Controls/NowPlayingPartsPanelDialog.h
+    DeskDock/Widgets/NowPlayingComposableWidget.cpp
+    DeskDock/Widgets/NowPlayingComposableWidget.h
+    DeskDock/Services/NowPlayingSessionController.cpp
+    DeskDock/Services/NowPlayingSessionController.h
+    DeskDock/Services/NowPlayingState.h
+    DeskDock/Services/INowPlayingProvider.h
+    DeskDock/Services/INowPlayingLyricsProvider.h
+    DeskDock/Services/NeteaseCloudMusicProvider.cpp
+    DeskDock/Services/NeteaseCloudMusicProvider.h
+    DeskDock/Services/NowPlayingProviderManager.cpp
+    DeskDock/Services/NowPlayingProviderManager.h
+    DeskDock/Services/NowPlayingLyricsManager.cpp
+    DeskDock/Services/NowPlayingLyricsManager.h
+    DeskDock/Services/LocalLrcLyricsProvider.cpp
+    DeskDock/Services/LocalLrcLyricsProvider.h
+    DeskDock/Services/NullLyricsProvider.cpp
+    DeskDock/Services/NullLyricsProvider.h
+    DeskDock/Services/SystemMediaSessionProvider.cpp
+    DeskDock/Services/SystemMediaSessionProvider.h
 
     DeskDock/Data/AppDatabase.cpp
     DeskDock/Data/AppDatabase.h
@@ -179,6 +204,8 @@ target_link_libraries(DeskDock PRIVATE
     Qt6::SvgWidgets
     Qt6::Sql
     Ole32
+    RuntimeObject
+    windowsapp
     Shell32
     Shlwapi
 )

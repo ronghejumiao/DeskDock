@@ -26,6 +26,9 @@ void ConfigurationMaskWidget::setOverlayOpacity(qreal value)
 
 void ConfigurationMaskWidget::setContainerRect(const QRect& rect)
 {
+    if (containerRect == rect)
+        return;
+
     containerRect = rect;
     if (!containerRect.isNull())
     {

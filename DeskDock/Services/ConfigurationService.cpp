@@ -83,7 +83,8 @@ void ConfigurationService::resetDiscoveryCache()
 void ConfigurationService::beginConfiguration(
     const Models::DockContainer& draftContainer,
     const QRect& containerRectInSurface,
-    const QVector<Models::LaunchItem>& baseItems)
+    const QVector<Models::LaunchItem>& baseItems,
+    bool allowLaunchItems)
 {
     if (configuring)
         endConfiguration();
@@ -97,6 +98,7 @@ void ConfigurationService::beginConfiguration(
     configuring = true;
     baseLaunchItems = baseItems;
     window->setFromContainer(draft);
+    window->setLauncherSectionVisible(allowLaunchItems);
     window->setExistingLaunchItems(baseLaunchItems);
     window->clearPendingLaunchItems();
     showMaskAndWindow();

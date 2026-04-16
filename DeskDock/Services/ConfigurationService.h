@@ -22,7 +22,8 @@ public:
     void beginConfiguration(
         const Models::DockContainer& draftContainer,
         const QRect& containerRectInSurface,
-        const QVector<Models::LaunchItem>& baseItems = {});
+        const QVector<Models::LaunchItem>& baseItems = {},
+        bool allowLaunchItems = true);
     void updateContainerRect(const QRect& containerRectInSurface);
     void updateDraftGeometry(const QRect& containerRectInSurface);
     void endConfiguration();

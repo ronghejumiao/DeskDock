@@ -2,18 +2,26 @@
 #include "Controls/ButtonContainerWidget.h"
 #include "Controls/ButtonOverlayController.h"
 #include "Controls/DesktopCanvasWidget.h"
+#include "Controls/ConfigurationMaskWidget.h"
 #include "Controls/DockContainerWidget.h"
+#include "Controls/NowPlayingPartsPanelDialog.h"
+#include "Controls/WidgetPickerDialog.h"
+#include "Controls/WidgetContainerEditDialog.h"
 #include "Controls/SettingsWindowDialog.h"
+#include "Widgets/NowPlayingComposableWidget.h"
 #include "Data/AppDatabase.h"
 #include "Data/ContainerItemRepository.h"
 #include "Data/DockContainerRepository.h"
 #include "Data/LaunchItemRepository.h"
+#include "Data/WidgetRepository.h"
 #include "Models/ContainerItem.h"
+#include "Models/Widget.h"
 #include "Services/ConfigurationService.h"
 #include "Services/ContainerManagerService.h"
 #include "Services/DockContainerService.h"
 #include "Services/AppDiscoveryService.h"
 #include "Services/TempDesktopAreaService.h"
+#include "Services/WindowPositionService.h"
 #include "Utils/Win32Helper.h"
 #include <QMenuBar>
 #include <QStatusBar>
@@ -35,10 +43,82 @@
 #include <QJsonObject>
 #include <QSaveFile>
 #include <memory>
+#include <optional>
 
 namespace
 {
     const QUuid kTempDesktopAreaContainerId(QStringLiteral("{0C2D2F0F-7D8D-4A8E-9B18-93C0B31A9D7A}"));
+
+    QPoint calculatePartsPanelPosition(const QRect& containerRect,
+                                       const QSize& panelSize,
+                                       const QRect& screenBounds,
+                                       int margin)
+    {
+        const QRect inner = screenBounds.adjusted(margin, margin, -margin, -margin);
+        const int rightSpace = qMax(0, inner.right() - containerRect.right() - margin);
+        const int leftSpace = qMax(0, containerRect.left() - inner.left() - margin);
+        const int bottomSpace = qMax(0, inner.bottom() - containerRect.bottom() - margin);
+        const int topSpace = qMax(0, containerRect.top() - inner.top() - margin);
+
+        struct Candidate
+        {
+            QPoint pos;
+            int score = -1;
+        };
+
+        auto clampY = [&](int y)
+        {
+            return qBound(inner.top(), y, qMax(inner.top(), inner.bottom() - panelSize.height() + 1));
+        };
+        auto clampX = [&](int x)
+        {
+            return qBound(inner.left(), x, qMax(inner.left(), inner.right() - panelSize.width() + 1));
+        };
+
+        QVector<Candidate> candidates;
+
+        if (rightSpace >= panelSize.width())
+        {
+            candidates.push_back({
+                QPoint(containerRect.right() + margin, clampY(containerRect.center().y() - panelSize.height() / 2)),
+                rightSpace
+            });
+        }
+        if (leftSpace >= panelSize.width())
+        {
+            candidates.push_back({
+                QPoint(containerRect.left() - panelSize.width() - margin, clampY(containerRect.center().y() - panelSize.height() / 2)),
+                leftSpace
+            });
+        }
+        if (bottomSpace >= panelSize.height())
+        {
+            candidates.push_back({
+                QPoint(clampX(containerRect.center().x() - panelSize.width() / 2), containerRect.bottom() + margin),
+                bottomSpace
+            });
+        }
+        if (topSpace >= panelSize.height())
+        {
+            candidates.push_back({
+                QPoint(clampX(containerRect.center().x() - panelSize.width() / 2), containerRect.top() - panelSize.height() - margin),
+                topSpace
+            });
+        }
+
+        if (!candidates.isEmpty())
+        {
+            Candidate best = candidates.first();
+            for (const auto& candidate : candidates)
+            {
+                if (candidate.score > best.score)
+                    best = candidate;
+            }
+            return best.pos;
+        }
+
+        return WindowPositionService::calculateBestWindowPosition(containerRect, panelSize, screenBounds, margin);
+    }
 }
 
 DeskDock::DeskDock(QWidget* parent)
@@ -213,10 +293,24 @@ DeskDock::DeskDock(QWidget* parent)
         if (canvas)
             canvas->setToolMode(checked ? DesktopCanvasWidget::ToolMode::AddContainer : DesktopCanvasWidget::ToolMode::None);
     });
-    connect(buttonContainer, &ButtonContainerWidget::editContainerToggled, this, [this](bool checked)
+    connect(buttonContainer, &ButtonContainerWidget::addWidgetClicked, this, [this]()
     {
-        if (canvas)
-            canvas->setToolMode(checked ? DesktopCanvasWidget::ToolMode::EditContainer : DesktopCanvasWidget::ToolMode::None);
+        if (!widgetPickerDialog)
+        {
+            widgetPickerDialog = new WidgetPickerDialog(this);
+            connect(widgetPickerDialog, &QDialog::accepted, this, [this]()
+            {
+                const QString typeId = widgetPickerDialog ? widgetPickerDialog->selectedTypeId() : QString();
+                if (typeId != QStringLiteral("now_playing"))
+                    return;
+
+                beginWidgetAddFlow(typeId);
+            });
+        }
+
+        widgetPickerDialog->show();
+        widgetPickerDialog->raise();
+        widgetPickerDialog->activateWindow();
     });
 
     keepAliveTimer = new QTimer(this);
@@ -450,10 +544,20 @@ DeskDock::DeskDock(QWidget* parent)
         return out;
     };
 
-    connect(configurationService, &ConfigurationService::configurationCancelled, this, [this, loadLaunchItemsForContainer]()
+    auto setContainerContextMenuSuppressed = [this](const QUuid& containerId, bool suppressed)
+    {
+        if (!canvas || containerId.isNull())
+            return;
+        if (auto* w = canvas->containerWidget(containerId))
+            w->setContextMenuSuppressed(suppressed);
+    };
+
+    connect(configurationService, &ConfigurationService::configurationCancelled, this, [this, loadLaunchItemsForContainer, setContainerContextMenuSuppressed]()
     {
         if (configuringId.isNull() || !canvas)
             return;
+
+        setContainerContextMenuSuppressed(configuringId, false);
 
         if (containersById.contains(configuringId))
         {
@@ -485,10 +589,12 @@ DeskDock::DeskDock(QWidget* parent)
                 w->setLaunchItems(items);
         });
 
-    connect(configurationService, &ConfigurationService::configurationCompleted, this, [this, loadLaunchItemsForContainer, normalizeLaunchItem](const Models::DockContainer& container, const QVector<Models::LaunchItem>& pendingLaunchItems)
+    connect(configurationService, &ConfigurationService::configurationCompleted, this, [this, loadLaunchItemsForContainer, normalizeLaunchItem, setContainerContextMenuSuppressed](const Models::DockContainer& container, const QVector<Models::LaunchItem>& pendingLaunchItems)
     {
         if (!containerManagerService)
             return;
+
+        setContainerContextMenuSuppressed(container.id, false);
 
         Models::DockContainer updated = container;
         if (!updated.createdAt.isValid())
@@ -601,6 +707,86 @@ DeskDock::DeskDock(QWidget* parent)
         if (!canvas || !configurationService || configurationService->isConfiguring())
             return;
 
+        if (!pendingWidgetAddTypeId.isEmpty())
+        {
+            if (pendingWidgetAddTypeId != QStringLiteral("now_playing"))
+            {
+                endWidgetAddFlow();
+                return;
+            }
+
+            if (!containerManagerService)
+            {
+                endWidgetAddFlow();
+                return;
+            }
+
+            int maxZ = 0;
+            for (auto it = containersById.constBegin(); it != containersById.constEnd(); ++it)
+                maxZ = qMax(maxZ, it.value().zIndex);
+
+            Models::DockContainer c;
+            c.id = QUuid::createUuid();
+            c.name = QStringLiteral("正在播放");
+            c.description = QStringLiteral("Now Playing");
+            c.mode = Models::ContainerMode::Hover;
+            c.dockSide.reset();
+            c.zIndex = maxZ + 1;
+            c.backgroundColor.clear();
+            c.opacity = 0.9;
+            c.isVisible = true;
+            c.createdAt = QDateTime::currentDateTimeUtc();
+            c.updatedAt = c.createdAt;
+            c.width = rect.width();
+            c.height = rect.height();
+            c.positionX = rect.x();
+            c.positionY = rect.y();
+
+            if (!containerManagerService->createOrUpdateContainer(c))
+            {
+                endWidgetAddFlow();
+                return;
+            }
+
+            containersById.insert(c.id, c);
+            auto* w = canvas->addContainer(c);
+            if (!w)
+            {
+                endWidgetAddFlow();
+                return;
+            }
+            w->raise();
+
+            Models::Widget widget;
+            widget.id = QUuid::createUuid();
+            widget.widgetType = QStringLiteral("now_playing");
+            widget.name = QStringLiteral("正在播放");
+            widget.configuration = NowPlayingComposableWidget::defaultConfigurationJson(int(c.width), int(c.height));
+            widget.containerId = c.id;
+            widget.positionX.reset();
+            widget.positionY.reset();
+            widget.width = c.width;
+            widget.height = c.height;
+            widget.isEnabled = true;
+            widget.createdAt = QDateTime::currentDateTimeUtc();
+            widget.updatedAt = widget.createdAt;
+
+            WidgetRepository widgetRepo(AppDatabase::database());
+            if (!widgetRepo.upsert(widget))
+            {
+                endWidgetAddFlow();
+                return;
+            }
+
+            auto* np = new NowPlayingComposableWidget(w);
+            np->setConfigurationJson(widget.configuration);
+            np->start();
+            w->setEmbeddedWidget(np);
+
+            openNowPlayingPartsEditor(c.id);
+            return;
+        }
+
         Models::DockContainer draft;
         draft.id = QUuid::createUuid();
         draft.name = QString();
@@ -616,7 +802,11 @@ DeskDock::DeskDock(QWidget* parent)
         draft.updatedAt = draft.createdAt;
 
         configuringId = draft.id;
-        canvas->addContainer(draft)->raise();
+        if (auto* draftWidget = canvas->addContainer(draft))
+        {
+            draftWidget->setContextMenuSuppressed(true);
+            draftWidget->raise();
+        }
         configurationService->beginConfiguration(draft, rect, {});
     });
 
@@ -651,17 +841,52 @@ DeskDock::DeskDock(QWidget* parent)
 
     connect(canvas, &DesktopCanvasWidget::editRequested, this, [this, loadLaunchItemsForContainer](const QUuid& id)
     {
-        if (!canvas || !configurationService || configurationService->isConfiguring())
+        if (!canvas)
             return;
         if (id == kTempDesktopAreaContainerId)
             return;
         if (!containersById.contains(id))
             return;
 
+        if (auto* w = canvas->containerWidget(id))
+        {
+            if (w->hasEmbeddedWidget())
+            {
+                WidgetRepository widgetRepo(AppDatabase::database());
+                const auto widgets = widgetRepo.getByContainerId(id);
+                for (const auto& wg : widgets)
+                {
+                    if (!wg.isEnabled)
+                        continue;
+                    if (wg.widgetType == QStringLiteral("now_playing"))
+                    {
+                        openNowPlayingPartsEditor(id);
+                        return;
+                    }
+                }
+
+                if (!configurationService || configurationService->isConfiguring())
+                    return;
+                configuringId = id;
+                const Models::DockContainer container = containersById.value(id);
+                QRect rect(container.positionX, container.positionY, container.width, container.height);
+                rect = w->geometry();
+                w->setContextMenuSuppressed(true);
+                configurationService->beginConfiguration(container, rect, {}, false);
+                return;
+            }
+        }
+
+        if (!configurationService || configurationService->isConfiguring())
+            return;
+
         configuringId = id;
         const Models::DockContainer container = containersById.value(id);
         if (auto* w = canvas->containerWidget(id))
+        {
+            w->setContextMenuSuppressed(true);
             w->raise();
+        }
         QRect rect(container.positionX, container.positionY, container.width, container.height);
         if (auto* w = canvas->containerWidget(id))
             rect = w->geometry();
@@ -851,16 +1076,34 @@ DeskDock::DeskDock(QWidget* parent)
 
         canvas->setContainers(containersToShow);
 
+        WidgetRepository widgetRepo(AppDatabase::database());
         for (const auto& c : containersToShow)
         {
             if (auto* w = canvas->containerWidget(c.id))
             {
                 if (c.id == kTempDesktopAreaContainerId)
                 {
-                    // Temp items are driven by TempDesktopAreaService.
                     w->setLaunchItems(tempDesktopAreaService ? tempDesktopAreaService->items() : QVector<Models::LaunchItem>{});
+                    continue;
                 }
-                else
+
+                const auto widgets = widgetRepo.getByContainerId(c.id);
+                bool embedded = false;
+                for (const auto& wg : widgets)
+                {
+                    if (!wg.isEnabled)
+                        continue;
+                    if (wg.widgetType == QStringLiteral("now_playing"))
+                    {
+                        auto* np = new NowPlayingComposableWidget(w);
+                        np->setConfigurationJson(wg.configuration);
+                        np->start();
+                        w->setEmbeddedWidget(np);
+                        embedded = true;
+                        break;
+                    }
+                }
+                if (!embedded)
                 {
                     const auto launchView = loadLaunchItemsForContainer(c.id);
                     w->setLaunchItems(launchView.items, launchView.containerItemIds);
@@ -891,6 +1134,183 @@ DeskDock::DeskDock(QWidget* parent)
 
 DeskDock::~DeskDock()
 {
+}
+
+void DeskDock::beginWidgetAddFlow(const QString& widgetTypeId)
+{
+    pendingWidgetAddTypeId = widgetTypeId.trimmed();
+    if (!canvas)
+        return;
+    canvas->setForceDockCollapsedDockLaunchContainers(true);
+    canvas->armNewContainerDrawing();
+}
+
+void DeskDock::endWidgetAddFlow()
+{
+    pendingWidgetAddTypeId.clear();
+    if (!canvas)
+        return;
+    canvas->setForceDockCollapsedDockLaunchContainers(false);
+    canvas->setToolMode(DesktopCanvasWidget::ToolMode::None);
+}
+
+void DeskDock::openNowPlayingPartsEditor(const QUuid& containerId)
+{
+    if (!canvas || containerId.isNull())
+        return;
+    if (!containersById.contains(containerId))
+        return;
+
+    auto setContainerContextMenuSuppressed = [this](const QUuid& id, bool suppressed)
+    {
+        if (!canvas || id.isNull())
+            return;
+        if (auto* w = canvas->containerWidget(id))
+            w->setContextMenuSuppressed(suppressed);
+    };
+
+    // Close any previous parts editor session.
+    if (partsEditorPanel)
+    {
+        auto* old = partsEditorPanel;
+        partsEditorPanel = nullptr;
+        old->blockSignals(true);
+        old->hide();
+        old->deleteLater();
+    }
+    if (partsEditorMask)
+    {
+        auto* old = partsEditorMask;
+        partsEditorMask = nullptr;
+        old->blockSignals(true);
+        old->hide();
+        old->deleteLater();
+    }
+    setContainerContextMenuSuppressed(partsEditorContainerId, false);
+    partsEditorContainerId = QUuid();
+    partsEditorOriginalJson.clear();
+
+    WidgetRepository widgetRepo(AppDatabase::database());
+    const auto widgets = widgetRepo.getByContainerId(containerId);
+    std::optional<Models::Widget> nowPlaying;
+    for (const auto& w : widgets)
+    {
+        if (w.isEnabled && w.widgetType == QStringLiteral("now_playing"))
+        {
+            nowPlaying = w;
+            break;
+        }
+    }
+    if (!nowPlaying.has_value())
+        return;
+
+    DockContainerWidget* containerWidget = canvas->containerWidget(containerId);
+    if (!containerWidget)
+        return;
+
+    const QString originalJson = nowPlaying->configuration;
+    partsEditorContainerId = containerId;
+    partsEditorOriginalJson = originalJson;
+    setContainerContextMenuSuppressed(containerId, true);
+
+    NowPlayingComposableWidget* np = nullptr;
+    if (containerWidget->hasEmbeddedWidget())
+        np = containerWidget->findChild<NowPlayingComposableWidget*>();
+    if (!np)
+    {
+        np = new NowPlayingComposableWidget(containerWidget);
+        np->setConfigurationJson(originalJson);
+        containerWidget->setEmbeddedWidget(np);
+    }
+
+    // Allow interacting with parts while staying in global edit mode.
+    containerWidget->setEmbeddedWidgetInteractionOverride(true);
+    np->setPartsEditingEnabled(true);
+    np->ensurePart(QStringLiteral("transport_controls"));
+    np->start();
+
+    // Mask everything except the target container area, like the configuration flow.
+    partsEditorMask = new ConfigurationMaskWidget(canvas);
+    partsEditorMask->setGeometry(canvas->rect());
+    partsEditorMask->setContainerRect(containerWidget->geometry());
+    partsEditorMask->setOverlayOpacity(1.0);
+    partsEditorMask->show();
+    partsEditorMask->raise();
+
+    connect(containerWidget, &DockContainerWidget::containerGeometryChanged, partsEditorMask,
+        [this, containerId, containerWidget](const QUuid& id, const QRect&)
+    {
+        if (!partsEditorMask || id != containerId || !containerWidget)
+            return;
+        partsEditorMask->setContainerRect(containerWidget->geometry());
+    });
+
+    partsEditorPanel = new NowPlayingPartsPanelDialog(np, desktopRoot);
+
+    auto finishSession = [this, containerWidget, np, nowPlaying, widgetRepo]() mutable
+    {
+        if (!pendingWidgetAddTypeId.isEmpty())
+            endWidgetAddFlow();
+
+        // End editing state.
+        if (np)
+            np->setPartsEditingEnabled(false);
+        if (containerWidget)
+        {
+            containerWidget->setEmbeddedWidgetInteractionOverride(false);
+            containerWidget->setContextMenuSuppressed(false);
+        }
+
+        if (partsEditorMask)
+        {
+            partsEditorMask->hide();
+            partsEditorMask->deleteLater();
+            partsEditorMask = nullptr;
+        }
+        if (partsEditorPanel)
+        {
+            partsEditorPanel->deleteLater();
+            partsEditorPanel = nullptr;
+        }
+        partsEditorContainerId = QUuid();
+        partsEditorOriginalJson.clear();
+    };
+
+    connect(partsEditorMask, &ConfigurationMaskWidget::maskClicked, this, [this]()
+    {
+        if (partsEditorPanel)
+            partsEditorPanel->reject();
+    });
+
+    connect(partsEditorPanel, &QDialog::accepted, this, [this, np, nowPlaying, widgetRepo, finishSession]() mutable
+    {
+        Models::Widget updated = *nowPlaying;
+        updated.configuration = np ? np->configurationJson() : partsEditorOriginalJson;
+        updated.updatedAt = QDateTime::currentDateTimeUtc();
+        widgetRepo.upsert(updated);
+        finishSession();
+    });
+
+    connect(partsEditorPanel, &QDialog::rejected, this, [this, np, finishSession]() mutable
+    {
+        if (np)
+            np->setConfigurationJson(partsEditorOriginalJson);
+        finishSession();
+    });
+
+    // Position the panel near the container.
+    const QPoint surfaceTopLeft = canvas->mapToGlobal(QPoint(0, 0));
+    const QRect containerGlobal(containerWidget->geometry().topLeft() + surfaceTopLeft, containerWidget->geometry().size());
+    QScreen* screen = QGuiApplication::screenAt(containerGlobal.center());
+    if (!screen)
+        screen = QGuiApplication::primaryScreen();
+    const QRect bounds = screen ? screen->availableGeometry() : QRect(0, 0, 1920, 1080);
+    partsEditorPanel->resize(partsEditorPanel->sizeHint().expandedTo(QSize(320, 260)));
+    const QPoint pos = calculatePartsPanelPosition(containerGlobal, partsEditorPanel->size(), bounds, 10);
+    partsEditorPanel->move(pos);
+    partsEditorPanel->show();
+    partsEditorPanel->raise();
+    partsEditorPanel->activateWindow();
 }
 
 void DeskDock::refreshTempDesktopArea()

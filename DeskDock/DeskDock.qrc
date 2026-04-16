@@ -8,5 +8,9 @@
         <file alias="icons/exit.svg">Resources/Icons/exit.svg</file>
         <file alias="icons/pulldown.svg">Resources/Icons/pulldown.svg</file>
         <file alias="icons/pullup.svg">Resources/Icons/pullup.svg</file>
+        <file alias="icons/player_play.svg">Resources/Icons/player_play.svg</file>
+        <file alias="icons/player_pause.svg">Resources/Icons/player_pause.svg</file>
+        <file alias="icons/player_next.svg">Resources/Icons/player_next.svg</file>
+        <file alias="icons/player_prev.svg">Resources/Icons/player_prev.svg</file>
     </qresource>
 </RCC>

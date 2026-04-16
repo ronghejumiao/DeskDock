@@ -1,4 +1,5 @@
 #include "Controls/DockContainerWidget.h"
+#include "Widgets/NowPlayingComposableWidget.h"
 #include "Utils/IconDecodeHelper.h"
 #include "Utils/Win32Helper.h"
 #include <QFileIconProvider>
@@ -398,6 +399,7 @@ namespace
             return fi.completeBaseName();
         return fi.fileName();
     }
+
 }
 
 DockContainerWidget::DockContainerWidget(QWidget* parent)
@@ -488,6 +490,54 @@ void DockContainerWidget::setForceExpanded(bool value)
     raise();
 }
 
+bool DockContainerWidget::isForceDockCollapsed() const
+{
+    return forceDockCollapsed;
+}
+
+void DockContainerWidget::setForceDockCollapsed(bool value)
+{
+    if (forceDockCollapsed == value)
+        return;
+    forceDockCollapsed = value;
+
+    if (forceDockCollapsed)
+    {
+        if (!hasGeomBeforeForceDockCollapse)
+        {
+            hasGeomBeforeForceDockCollapse = true;
+            geomBeforeForceDockCollapse = geometry();
+        }
+
+        if (dockCollapseTimer)
+            dockCollapseTimer->stop();
+
+        if (model.mode == Models::ContainerMode::Dock && model.dockSide.has_value())
+        {
+            updateDockTargets();
+            dockActive = true;
+            dockCollapsed = true;
+            animateTo(dockCollapsedGeom);
+            raise();
+        }
+        return;
+    }
+
+    // Restore.
+    if (editMode)
+    {
+        if (hasGeomBeforeForceDockCollapse)
+            animateTo(geomBeforeForceDockCollapse);
+    }
+    else
+    {
+        scheduleDockUpdate();
+    }
+
+    hasGeomBeforeForceDockCollapse = false;
+    geomBeforeForceDockCollapse = QRect();
+}
+
 bool DockContainerWidget::isPickDestinationMode() const
 {
     return pickDestinationMode;
@@ -536,6 +586,8 @@ void DockContainerWidget::setContainer(const Models::DockContainer& value)
 
 void DockContainerWidget::setLaunchItems(const QVector<Models::LaunchItem>& items, const QVector<QUuid>& containerItemIds)
 {
+    if (embeddedWidget)
+        return;
     launchItems = items;
     launchItemContainerIds = containerItemIds;
     if (launchItemContainerIds.size() != launchItems.size())
@@ -561,6 +613,54 @@ void DockContainerWidget::setLaunchItems(const QVector<Models::LaunchItem>& item
     update();
 }
 
+bool DockContainerWidget::hasEmbeddedWidget() const
+{
+    return embeddedWidget != nullptr;
+}
+
+void DockContainerWidget::setEmbeddedWidget(QWidget* widget)
+{
+    if (embeddedWidget == widget)
+        return;
+
+    if (embeddedWidget)
+    {
+        embeddedWidget->hide();
+        embeddedWidget->deleteLater();
+        embeddedWidget = nullptr;
+    }
+
+    embeddedWidget = widget;
+    if (embeddedWidget)
+    {
+        embeddedWidget->setParent(this);
+        embeddedWidget->setAttribute(Qt::WA_StyledBackground, true);
+        embeddedWidget->setStyleSheet("background: transparent;");
+        embeddedWidget->setProperty("deskdock_render_card", false);
+        embeddedWidget->setEnabled(!(editMode && !embeddedWidgetInteractionOverride));
+        // In edit mode, containers must receive drag/resize/right-click. Make the embedded widget (and all its children)
+        // click-through so events land on the container widget, not on internal controls.
+        const bool transparent = editMode && !embeddedWidgetInteractionOverride;
+        embeddedWidget->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+        for (auto* child : embeddedWidget->findChildren<QWidget*>(QString(), Qt::FindChildrenRecursively))
+            child->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+        embeddedWidget->show();
+        vScrollBar->hide();
+        scrollOffsetY = 0;
+        layoutEmbeddedWidget();
+    }
+
+    update();
+}
+
+void DockContainerWidget::layoutEmbeddedWidget()
+{
+    if (!embeddedWidget)
+        return;
+    const int margin = 10;
+    embeddedWidget->setGeometry(rect().adjusted(margin, margin, -margin, -margin));
+}
+
 bool DockContainerWidget::isEditMode() const
 {
     return editMode;
@@ -571,6 +671,14 @@ void DockContainerWidget::setEditMode(bool value)
     if (editMode == value)
         return;
     editMode = value;
+    if (embeddedWidget)
+    {
+        embeddedWidget->setEnabled(!(editMode && !embeddedWidgetInteractionOverride));
+        const bool transparent = editMode && !embeddedWidgetInteractionOverride;
+        embeddedWidget->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+        for (auto* child : embeddedWidget->findChildren<QWidget*>(QString(), Qt::FindChildrenRecursively))
+            child->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+    }
     update();
     if (editMode)
     {
@@ -600,6 +708,30 @@ void DockContainerWidget::setEditMode(bool value)
     }
 }
 
+void DockContainerWidget::setEmbeddedWidgetInteractionOverride(bool value)
+{
+    if (embeddedWidgetInteractionOverride == value)
+        return;
+    embeddedWidgetInteractionOverride = value;
+    if (!embeddedWidget)
+        return;
+    embeddedWidget->setEnabled(!(editMode && !embeddedWidgetInteractionOverride));
+    const bool transparent = editMode && !embeddedWidgetInteractionOverride;
+    embeddedWidget->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+    for (auto* child : embeddedWidget->findChildren<QWidget*>(QString(), Qt::FindChildrenRecursively))
+        child->setAttribute(Qt::WA_TransparentForMouseEvents, transparent);
+}
+
+void DockContainerWidget::setContextMenuSuppressed(bool value)
+{
+    contextMenuSuppressed = value;
+}
+
+bool DockContainerWidget::isContextMenuSuppressed() const
+{
+    return contextMenuSuppressed;
+}
+
 void DockContainerWidget::paintEvent(QPaintEvent*)
 {
     updateScrollBar();
@@ -608,8 +740,9 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
     p.setRenderHint(QPainter::Antialiasing, true);
 
     QRectF r = rect().adjusted(1, 1, -1, -1);
-    QColor fill(255, 255, 255, 64);
-    QColor border(255, 255, 255, 128);
+    const double op = qBound(0.05, model.opacity, 1.0);
+    QColor fill(255, 255, 255, qBound(0, int(qRound(64 * op)), 255));
+    QColor border(255, 255, 255, qBound(0, int(qRound(128 * op)), 255));
 
     p.setBrush(fill);
     QPen pen(border, 1);
@@ -618,9 +751,12 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
     p.setPen(pen);
     p.drawRoundedRect(r, 10, 10);
 
-    p.setPen(QColor(255, 255, 255, 220));
-    QString title = model.name.isEmpty() ? QStringLiteral("容器") : model.name;
-    p.drawText(QRect(10, 6, width() - 20, 20), Qt::AlignLeft | Qt::AlignVCenter, title);
+    if (!embeddedWidget)
+    {
+        p.setPen(QColor(255, 255, 255, qBound(0, int(qRound(220 * op)), 255)));
+        QString title = model.name.isEmpty() ? QStringLiteral("容器") : model.name;
+        p.drawText(QRect(10, 6, width() - 20, 20), Qt::AlignLeft | Qt::AlignVCenter, title);
+    }
 
     const int headerBottom = ItemHeaderBottom;
     const int padding = ItemPadding;
@@ -632,9 +768,9 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
     const int iconSize = itemIconSizeFromSettings();
     const QSize cell = itemCellSizeFor(reserveLabelSpace, iconSize);
 
-    const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
+    const GridLayout grid = computeGridLayout(size(), embeddedWidget ? 0 : launchItems.size(), cell);
     const QRect itemsArea = grid.itemsArea;
-    if (!itemsArea.isEmpty() && !launchItems.isEmpty())
+    if (!embeddedWidget && !itemsArea.isEmpty() && !launchItems.isEmpty())
     {
         const int cols = qMax(1, grid.cols);
         const int itemCount = launchItems.size();
@@ -791,13 +927,23 @@ void DockContainerWidget::paintEvent(QPaintEvent*)
 
     if (editMode)
     {
-        p.setBrush(QColor(255, 255, 255, 200));
-        p.setPen(QColor(255, 255, 255, 160));
+        // Resize handles: keep them visible on both dark and light wallpapers.
+        p.setBrush(QColor(255, 255, 255, 240));
+        p.setPen(QPen(QColor(37, 99, 235, 220), 1));
 
         QRect tl(0, 0, HandleSize, HandleSize);
         QRect tr(width() - HandleSize, 0, HandleSize, HandleSize);
         QRect bl(0, height() - HandleSize, HandleSize, HandleSize);
         QRect br(width() - HandleSize, height() - HandleSize, HandleSize, HandleSize);
+        p.setBrush(QColor(0, 0, 0, 22));
+        p.setPen(Qt::NoPen);
+        p.drawEllipse(tl.translated(1, 1));
+        p.drawEllipse(tr.translated(1, 1));
+        p.drawEllipse(bl.translated(1, 1));
+        p.drawEllipse(br.translated(1, 1));
+
+        p.setBrush(QColor(255, 255, 255, 245));
+        p.setPen(QPen(QColor(37, 99, 235, 220), 1));
         p.drawEllipse(tl);
         p.drawEllipse(tr);
         p.drawEllipse(bl);
@@ -844,12 +990,21 @@ void DockContainerWidget::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
     updateScrollBar();
+    if (embeddedWidget)
+        layoutEmbeddedWidget();
 }
 
 void DockContainerWidget::updateScrollBar()
 {
     if (!vScrollBar)
         return;
+    if (embeddedWidget)
+    {
+        vScrollBar->hide();
+        if (scrollOffsetY != 0)
+            scrollOffsetY = 0;
+        return;
+    }
 
     const bool reserveLabelSpace = true;
     const int iconSize = itemIconSizeFromSettings();
@@ -1012,7 +1167,7 @@ QPixmap DockContainerWidget::resolveItemIcon(const Models::LaunchItem& item, int
 
 DockContainerWidget::Hit DockContainerWidget::hitTest(const QPoint& pos) const
 {
-    if (!editMode)
+    if (!(editMode || contextMenuSuppressed))
         return Hit::None;
 
     QRect tl(0, 0, HandleSize, HandleSize);
@@ -1057,6 +1212,12 @@ QRect DockContainerWidget::clampToParent(const QRect& r) const
 
 void DockContainerWidget::mousePressEvent(QMouseEvent* event)
 {
+    if (event->button() == Qt::RightButton && contextMenuSuppressed)
+    {
+        event->accept();
+        return;
+    }
+
     if (event->button() != Qt::LeftButton)
         return;
 
@@ -1067,7 +1228,8 @@ void DockContainerWidget::mousePressEvent(QMouseEvent* event)
     const GridLayout grid = computeGridLayout(size(), launchItems.size(), cell);
     const int scroll = qBound(0, scrollOffsetY, qMax(0, grid.totalHeightPx - grid.itemsArea.height()));
 
-    if (!editMode)
+    const bool interactionEditing = editMode || contextMenuSuppressed;
+    if (!interactionEditing)
     {
         if (pickDestinationMode)
         {
@@ -1149,7 +1311,9 @@ void DockContainerWidget::mousePressEvent(QMouseEvent* event)
 
 void DockContainerWidget::mouseMoveEvent(QMouseEvent* event)
 {
-    if (editMode && !dragging && !resizing)
+    const bool interactionEditing = editMode || contextMenuSuppressed;
+
+    if (interactionEditing && !dragging && !resizing)
         updateHoverCursor(event->pos());
 
     if (editMode && iconDragging)
@@ -1221,7 +1385,7 @@ void DockContainerWidget::mouseMoveEvent(QMouseEvent* event)
         return;
     }
 
-    if (!editMode || (!dragging && !resizing))
+    if (!interactionEditing || (!dragging && !resizing))
         return;
 
     QPoint current = event->globalPosition().toPoint();
@@ -1234,28 +1398,46 @@ void DockContainerWidget::mouseMoveEvent(QMouseEvent* event)
     }
     else if (resizing)
     {
+        int minWidth = MinWidth;
+        int minHeight = MinHeight;
+        if (embeddedWidget)
+        {
+            if (auto* nowPlaying = qobject_cast<NowPlayingComposableWidget*>(embeddedWidget))
+            {
+                const QSize contentMin = nowPlaying->minimumContentSize();
+                minWidth = qMax(minWidth, contentMin.width());
+                minHeight = qMax(minHeight, contentMin.height());
+            }
+        }
+
+        int left = originalRect.left();
+        int top = originalRect.top();
+        int right = originalRect.right();
+        int bottom = originalRect.bottom();
+
         switch (activeHit)
         {
             case Hit::TopLeft:
-                next.setTopLeft(originalRect.topLeft() + delta);
+                left = qMin(originalRect.left() + delta.x(), originalRect.right() - minWidth + 1);
+                top = qMin(originalRect.top() + delta.y(), originalRect.bottom() - minHeight + 1);
                 break;
             case Hit::TopRight:
-                next.setTopRight(originalRect.topRight() + delta);
+                right = qMax(originalRect.right() + delta.x(), originalRect.left() + minWidth - 1);
+                top = qMin(originalRect.top() + delta.y(), originalRect.bottom() - minHeight + 1);
                 break;
             case Hit::BottomLeft:
-                next.setBottomLeft(originalRect.bottomLeft() + delta);
+                left = qMin(originalRect.left() + delta.x(), originalRect.right() - minWidth + 1);
+                bottom = qMax(originalRect.bottom() + delta.y(), originalRect.top() + minHeight - 1);
                 break;
             case Hit::BottomRight:
-                next.setBottomRight(originalRect.bottomRight() + delta);
+                right = qMax(originalRect.right() + delta.x(), originalRect.left() + minWidth - 1);
+                bottom = qMax(originalRect.bottom() + delta.y(), originalRect.top() + minHeight - 1);
                 break;
             default:
                 break;
         }
-        if (next.width() < MinWidth)
-            next.setWidth(MinWidth);
-        if (next.height() < MinHeight)
-            next.setHeight(MinHeight);
-        next = next.normalized();
+
+        next = QRect(QPoint(left, top), QPoint(right, bottom));
     }
 
     next = clampToParent(next);
@@ -1363,7 +1545,7 @@ void DockContainerWidget::mouseDoubleClickEvent(QMouseEvent* event)
 void DockContainerWidget::enterEvent(QEnterEvent* event)
 {
     hoverInside = true;
-    if (dockActive && !editMode && !forceExpanded)
+    if (dockActive && !editMode && !forceExpanded && !forceDockCollapsed)
     {
         dockCollapseTimer->stop();
         if (dockCollapsed)
@@ -1387,7 +1569,7 @@ void DockContainerWidget::leaveEvent(QEvent* event)
     }
 
     hoverInside = false;
-    if (dockActive && !editMode && !forceExpanded)
+    if (dockActive && !editMode && !forceExpanded && !forceDockCollapsed)
     {
         dockCollapseTimer->setInterval(dockHideDelayMsFromSettings());
         dockCollapseTimer->start();
@@ -1399,7 +1581,7 @@ void DockContainerWidget::leaveEvent(QEvent* event)
 
 void DockContainerWidget::updateHoverCursor(const QPoint& localPos)
 {
-    if (!editMode)
+    if (!(editMode || contextMenuSuppressed))
     {
         unsetCursor();
         return;
@@ -1439,11 +1621,17 @@ void DockContainerWidget::updateHoverCursor(const QPoint& localPos)
 
 void DockContainerWidget::contextMenuEvent(QContextMenuEvent* event)
 {
-    if (editMode)
+    if (contextMenuSuppressed)
+    {
+        event->accept();
+        return;
+    }
+
+    if (embeddedWidget)
     {
         QMenu menu(this);
-        QAction* editAction = menu.addAction(QStringLiteral("编辑"));
-        QAction* deleteAction = menu.addAction(QStringLiteral("删除"));
+        QAction* editAction = menu.addAction(QString::fromUtf16(u"\u7f16\u8f91"));
+        QAction* deleteAction = menu.addAction(QString::fromUtf16(u"\u5220\u9664"));
         QAction* selected = menu.exec(event->globalPos());
         if (selected == editAction)
             emit editRequested(model.id);
@@ -1466,9 +1654,9 @@ void DockContainerWidget::contextMenuEvent(QContextMenuEvent* event)
         return;
 
     QMenu menu(this);
-    QAction* removeAction = menu.addAction(QStringLiteral("从该容器移除"));
-    QAction* moveAction = menu.addAction(QStringLiteral("移动到…"));
-    QAction* copyAction = menu.addAction(QStringLiteral("复制到…"));
+    QAction* removeAction = menu.addAction(QString::fromUtf16(u"\u4ece\u8be5\u5bb9\u5668\u79fb\u9664"));
+    QAction* moveAction = menu.addAction(QString::fromUtf16(u"\u79fb\u52a8\u5230\u2026"));
+    QAction* copyAction = menu.addAction(QString::fromUtf16(u"\u590d\u5236\u5230\u2026"));
 
     QAction* customIconAction = nullptr;
     QAction* clearCustomIconAction = nullptr;
@@ -1477,8 +1665,8 @@ void DockContainerWidget::contextMenuEvent(QContextMenuEvent* event)
     if (!containerItemId.isNull())
     {
         menu.addSeparator();
-        customIconAction = menu.addAction(QStringLiteral("自定义图标…"));
-        clearCustomIconAction = menu.addAction(QStringLiteral("清除自定义图标"));
+        customIconAction = menu.addAction(QString::fromUtf16(u"\u81ea\u5b9a\u4e49\u56fe\u6807\u2026"));
+        clearCustomIconAction = menu.addAction(QString::fromUtf16(u"\u6e05\u9664\u81ea\u5b9a\u4e49\u56fe\u6807"));
     }
     // Keep dock containers expanded while the menu is open.
     contextMenuOpen = true;
@@ -1577,6 +1765,14 @@ void DockContainerWidget::applyDockIfNeeded()
 
     dockActive = true;
     updateDockTargets();
+
+    if (forceDockCollapsed)
+    {
+        setGeometry(dockCollapsedGeom);
+        dockCollapsed = true;
+        dockCollapseTimer->stop();
+        return;
+    }
 
     setGeometry(dockExpandedGeom);
     dockCollapsed = false;

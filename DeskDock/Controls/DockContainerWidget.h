@@ -27,6 +27,13 @@ public:
 
     void setLaunchItems(const QVector<Models::LaunchItem>& items, const QVector<QUuid>& containerItemIds = {});
 
+    // Widget container mode: host an embedded widget instead of the LaunchItems grid.
+    bool hasEmbeddedWidget() const;
+    void setEmbeddedWidget(QWidget* widget);
+    void setEmbeddedWidgetInteractionOverride(bool value);
+    void setContextMenuSuppressed(bool value);
+    bool isContextMenuSuppressed() const;
+
     void refreshDockHoverStaySetting();
     void refreshDisplaySettings();
 
@@ -35,6 +42,11 @@ public:
     void setForceExpanded(bool value);
     bool isPickDestinationMode() const;
     void setPickDestinationMode(bool value);
+
+    // Used by "add widget" flow: temporarily collapse dock containers (even in edit mode),
+    // so the canvas is clearer while drawing/assembling a widget container.
+    bool isForceDockCollapsed() const;
+    void setForceDockCollapsed(bool value);
 
 signals:
     void containerGeometryChanged(const QUuid& id, const QRect& rect);
@@ -90,6 +102,7 @@ private:
     QPixmap resolveItemIcon(const Models::LaunchItem& item, int size) const;
     void emitTransferRequest(int launchIndex, bool copy);
     void updateScrollBar();
+    void layoutEmbeddedWidget();
 
     Models::DockContainer model;
     bool editMode = false;
@@ -122,10 +135,17 @@ private:
     bool hoverInside = false;
     bool dockActive = false;
     bool dockCollapsed = false;
+    bool forceDockCollapsed = false;
+    bool hasGeomBeforeForceDockCollapse = false;
+    QRect geomBeforeForceDockCollapse;
     QRect dockExpandedGeom;
     QRect dockCollapsedGeom;
     class QTimer* dockCollapseTimer = nullptr;
     class QPropertyAnimation* dockAnim = nullptr;
 
     bool contextMenuOpen = false;
+
+    QWidget* embeddedWidget = nullptr;
+    bool embeddedWidgetInteractionOverride = false;
+    bool contextMenuSuppressed = false;
 };

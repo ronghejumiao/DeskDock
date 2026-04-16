@@ -27,6 +27,7 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QProxyStyle>
+#include <QSlider>
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QSet>
@@ -511,9 +512,34 @@ ConfigurationWindowDialog::ConfigurationWindowDialog(QWidget* parent)
     delete dockField;
     dockField = makeFieldRow(QStringLiteral("停靠"), dockSideCombo);
     basicLayout->addWidget(dockField);
+
+    // Opacity: stored in DockContainer.opacity (0.2 - 1.0).
+    opacitySlider = new QSlider(Qt::Horizontal, basicSection);
+    opacitySlider->setObjectName(QStringLiteral("opacitySlider"));
+    opacitySlider->setRange(20, 100);
+    opacitySlider->setFixedHeight(28);
+    opacityValueLabel = new QLabel(QStringLiteral("100%"), basicSection);
+    opacityValueLabel->setObjectName(QStringLiteral("opacityPill"));
+    opacityValueLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    opacityValueLabel->setFixedWidth(54);
+
+    auto* opacityRow = new QWidget(basicSection);
+    opacityRow->setObjectName(QStringLiteral("opacityRow"));
+    auto* opacityLayout = new QHBoxLayout(opacityRow);
+    opacityLayout->setContentsMargins(10, 0, 10, 0);
+    opacityLayout->setSpacing(12);
+    opacityLayout->addWidget(opacitySlider, 1);
+    opacityLayout->addWidget(opacityValueLabel, 0);
+    basicLayout->addWidget(makeFieldRow(QStringLiteral("透明度"), opacityRow));
+
+    connect(opacitySlider, &QSlider::valueChanged, this, [this](int v)
+    {
+        if (opacityValueLabel)
+            opacityValueLabel->setText(QStringLiteral("%1%").arg(v));
+    });
     content->addWidget(basicSection);
 
-    auto* launcherSection = makeSection(QStringLiteral("应用入口"), QString());
+    launcherSection = makeSection(QStringLiteral("应用入口"), QString());
     auto* launcherLayout = qobject_cast<QVBoxLayout*>(launcherSection->layout());
 
     entryCountLabel = new QLabel(launcherSection);
@@ -562,6 +588,45 @@ ConfigurationWindowDialog::ConfigurationWindowDialog(QWidget* parent)
         "QLabel#sectionTitle { margin-top: 0px; font-size: 13px; font-weight: 600; color: rgba(15, 23, 42, 210); }"
         "QLabel#sectionHint { font-size: 12px; color: rgba(15, 23, 42, 135); }"
         "QLabel#fieldLabel { font-size: 12px; color: rgba(15, 23, 42, 165); }"
+        "QWidget#opacityRow {"
+        "  border-radius: 12px;"
+        "  background: rgba(15, 23, 42, 6);"
+        "  border: 1px solid rgba(15, 23, 42, 12);"
+        "  min-height: 34px;"
+        "}"
+        "QWidget#opacityRow:hover { border: 1px solid rgba(59, 130, 246, 120); }"
+        "QLabel#opacityPill {"
+        "  background: rgba(59, 130, 246, 16);"
+        "  color: rgba(37, 99, 235, 230);"
+        "  border: 1px solid rgba(59, 130, 246, 55);"
+        "  border-radius: 10px;"
+        "  padding: 2px 8px;"
+        "  font-size: 11px;"
+        "  font-weight: 600;"
+        "}"
+        "QSlider#opacitySlider::groove:horizontal {"
+        "  height: 6px;"
+        "  border-radius: 3px;"
+        "  background: rgba(15, 23, 42, 12);"
+        "}"
+        "QSlider#opacitySlider::sub-page:horizontal {"
+        "  height: 6px;"
+        "  border-radius: 3px;"
+        "  background: rgba(59, 130, 246, 170);"
+        "}"
+        "QSlider#opacitySlider::add-page:horizontal {"
+        "  height: 6px;"
+        "  border-radius: 3px;"
+        "  background: rgba(15, 23, 42, 10);"
+        "}"
+        "QSlider#opacitySlider::handle:horizontal {"
+        "  width: 14px;"
+        "  margin: -5px 0px;"
+        "  border-radius: 7px;"
+        "  background: rgba(255, 255, 255, 250);"
+        "  border: 1px solid rgba(15, 23, 42, 28);"
+        "}"
+        "QSlider#opacitySlider::handle:horizontal:hover { border: 1px solid rgba(59, 130, 246, 130); }"
         "QPushButton#selectorCloseButton {"
         "  border: 1px solid rgba(15, 23, 42, 18);"
         "  border-radius: 14px;"
@@ -692,6 +757,12 @@ void ConfigurationWindowDialog::setFromContainer(const Models::DockContainer& co
     }
 
     refreshDockDirectionVisibility();
+
+    if (opacitySlider)
+    {
+        const int v = qBound(20, int(qRound(container.opacity * 100.0)), 100);
+        opacitySlider->setValue(v);
+    }
 }
 
 void ConfigurationWindowDialog::applyToContainer(Models::DockContainer& container) const
@@ -704,6 +775,18 @@ void ConfigurationWindowDialog::applyToContainer(Models::DockContainer& containe
         container.dockSide = static_cast<Models::DockSide>(dockSideCombo->currentData().toInt());
     else
         container.dockSide.reset();
+
+    if (opacitySlider)
+    {
+        const int v = opacitySlider->value();
+        container.opacity = qBound(0.2, double(v) / 100.0, 1.0);
+    }
+}
+
+void ConfigurationWindowDialog::setLauncherSectionVisible(bool visible)
+{
+    if (launcherSection)
+        launcherSection->setVisible(visible);
 }
 
 void ConfigurationWindowDialog::setExistingLaunchItems(const QVector<Models::LaunchItem>& items)

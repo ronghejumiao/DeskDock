@@ -27,6 +27,7 @@ public:
 
     void setFromContainer(const Models::DockContainer& container);
     void applyToContainer(Models::DockContainer& container) const;
+    void setLauncherSectionVisible(bool visible);
 
     void setExistingLaunchItems(const QVector<Models::LaunchItem>& items);
     void clearPendingLaunchItems();
@@ -69,6 +70,10 @@ private:
     QComboBox* modeCombo;
     QComboBox* dockSideCombo;
     QWidget* dockField;
+    QWidget* launcherSection = nullptr;
+
+    class QSlider* opacitySlider = nullptr;
+    class QLabel* opacityValueLabel = nullptr;
 
     class QLabel* entryCountLabel = nullptr;
     class QPushButton* addAppsButton = nullptr;

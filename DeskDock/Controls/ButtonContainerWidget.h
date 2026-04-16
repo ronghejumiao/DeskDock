@@ -18,9 +18,8 @@ public:
 signals:
     void editModeChanged(bool value);
     void addContainerClicked();
-    void editContainerClicked();
     void addContainerToggled(bool checked);
-    void editContainerToggled(bool checked);
+    void addWidgetClicked();
     void settingsClicked();
     void exitClicked();
 
@@ -49,6 +48,6 @@ private:
     QPushButton* settingsButton = nullptr;
     QPushButton* exitButton = nullptr;
     QPushButton* addContainerButton = nullptr;
-    QPushButton* editContainerButton = nullptr;
+    QPushButton* addWidgetButton = nullptr;
     QPushButton* backButton = nullptr;
 };

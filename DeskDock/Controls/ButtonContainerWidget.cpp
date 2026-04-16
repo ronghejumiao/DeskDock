@@ -171,30 +171,29 @@ ButtonContainerWidget::ButtonContainerWidget(QWidget* parent)
     editLayout->setSpacing(spacingPx);
 
     addContainerButton = new QPushButton(editPanel);
-    editContainerButton = new QPushButton(editPanel);
+    addWidgetButton = new QPushButton(editPanel);
     backButton = new QPushButton(editPanel);
 
     addContainerButton->setCheckable(true);
-    editContainerButton->setCheckable(true);
 
     addContainerButton->setIcon(makeNormalizedTintedIcon(QStringLiteral(":/DeskDock/icons/addContainer.svg"), iconColor, iconSizePx));
-    editContainerButton->setIcon(makeNormalizedTintedIcon(QStringLiteral(":/DeskDock/icons/editContainer.svg"), iconColor, iconSizePx));
+    addWidgetButton->setIcon(makeNormalizedTintedIcon(QStringLiteral(":/DeskDock/icons/editContainer.svg"), iconColor, iconSizePx));
     backButton->setIcon(makeNormalizedTintedIcon(QStringLiteral(":/DeskDock/icons/back.svg"), iconColor, iconSizePx));
 
     addContainerButton->setIconSize(QSize(iconSizePx, iconSizePx));
-    editContainerButton->setIconSize(QSize(iconSizePx, iconSizePx));
+    addWidgetButton->setIconSize(QSize(iconSizePx, iconSizePx));
     backButton->setIconSize(QSize(iconSizePx, iconSizePx));
 
     addContainerButton->setFixedSize(buttonSizePx, buttonSizePx);
-    editContainerButton->setFixedSize(buttonSizePx, buttonSizePx);
+    addWidgetButton->setFixedSize(buttonSizePx, buttonSizePx);
     backButton->setFixedSize(buttonSizePx, buttonSizePx);
 
     addContainerButton->setStyleSheet(buttonStyle);
-    editContainerButton->setStyleSheet(buttonStyle);
+    addWidgetButton->setStyleSheet(buttonStyle);
     backButton->setStyleSheet(buttonStyle);
 
     editLayout->addWidget(addContainerButton);
-    editLayout->addWidget(editContainerButton);
+    editLayout->addWidget(addWidgetButton);
     editLayout->addWidget(backButton);
 
     normalOpacity = new QGraphicsOpacityEffect(normalPanel);
@@ -227,19 +226,17 @@ ButtonContainerWidget::ButtonContainerWidget(QWidget* parent)
 
     connect(addContainerButton, &QPushButton::toggled, this, [this](bool checked)
     {
-        if (checked && editContainerButton)
-            editContainerButton->setChecked(false);
+        if (checked && addWidgetButton)
+            addWidgetButton->setDown(false);
         emit addContainerToggled(checked);
         if (checked)
             emit addContainerClicked();
     });
-    connect(editContainerButton, &QPushButton::toggled, this, [this](bool checked)
+    connect(addWidgetButton, &QPushButton::clicked, this, [this]()
     {
-        if (checked && addContainerButton)
+        if (addContainerButton)
             addContainerButton->setChecked(false);
-        emit editContainerToggled(checked);
-        if (checked)
-            emit editContainerClicked();
+        emit addWidgetClicked();
     });
     connect(settingsButton, &QPushButton::clicked, this, &ButtonContainerWidget::settingsClicked);
     connect(exitButton, &QPushButton::clicked, this, &ButtonContainerWidget::exitClicked);
@@ -304,8 +301,8 @@ void ButtonContainerWidget::applyMode(bool value, bool animated)
             exitButton->setEnabled(enabled);
         if (addContainerButton)
             addContainerButton->setEnabled(enabled);
-        if (editContainerButton)
-            editContainerButton->setEnabled(enabled);
+        if (addWidgetButton)
+            addWidgetButton->setEnabled(enabled);
         if (backButton)
             backButton->setEnabled(enabled);
     };
@@ -327,8 +324,7 @@ void ButtonContainerWidget::applyMode(bool value, bool animated)
         {
             if (addContainerButton)
                 addContainerButton->setChecked(false);
-            if (editContainerButton)
-                editContainerButton->setChecked(false);
+            // addWidgetButton is not checkable
         }
         return;
     }
@@ -382,8 +378,7 @@ void ButtonContainerWidget::applyMode(bool value, bool animated)
         {
             if (addContainerButton)
                 addContainerButton->setChecked(false);
-            if (editContainerButton)
-                editContainerButton->setChecked(false);
+            // addWidgetButton is not checkable
         }
         if (normalOpacity)
             normalOpacity->setOpacity(1.0);

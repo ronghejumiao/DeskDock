@@ -192,6 +192,21 @@ void DesktopCanvasWidget::setPickDestinationModeAll(bool value)
         w->setPickDestinationMode(value);
 }
 
+void DesktopCanvasWidget::setForceDockCollapsedDockLaunchContainers(bool value)
+{
+    for (auto* w : widgetsById)
+    {
+        if (!w)
+            continue;
+        const auto& c = w->container();
+        if (c.mode != Models::ContainerMode::Dock)
+            continue;
+        if (w->hasEmbeddedWidget())
+            continue;
+        w->setForceDockCollapsed(value);
+    }
+}
+
 void DesktopCanvasWidget::paintEvent(QPaintEvent*)
 {
     if (!editMode || currentToolMode != ToolMode::AddContainer || previewRect.isNull())

@@ -34,6 +34,7 @@ public:
     void refreshContainerDisplay();
     void setForceExpandedAll(bool value);
     void setPickDestinationModeAll(bool value);
+    void setForceDockCollapsedDockLaunchContainers(bool value);
 
 signals:
     void newContainerDrawn(const QRect& rect);
